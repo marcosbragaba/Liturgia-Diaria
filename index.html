@@ -14,107 +14,182 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
     }
-    .card {
-      background: #ffffff;
-      max-width: 480px;
+    .container {
+      max-width: 460px;
       width: 100%;
-      border-radius: 18px;
-      padding: 32px 24px;
-      box-shadow: 0 12px 28px rgba(36, 50, 61, 0.08);
       text-align: center;
+    }
+    .topo {
+      margin-bottom: 14px;
     }
     .selo {
       display: inline-block;
-      background: #e6f4ef;
-      color: #266b5e;
+      background: #d9efe7;
+      color: #1f5c50;
       font-size: 0.78rem;
       font-weight: bold;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 20px;
-      margin-bottom: 14px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
     .data {
       font-size: 0.9rem;
-      color: #627585;
-      margin-bottom: 20px;
+      color: #556978;
       text-transform: capitalize;
     }
-    .mensagem {
-      font-size: 1.25rem;
-      line-height: 1.65;
+
+    /* Área do Carrossel */
+    .carrossel-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .carrossel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 14px;
+      padding: 6px 2px 14px;
+      scrollbar-width: none; /* Firefox */
+    }
+    .carrossel::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    /* Cada Slide / Cartão */
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 26px rgba(36, 50, 61, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+    }
+    .tag-slide {
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #6a8294;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .tag-hoje {
+      color: #266b5e;
+    }
+    .texto {
+      font-size: 1.2rem;
+      line-height: 1.6;
       color: #1c2a35;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .referencia {
       font-weight: bold;
       font-size: 1.05rem;
       color: #266b5e;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
-    .btn {
+    .btn-zap {
       display: inline-block;
       background: #266b5e;
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 12px 20px;
-      font-size: 0.95rem;
+      padding: 11px 18px;
+      font-size: 0.9rem;
       font-weight: bold;
-      cursor: pointer;
       text-decoration: none;
       transition: background 0.2s;
     }
-    .btn:hover { background: #1e564b; }
-    .rodape {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid #eef2f5;
+    .btn-zap:hover { background: #1c5248; }
+
+    /* Controles inferiores */
+    .controles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 0 6px;
+    }
+    .btn-nav {
+      background: #ffffff;
+      color: #266b5e;
+      border: 1px solid #cfe3dc;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    }
+    .btn-nav:active {
+      transform: scale(0.95);
+    }
+    .indicadores {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 240px;
+    }
+    .bolinha {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #bfd3cd;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .bolinha.ativa {
+      background: #266b5e;
+      width: 20px;
+      border-radius: 6px;
+    }
+    .dica {
+      margin-top: 14px;
       font-size: 0.8rem;
-      color: #7c8d9b;
+      color: #708391;
+    }
+
+    /* Tela de bloqueio sem QR */
+    .bloqueio {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 26px rgba(36, 50, 61, 0.08);
     }
   </style>
 </head>
 <body>
-  <main class="card" id="app"></main>
+  <main class="container" id="app"></main>
 
   <script>
-    // Mude para false se quiser que qualquer pessoa abra sem precisar do parâmetro ?acesso=qr
+    // Mude para false se quiser liberar o acesso direto sem ?acesso=qr
     const EXIGIR_QR = true;
 
-    // Lista de itens diários (substitua ou amplie com textos em domínio público ou reflexões próprias)
-    const mensagensDiarias = [
-      {
-        ref: "Salmos 23:1",
-        texto: "Confie no cuidado de Deus hoje: quem caminha sob a direção do Bom Pastor nunca está desamparado."
-      },
-      {
-        ref: "Filipenses 4:13",
-        texto: "Nos desafios deste dia, lembre-se de que a verdadeira força vem da fé em Cristo."
-      },
-      {
-        ref: "Salmos 46:1",
-        texto: "Mesmo nos dias agitados, Deus continua sendo refúgio seguro e socorro bem presente."
-      },
-      {
-        ref: "Provérbios 3:5",
-        texto: "Entregue suas decisões ao Senhor e descanse sabendo que Ele guia seus passos."
-      },
-      {
-        ref: "Isaías 41:10",
-        texto: "Não deixe o medo paralisar o seu dia; Deus sustenta você com firmeza e paz."
-      },
-      {
-        ref: "Romanos 8:28",
-        texto: "Até o que hoje parece difícil pode ser usado por Deus para gerar um propósito maior."
-      },
-      {
-        ref: "Mateus 11:28",
-        texto: "Quando o peso parecer grande demais, busque descanso e renovo na presença de Jesus."
-      }
+    // Quantos versículos aparecerão no carrossel por dia (ex: 5 cartões deslizáveis)
+    const QTD_NO_CARROSSEL = 5;
+
+    // Lista base (substitua ou amplie com textos em domínio público ou reflexões próprias)
+    const bancoMensagens = [
+      { ref: "Salmos 23:1", texto: "Confie no cuidado de Deus hoje: quem caminha sob a direção do Bom Pastor nunca está desamparado." },
+      { ref: "Filipenses 4:13", texto: "Nos desafios deste dia, lembre-se de que a verdadeira força vem da fé em Cristo." },
+      { ref: "Salmos 46:1", texto: "Mesmo nos dias agitados, Deus continua sendo refúgio seguro e socorro bem presente." },
+      { ref: "Provérbios 3:5", texto: "Entregue suas decisões ao Senhor e descanse sabendo que Ele guia seus passos." },
+      { ref: "Isaías 41:10", texto: "Não deixe o medo paralisar o seu dia; Deus sustenta você com firmeza e paz." },
+      { ref: "Romanos 8:28", texto: "Até o que hoje parece difícil pode ser usado por Deus para gerar um propósito maior." },
+      { ref: "Mateus 11:28", texto: "Quando o peso parecer grande demais, busque descanso e renovo na presença de Jesus." },
+      { ref: "Salmos 121:1-2", texto: "Erga os olhos para o alto: o seu socorro vem do Senhor, Criador dos céus e da terra." },
+      { ref: "Josué 1:9", texto: "Seja forte e corajoso hoje; o Senhor caminha com você por onde quer que você for." },
+      { ref: "1 Pedro 5:7", texto: "Entregue suas preocupações nas mãos de Deus, porque Ele cuida de você nos detalhes." }
     ];
 
     const app = document.getElementById("app");
@@ -123,15 +198,16 @@
 
     if (EXIGIR_QR && !veioDoQr) {
       app.innerHTML = `
-        <div class="selo">Acesso Exclusivo</div>
-        <p class="mensagem">Para ler a mensagem diária, aponte a câmera do seu celular para o <strong>QR Code personalizado</strong>.</p>
-        <div class="rodape">Leitura renovada automaticamente todos os dias</div>
+        <div class="bloqueio">
+          <div class="selo">Acesso Exclusivo</div>
+          <p class="texto">Para abrir o carrossel de mensagens do dia, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p>
+          <p class="dica">Conteúdo atualizado diariamente</p>
+        </div>
       `;
     } else {
       const hoje = new Date();
       const inicioAno = new Date(hoje.getFullYear(), 0, 0);
       const diaDoAno = Math.floor((hoje - inicioAno) / (1000 * 60 * 60 * 24));
-      const itemHoje = mensagensDiarias[diaDoAno % mensagensDiarias.length];
 
       const dataFormatada = hoje.toLocaleDateString("pt-BR", {
         weekday: "long",
@@ -140,20 +216,91 @@
         year: "numeric"
       });
 
-      const textoWhatsApp = encodeURIComponent(
-        `Palavra do dia (${itemHoje.ref}): "${itemHoje.texto}"`
-      );
+      // Seleciona uma sequência de cartões baseada no dia de hoje
+      const slidesDoDia = [];
+      for (let i = 0; i < QTD_NO_CARROSSEL; i++) {
+        const indice = (diaDoAno + i) % bancoMensagens.length;
+        slidesDoDia.push(bancoMensagens[indice]);
+      }
+
+      const slidesHTML = slidesDoDia.map((item, idx) => {
+        const tituloSlide = idx === 0 ? "★ Destaque de Hoje" : `Leitura ${idx + 1} de ${QTD_NO_CARROSSEL}`;
+        const classeTag = idx === 0 ? "tag-slide tag-hoje" : "tag-slide";
+        const textoZap = encodeURIComponent(`Palavra do dia (${item.ref}): "${item.texto}"`);
+
+        return `
+          <article class="slide">
+            <div>
+              <div class="${classeTag}">${tituloSlide}</div>
+              <p class="texto">“${item.texto}”</p>
+            </div>
+            <div>
+              <div class="referencia">${item.ref}</div>
+              <a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">
+                Compartilhar no WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const bolinhasHTML = slidesDoDia.map((_, idx) => `
+        <button class="bolinha ${idx === 0 ? "ativa" : ""}" data-index="${idx}" aria-label="Ir para cartão ${idx + 1}"></button>
+      `).join("");
 
       app.innerHTML = `
-        <div class="selo">Palavra do Dia</div>
-        <div class="data">${dataFormatada}</div>
-        <p class="mensagem">“${itemHoje.texto}”</p>
-        <div class="referencia">${itemHoje.ref}</div>
-        <a class="btn" href="https://api.whatsapp.com/send?text=${textoWhatsApp}" target="_blank" rel="noopener">
-          Compartilhar no WhatsApp
-        </a>
-        <div class="rodape">Volte amanhã pelo QR Code para uma nova mensagem</div>
+        <div class="topo">
+          <div class="selo">Palavra do Dia</div>
+          <div class="data">${dataFormatada}</div>
+        </div>
+
+        <div class="carrossel-wrapper">
+          <div class="carrossel" id="carrossel">
+            ${slidesHTML}
+          </div>
+
+          <div class="controles">
+            <button class="btn-nav" id="prev" aria-label="Anterior">‹</button>
+            <div class="indicadores" id="indicadores">${bolinhasHTML}</div>
+            <button class="btn-nav" id="next" aria-label="Próximo">›</button>
+          </div>
+        </div>
+
+        <p class="dica">Deslize para o lado para ler mais versículos de hoje</p>
       `;
+
+      const carrossel = document.getElementById("carrossel");
+      const bolinhas = document.querySelectorAll(".bolinha");
+      let indiceAtual = 0;
+
+      function irParaSlide(indice) {
+        const total = slidesDoDia.length;
+        indiceAtual = (indice + total) % total;
+        const larguraSlide = carrossel.clientWidth + 14; // largura + gap
+        carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
+        atualizarBolinhas(indiceAtual);
+      }
+
+      function atualizarBolinhas(indice) {
+        bolinhas.forEach((b, i) => b.classList.toggle("ativa", i === indice));
+      }
+
+      document.getElementById("prev").addEventListener("click", () => irParaSlide(indiceAtual - 1));
+      document.getElementById("next").addEventListener("click", () => irParaSlide(indiceAtual + 1));
+
+      bolinhas.forEach(b => {
+        b.addEventListener("click", () => irParaSlide(Number(b.dataset.index)));
+      });
+
+      // Atualiza a bolinha ativa quando a pessoa desliza com o dedo
+      carrossel.addEventListener("scroll", () => {
+        const larguraSlide = carrossel.clientWidth + 14;
+        const novoIndice = Math.round(carrossel.scrollLeft / larguraSlide);
+        if (novoIndice !== indiceAtual && novoIndice >= 0 && novoIndice < slidesDoDia.length) {
+          indiceAtual = novoIndice;
+          atualizarBolinhas(indiceAtual);
+        }
+      });
     }
   </script>
 </body>
