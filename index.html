@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Momento de Fé, a sua Palavra diária</title>
+  <title>MOMENTO DE FÉ, A SUA PALAVRA DIÁRIA</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -37,6 +37,7 @@
       z-index: 1;
       max-width: 480px;
       width: 100%;
+      height: 100%;
       max-height: 100%;
       display: flex;
       flex-direction: column;
@@ -99,7 +100,7 @@
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: 0 12px 28px rgba(15, 25, 32, 0.24);
       display: flex;
       flex-direction: column;
@@ -109,31 +110,44 @@
       overflow: hidden;
     }
     .tag-slide {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: bold;
       color: #5d7587;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       flex-shrink: 0;
     }
     .tag-hoje { color: #266b5e; }
     .texto {
-      font-size: clamp(1.12rem, 4.3vw, 1.38rem);
-      line-height: 1.48;
+      font-size: clamp(0.96rem, 3.55vw, 1.14rem);
+      line-height: 1.44;
       color: #1c2a35;
       margin: auto 0;
-      padding: 4px 0;
+      padding: 2px 4px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      text-align: left;
+      scrollbar-width: thin;
+    }
+    .texto.curto {
+      text-align: center;
+      font-size: clamp(1.08rem, 4vw, 1.28rem);
+      line-height: 1.48;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .rodape-slide {
       flex-shrink: 0;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .referencia {
       font-weight: bold;
-      font-size: 1.12rem;
+      font-size: 1.02rem;
       color: #266b5e;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .acoes {
       display: flex;
@@ -144,8 +158,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #25d366;
       color: #ffffff;
@@ -158,8 +172,8 @@
       transform: scale(1.05);
     }
     .btn-zap-icone svg {
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       fill: currentColor;
     }
     .rodape-tela {
@@ -188,7 +202,7 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
     .dica {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #eef6f2;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
@@ -218,6 +232,8 @@
 
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
     document.body.style.backgroundImage = `url("${fundoSorteado}")`;
+
+    const URL_RSS_EVANGELHO = "https://rss.evangelizo.org/v2/evangelizo_rss-pt.xml";
 
     const referencias = [
       "Salmos 23:1", "João 3:16", "Filipenses 4:13", "Romanos 8:28",
@@ -253,11 +269,63 @@
       </svg>
     `;
 
+    function formatarDataISO(data = new Date()) {
+      const ano = data.getFullYear();
+      const mes = String(data.getMonth() + 1).padStart(2, "0");
+      const dia = String(data.getDate()).padStart(2, "0");
+      return `${ano}-${mes}-${dia}`;
+    }
+
+    function limparTextoXML(texto) {
+      return texto
+        .replace(/<!\[CDATA\[|\]\]>/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    async function obterEvangelhoDeHoje() {
+      const dataHoje = formatarDataISO();
+      const guidAlvo = `${dataHoje} - EVANGELIUM`;
+      const urlProxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(URL_RSS_EVANGELHO)}`;
+
+      const resposta = await fetch(urlProxy);
+      if (!resposta.ok) {
+        throw new Error("Falha ao buscar o RSS.");
+      }
+
+      const xmlString = await resposta.text();
+      const doc = new DOMParser().parseFromString(xmlString, "application/xml");
+      const itens = Array.from(doc.querySelectorAll("item"));
+
+      const itemEvangelho =
+        itens.find((item) => limparTextoXML(item.querySelector("guid")?.textContent || "") === guidAlvo) ||
+        itens.find(
+          (item) =>
+            limparTextoXML(item.querySelector("category")?.textContent || "") === "EVANGELIUM" &&
+            limparTextoXML(item.querySelector("guid")?.textContent || "").startsWith(dataHoje)
+        );
+
+      if (!itemEvangelho) {
+        throw new Error("Evangelho de hoje não encontrado.");
+      }
+
+      const tituloCompleto = limparTextoXML(itemEvangelho.querySelector("title")?.textContent || "");
+      const partesTitulo = tituloCompleto.split(":");
+      const referencia = partesTitulo.length > 1 ? partesTitulo.slice(1).join(":").trim() : tituloCompleto;
+      const texto = limparTextoXML(itemEvangelho.querySelector("description")?.textContent || "");
+
+      return {
+        ref: referencia,
+        texto: texto,
+        curto: false
+      };
+    }
+
     function sortearItemAleatorio() {
       const ref = referencias[Math.floor(Math.random() * referencias.length)];
       const abertura = aberturas[Math.floor(Math.random() * aberturas.length)];
       const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
-      return { ref: ref, texto: abertura + " " + mensagem };
+      return { ref: ref, texto: abertura + " " + mensagem, curto: true };
     }
 
     const app = document.getElementById("app");
@@ -266,17 +334,22 @@
       weekday: "long", day: "2-digit", month: "long", year: "numeric"
     }).toLocaleUpperCase("pt-BR");
 
-    const filaSlides = [sortearItemAleatorio()];
+    const filaSlides = [{
+      ref: "EVANGELHO DE HOJE",
+      texto: "Carregando o Evangelho de hoje...",
+      curto: true
+    }];
     let indiceAtual = 0;
 
     function criarSlideHTML(item, ehInicial) {
-      const tituloSlide = ehInicial ? "★ Evangelho de Hoje ★" : "Próximo Evangelho";
+      const tituloSlide = ehInicial ? "★ EVANGELHO DE HOJE ★" : "Próximo Sorteio";
       const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
+      const classeTexto = item.curto ? "texto curto" : "texto";
       const textoZap = encodeURIComponent('EVANGELHO DE HOJE (' + item.ref + '): "' + item.texto + '"');
       return (
         '<article class="slide">' +
           '<div class="' + classeTag + '">' + tituloSlide + '</div>' +
-          '<p class="texto">“' + item.texto + '”</p>' +
+          '<p class="' + classeTexto + '">“' + item.texto + '”</p>' +
           '<div class="rodape-slide">' +
             '<div class="referencia">' + item.ref + '</div>' +
             '<div class="acoes">' +
@@ -291,7 +364,7 @@
 
     app.innerHTML =
       '<div class="topo">' +
-        '<div class="selo">Momento de Fé, a sua Palavra diária</div>' +
+        '<div class="selo">EVANGELHO DE HOJE</div>' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
       '</div>' +
       '<div class="carrossel" id="carrossel">' +
@@ -333,6 +406,21 @@
       const atual = Math.round(carrossel.scrollLeft / larguraSlide);
       if (atual >= 0 && atual < filaSlides.length) indiceAtual = atual;
     });
+
+    obterEvangelhoDeHoje()
+      .then(function (evangelho) {
+        filaSlides[0] = evangelho;
+        if (carrossel.firstElementChild) {
+          carrossel.firstElementChild.outerHTML = criarSlideHTML(evangelho, true);
+        }
+      })
+      .catch(function () {
+        const fallback = sortearItemAleatorio();
+        filaSlides[0] = fallback;
+        if (carrossel.firstElementChild) {
+          carrossel.firstElementChild.outerHTML = criarSlideHTML(fallback, true);
+        }
+      });
   </script>
 </body>
 </html>
