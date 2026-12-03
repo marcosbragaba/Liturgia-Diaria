@@ -538,7 +538,7 @@
     let indiceAtual = 0;
 
     function criarSlideHTML(item, ehInicial, rotuloExtra = "") {
-      const tituloSlide = rotuloExtra ? rotuloExtra : (ehInicial ? "★ EVANGELHO DE HOJE ★" : "Próximo Sorteio");
+      const tituloSlide = rotuloExtra ? rotuloExtra : (ehInicial ? "★ EVANGELHO DE HOJE ★" : "Próximo Evangelho");
       const classeTag = (ehInicial || rotuloExtra) ? "tag-slide tag-hoje" : "tag-slide";
       const classeTexto = item.curto ? "texto curto" : "texto";
       const textoZap = encodeURIComponent('EVANGELHO DE HOJE - UM MOMENTO DE FÉ: "' + item.texto + '"');
@@ -652,7 +652,7 @@
 
     app.innerHTML =
       '<div class="topo">' +
-        '<div class="selo">EVANGELHO DE HOJE</div>' +
+        '<div class="selo">MOMENTO DE FÉ, A SUA PALAVRA DIÁRIA</div>' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
       '</div>' +
       '<div class="carrossel" id="carrossel">' +
