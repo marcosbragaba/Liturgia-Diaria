@@ -57,18 +57,34 @@
     .tag-hoje { color: #266b5e; }
     .texto { font-size: 1.15rem; line-height: 1.6; color: #1c2a35; margin-bottom: 16px; }
     .referencia { font-weight: bold; font-size: 1.05rem; color: #266b5e; margin-bottom: 18px; }
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn-aleatorio {
+      background: #e6f4ef;
+      color: #1f5c50;
+      border: 1px solid #b9ddd0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .btn-zap {
       display: inline-block;
       background: #266b5e;
       color: #ffffff;
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
+      padding: 11px 16px;
       font-size: 0.9rem;
       font-weight: bold;
       text-decoration: none;
     }
-    .controles { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 6px; }
+    .controles { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
     .btn-nav {
       background: #ffffff;
       color: #266b5e;
@@ -81,7 +97,6 @@
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
     }
-    .contador { font-size: 0.85rem; font-weight: bold; color: #486070; }
     .dica { margin-top: 14px; font-size: 0.8rem; color: #708391; }
     .bloqueio {
       background: #ffffff;
@@ -93,13 +108,9 @@
 </head>
 <body>
   <main class="container" id="app"></main>
-
   <script>
     // Mude para false se quiser abrir direto sem ?acesso=qr
     const EXIGIR_QR = true;
-
-    // Quantos cartões iniciais aparecem na fila do dia
-    const QTD_INICIAL = 10;
 
     const referencias = [
       "Salmos 23:1", "João 3:16", "Filipenses 4:13", "Romanos 8:28",
@@ -107,7 +118,6 @@
       "Salmos 46:1", "Josué 1:9", "Salmos 91:1-2", "1 Pedro 5:7",
       "Salmos 121:1-2", "Romanos 12:12", "2 Coríntios 5:7", "Gálatas 6:9",
       "Salmos 37:5", "Isaías 40:31", "Mateus 6:33", "Hebreus 11:1"
-      // Adicione mais referências aqui se quiser maior variedade
     ];
 
     const aberturas = [
@@ -132,53 +142,24 @@
       "você nunca enfrenta as batalhas da vida sozinho."
     ];
 
-    // Gerador pseudoaleatório determinístico por semente (mantém consistência ao recarregar)
-    function criarRng(semente) {
-      let estado = semente % 2147483647;
-      if (estado <= 0) estado += 2147483646;
-      return function () {
-        estado = (estado * 16807) % 2147483647;
-        return (estado - 1) / 2147483646;
+    function sortearItemAleatorio() {
+      const ref = referencias[Math.floor(Math.random() * referencias.length)];
+      const abertura = aberturas[Math.floor(Math.random() * aberturas.length)];
+      const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
+      return {
+        ref: ref,
+        texto: `${abertura}${mensagem}`
       };
     }
-
-    function gerarVersiculos365(sementeBase = 2026) {
-      const lista = [];
-      const rng = criarRng(sementeBase);
-
-      for (let i = 0; i < 365; i++) {
-        const ref = referencias[Math.floor(rng() * referencias.length)];
-        const abertura = aberturas[Math.floor(rng() * aberturas.length)];
-        const mensagem = mensagens[Math.floor(rng() * mensagens.length)];
-
-        lista.push({
-          ref: ref,
-          texto: `${abertura} ${mensagem}`
-        });
-      }
-
-      return lista;
-    }
-
-    const hoje = new Date();
-    const inicioAno = new Date(hoje.getFullYear(), 0, 0);
-    const diaDoAno = Math.floor((hoje - inicioAno) / (1000 * 60 * 60 * 24));
-
-    const versiculos365 = gerarVersiculos365(hoje.getFullYear() * 1000 + 365);
 
     const app = document.getElementById("app");
     const params = new URLSearchParams(window.location.search);
     const veioDoQr = params.get("acesso") === "qr";
 
     if (EXIGIR_QR && !veioDoQr) {
-      app.innerHTML = `
-        <div class="bloqueio">
-          <div class="selo">Acesso Exclusivo</div>
-          <p class="texto">Para abrir o carrossel de mensagens do dia, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p>
-          <p class="dica">Conteúdo atualizado diariamente</p>
-        </div>
-      `;
+      app.innerHTML = `<div class="bloqueio"><div class="selo">Acesso Exclusivo</div><p class="texto">Para abrir as mensagens, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p><p class="dica">Conteúdo aleatório a cada leitura</p></div>`;
     } else {
+      const hoje = new Date();
       const dataFormatada = hoje.toLocaleDateString("pt-BR", {
         weekday: "long",
         day: "2-digit",
@@ -186,98 +167,10 @@
         year: "numeric"
       });
 
-      const filaAtual = [];
-      for (let i = 0; i < QTD_INICIAL; i++) {
-        filaAtual.push(versiculos365[(diaDoAno + i) % versiculos365.length]);
-      }
-
-      function criarSlideHTML(item, numeroExibicao, ehDestaqueHoje) {
-        const tituloSlide = ehDestaqueHoje ? "★ Destaque de Hoje" : `Leitura #${numeroExibicao}`;
-        const classeTag = ehDestaqueHoje ? "tag-slide tag-hoje" : "tag-slide";
-        const textoZap = encodeURIComponent(`Palavra do dia (${item.ref}): "${item.texto}"`);
-
-        return `
-          <article class="slide">
-            <div>
-              <div class="${classeTag}">${tituloSlide}</div>
-              <p class="texto">“${item.texto}”</p>
-            </div>
-            <div>
-              <div class="referencia">${item.ref}</div>
-              <a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">
-                Compartilhar no WhatsApp
-              </a>
-            </div>
-          </article>
-        `;
-      }
-
-      app.innerHTML = `
-        <div class="topo">
-          <div class="selo">Palavra do Dia</div>
-          <div class="data">${dataFormatada}</div>
-        </div>
-
-        <div class="carrossel" id="carrossel">
-          ${filaAtual.map((item, idx) => criarSlideHTML(item, idx + 1, idx === 0)).join("")}
-        </div>
-
-        <div class="controles">
-          <button class="btn-nav" id="prev" aria-label="Anterior">‹</button>
-          <span class="contador" id="contador">1 / ${filaAtual.length}</span>
-          <button class="btn-nav" id="next" aria-label="Próximo">›</button>
-        </div>
-
-        <p class="dica">Deslize ou use as setas para continuar navegando</p>
-      `;
-
-      const carrossel = document.getElementById("carrossel");
-      const contador = document.getElementById("contador");
+      const filaSlides = [sortearItemAleatorio()];
       let indiceAtual = 0;
-      let proximoOffset = filaAtual.length;
 
-      function anexarNovoSlideNoFinal() {
-        const item = versiculos365[(diaDoAno + proximoOffset) % versiculos365.length];
-        filaAtual.push(item);
-        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(item, filaAtual.length, false));
-        proximoOffset++;
-      }
-
-      function atualizarUI() {
-        contador.textContent = `${indiceAtual + 1} / ${filaAtual.length}`;
-      }
-
-      function irPara(novoIndice) {
-        if (novoIndice < 0) return;
-        while (novoIndice >= filaAtual.length - 1) {
-          anexarNovoSlideNoFinal();
-        }
-        indiceAtual = novoIndice;
-        const larguraSlide = carrossel.clientWidth + 14;
-        carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
-        atualizarUI();
-      }
-
-      document.getElementById("prev").addEventListener("click", () => {
-        if (indiceAtual > 0) irPara(indiceAtual - 1);
-      });
-
-      document.getElementById("next").addEventListener("click", () => {
-        irPara(indiceAtual + 1);
-      });
-
-      carrossel.addEventListener("scroll", () => {
-        const larguraSlide = carrossel.clientWidth + 14;
-        const atual = Math.round(carrossel.scrollLeft / larguraSlide);
-        if (atual !== indiceAtual && atual >= 0) {
-          indiceAtual = atual;
-          if (indiceAtual >= filaAtual.length - 2) {
-            anexarNovoSlideNoFinal();
-          }
-          atualizarUI();
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+      function criarSlideHTML(item, ehInicial) {
+        const tituloSlide = ehInicial ? "★ Versículo Aleatório" : "Novo Sorteio";
+        const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
+        const textoZap = encodeURIComponent(`Palavra (${item.ref}): "${item.
