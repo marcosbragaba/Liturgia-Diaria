@@ -16,15 +16,26 @@
     body {
       font-family: Arial, sans-serif;
       background-color: #24323d;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
       color: #24323d;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 10px 14px;
       position: relative;
+    }
+    .camada-fundo {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .camada-fundo.ativa {
+      opacity: 1;
     }
     body::before {
       content: "";
@@ -90,20 +101,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
       box-shadow: 0 8px 20px rgba(15, 25, 32, 0.18);
     }
-    .icone-biblia {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.88);
-      padding: 2px;
-      flex-shrink: 0;
-    }
     .quadro-inferior {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.82);
       color: #1c2a35;
       border-radius: 20px;
       padding: 16px;
@@ -132,7 +133,7 @@
       gap: 20px;
     }
     .btn-nav {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.92);
       color: #266b5e;
       border: 1px solid #cfe3dc;
       border-radius: 50%;
@@ -151,6 +152,8 @@
   </style>
 </head>
 <body>
+  <div class="camada-fundo ativa" id="fundo-a"></div>
+  <div class="camada-fundo" id="fundo-b"></div>
   <main class="container" id="app"></main>
   <script>
     const fundosBiblicos = [
@@ -172,8 +175,34 @@
       "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80"
     ];
 
-    const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
-    document.body.style.backgroundImage = `url("${fundoSorteado}")`;
+    const fundoA = document.getElementById("fundo-a");
+    const fundoB = document.getElementById("fundo-b");
+    let camadaAtual = fundoA;
+    let camadaProxima = fundoB;
+    let indiceFundo = Math.floor(Math.random() * fundosBiblicos.length);
+
+    camadaAtual.style.backgroundImage = `url("${fundosBiblicos[indiceFundo]}")`;
+
+    function sortearProximoFundo() {
+      if (fundosBiblicos.length <= 1) return fundosBiblicos[0];
+      let proximo = Math.floor(Math.random() * fundosBiblicos.length);
+      if (proximo === indiceFundo) {
+        proximo = (indiceFundo + 1) % fundosBiblicos.length;
+      }
+      indiceFundo = proximo;
+      return fundosBiblicos[indiceFundo];
+    }
+
+    setInterval(function () {
+      const proximaImagem = sortearProximoFundo();
+      camadaProxima.style.backgroundImage = `url("${proximaImagem}")`;
+      camadaProxima.classList.add("ativa");
+      camadaAtual.classList.remove("ativa");
+
+      const temp = camadaAtual;
+      camadaAtual = camadaProxima;
+      camadaProxima = temp;
+    }, 4000);
 
     const app = document.getElementById("app");
     const hoje = new Date();
@@ -184,10 +213,7 @@
     app.innerHTML =
       '<div class="topo">' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
-        '<h1 class="titulo-evangelho" id="titulo-evangelho">' +
-          '<img class="icone-biblia" src="biblia.jpg" alt="Desenho de uma Bíblia" />' +
-          '<span>Evangelho de Hoje</span>' +
-        '</h1>' +
+        '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
       '</div>' +
       '<section class="quadro-inferior" id="quadro-inferior"></section>' +
       '<div class="rodape-tela">' +
