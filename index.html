@@ -87,7 +87,7 @@
       100% { transform: translateX(-100%); }
     }
     .titulo-evangelho {
-      font-family: 'Kage', Arial, sans-serif;
+      font-family: "Kage", Arial, sans-serif;
       width: 100%;
       padding: 7px 12px;
       background: rgba(251, 244, 228, 0.72);
@@ -121,7 +121,6 @@
     .quadro-inferior p {
       margin-bottom: 12px;
       text-align: justify;
-      hyphens: auto;
     }
     .quadro-inferior p:last-child {
       margin-bottom: 0;
@@ -163,229 +162,227 @@
   <div class="camada-fundo" id="fundo-b"></div>
   <main class="container" id="app"></main>
   <script>
-    const fundosBiblicos = [
-      "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80"
-    ];
-
-    const fundoA = document.getElementById("fundo-a");
-    const fundoB = document.getElementById("fundo-b");
-    let camadaAtual = fundoA;
-    let camadaProxima = fundoB;
-    let indiceFundo = Math.floor(Math.random() * fundosBiblicos.length);
-
-    camadaAtual.style.backgroundImage = `url("${fundosBiblicos[indiceFundo]}")`;
-
-    function sortearProximoFundo() {
-      if (fundosBiblicos.length <= 1) return fundosBiblicos[0];
-      let proximo = Math.floor(Math.random() * fundosBiblicos.length);
-      if (proximo === indiceFundo) {
-        proximo = (indiceFundo + 1) % fundosBiblicos.length;
-      }
-      indiceFundo = proximo;
-      return fundosBiblicos[indiceFundo];
-    }
-
-    setInterval(function () {
-      const proximaImagem = sortearProximoFundo();
-      camadaProxima.style.backgroundImage = `url("${proximaImagem}")`;
-      camadaProxima.classList.add("ativa");
-      camadaAtual.classList.remove("ativa");
-
-      const temp = camadaAtual;
-      camadaAtual = camadaProxima;
-      camadaProxima = temp;
-    }, 4000);
-
-    const app = document.getElementById("app");
-    const dataBaseHoje = new Date();
-    let dataSelecionada = new Date(dataBaseHoje.getFullYear(), dataBaseHoje.getMonth(), dataBaseHoje.getDate());
-
-    function formatarDataLonga(dataObj) {
-      return dataObj.toLocaleDateString("pt-BR", {
-        weekday: "long", day: "2-digit", month: "long", year: "numeric"
-      }).toLocaleUpperCase("pt-BR");
-    }
-
-    function formatarDataISO(dataObj) {
-      const ano = dataObj.getFullYear();
-      const mes = String(dataObj.getMonth() + 1).padStart(2, "0");
-      const dia = String(dataObj.getDate()).padStart(2, "0");
-      return `${ano}-${mes}-${dia}`;
-    }
-
-    function mesmaData(d1, d2) {
-      return (
-        d1.getFullYear() === d2.getFullYear() &&
-        d1.getMonth() === d2.getMonth() &&
-        d1.getDate() === d2.getDate()
-      );
-    }
-
-    app.innerHTML =
-      '<div class="topo">' +
-        '<div class="faixa-data"><div class="data-animada" id="data-animada">' + formatarDataLonga(dataSelecionada) + '</div></div>' +
-        '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
-      '</div>' +
-      '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>' +
-      '<div class="rodape-tela">' +
-        '<div class="controles">' +
-          '<button class="btn-nav" id="prev" type="button" aria-label="Evangelho anterior">‹</button>' +
-          '<button class="btn-nav" id="next" type="button" aria-label="Próximo Evangelho">›</button>' +
-        '</div>' +
-        '<p class="dica">Deslize ou use as setas para mudar o dia</p>' +
-      '</div>';
-
-    const dataAnimadaEl = document.getElementById("data-animada");
-    const quadroInferior = document.getElementById("quadro-inferior");
-
-    function escaparHTML(str) {
-      return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
-    }
-
-    function limparTextoEvangelho(texto) {
-      return String(texto)
-        .replace(/Conferência Nacional dos Bispos do Brasil\s*©?\s*Todos os direitos reservados\.?/gi, "")
-        .replace(/Ajude a Canção Nova!?\s*/gi, "")
-        .replace(/^\s*0%\s*$/gm, "")
-        .replace(/^\s*Doar\s*$/gim, "")
-        .replace(/(?:\s+x|\nx)\s*$/i, "")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
-    }
-
-    function destacarVersiculosHTML(textoEscapado, ehLinhaEspecial) {
-      if (ehLinhaEspecial) return textoEscapado;
-      return textoEscapado.replace(/(^|[\s(«“"])(\d{1,3})(?=[\s.,;:!?»”")-]|$)/g, "$1<strong>$2</strong>");
-    }
-
-    function formatarEvangelhoHTML(texto) {
-      const linhasSeparadas = String(texto)
-        .replace(/(Evangelho\s*\([^\)]*\))/gi, "\n$1\n")
-        .replace(/(-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.)/gi, "\n$1\n")
-        .replace(/(-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!)/gi, "\n$1\n")
-        .replace(/(Proclamação do Evangelho de Jesus Cristo segundo [^\n\.]+(?:\.[^\n]+)?)/gi, "\n$1\n")
-        .replace(/(-?\s*Glória a vós, Senhor\.)/gi, "\n- Glória a vós, Senhor.\n");
-
-      const blocos = linhasSeparadas
-        .split(/\n+/)
-        .map(linha => linha.trim())
-        .filter(linha => linha !== "");
-
-      const negritosExatos = [
-        /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
-        /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
-        /^-?\s*Glória a vós, Senhor\.$/i
+    (function () {
+      var fundosBiblicos = [
+        "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
+        "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80"
       ];
 
-      const linhasCabecalhoOuAclamacao = [
-        /^Evangelho\s*\([^\)]*\)$/i,
-        /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
-        /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
-        /^Proclamação do Evangelho de Jesus Cristo segundo/i,
-        /^-?\s*Glória a vós, Senhor\.$/i
-      ];
+      var fundoA = document.getElementById("fundo-a");
+      var fundoB = document.getElementById("fundo-b");
+      var camadaAtual = fundoA;
+      var camadaProxima = fundoB;
+      var indiceFundo = Math.floor(Math.random() * fundosBiblicos.length);
 
-      return blocos.map(bloco => {
-        const seguro = escaparHTML(bloco);
-        const ehNegrito = negritosExatos.some(regex => regex.test(bloco));
-        const ehEspecial = linhasCabecalhoOuAclamacao.some(regex => regex.test(bloco));
+      camadaAtual.style.backgroundImage = "url(\"" + fundosBiblicos[indiceFundo] + "\")";
 
-        if (ehNegrito) {
-          return `<p><strong>${seguro}</strong></p>`;
+      function sortearProximoFundo() {
+        if (fundosBiblicos.length <= 1) return fundosBiblicos[0];
+        var proximo = Math.floor(Math.random() * fundosBiblicos.length);
+        if (proximo === indiceFundo) {
+          proximo = (indiceFundo + 1) % fundosBiblicos.length;
         }
-        return `<p>${destacarVersiculosHTML(seguro, ehEspecial)}</p>`;
-      }).join("");
-    }
-
-    function buscarJsonParaData(dataObj) {
-      const iso = formatarDataISO(dataObj);
-      const candidatos = [`./evangelhos/${iso}.json`];
-      if (mesmaData(dataObj, dataBaseHoje)) {
-        candidatos.push("./evangelho.json");
+        indiceFundo = proximo;
+        return fundosBiblicos[indiceFundo];
       }
 
-      function tentarProximo(indice) {
-        if (indice >= candidatos.length) {
-          return Promise.reject(new Error("Sem arquivo para esta data"));
+      setInterval(function () {
+        var proximaImagem = sortearProximoFundo();
+        camadaProxima.style.backgroundImage = "url(\"" + proximaImagem + "\")";
+        camadaProxima.classList.add("ativa");
+        camadaAtual.classList.remove("ativa");
+
+        var temp = camadaAtual;
+        camadaAtual = camadaProxima;
+        camadaProxima = temp;
+      }, 4000);
+
+      var app = document.getElementById("app");
+      var dataBaseHoje = new Date();
+      var dataSelecionada = new Date(dataBaseHoje.getFullYear(), dataBaseHoje.getMonth(), dataBaseHoje.getDate());
+
+      function formatarDataLonga(dataObj) {
+        return dataObj.toLocaleDateString("pt-BR", {
+          weekday: "long", day: "2-digit", month: "long", year: "numeric"
+        }).toLocaleUpperCase("pt-BR");
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function formatarDataISO(dataObj) {
+        return dataObj.getFullYear() + "-" + pad2(dataObj.getMonth() + 1) + "-" + pad2(dataObj.getDate());
+      }
+
+      function mesmaData(d1, d2) {
+        return (
+          d1.getFullYear() === d2.getFullYear() &&
+          d1.getMonth() === d2.getMonth() &&
+          d1.getDate() === d2.getDate()
+        );
+      }
+
+      app.innerHTML =
+        "<div class=\"topo\">" +
+          "<div class=\"faixa-data\"><div class=\"data-animada\" id=\"data-animada\">" + formatarDataLonga(dataSelecionada) + "</div></div>" +
+          "<h1 class=\"titulo-evangelho\" id=\"titulo-evangelho\">Evangelho de Hoje</h1>" +
+        "</div>" +
+        "<section class=\"quadro-inferior\" id=\"quadro-inferior\"><p>A carregar o Evangelho de hoje...</p></section>" +
+        "<div class=\"rodape-tela\">" +
+          "<div class=\"controles\">" +
+            "<button class=\"btn-nav\" id=\"prev\" type=\"button\" aria-label=\"Evangelho anterior\">‹</button>" +
+            "<button class=\"btn-nav\" id=\"next\" type=\"button\" aria-label=\"Proximo Evangelho\">›</button>" +
+          "</div>" +
+          "<p class=\"dica\">Deslize ou use as setas para mudar o dia</p>" +
+        "</div>";
+
+      var dataAnimadaEl = document.getElementById("data-animada");
+      var quadroInferior = document.getElementById("quadro-inferior");
+
+      function escaparHTML(str) {
+        return String(str)
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """)
+          .replace(/'/g, "'");
+      }
+
+      function limparTextoEvangelho(texto) {
+        return String(texto)
+          .replace(/Conferência Nacional dos Bispos do Brasil\s*©?\s*Todos os direitos reservados\.?/gi, "")
+          .replace(/Ajude a Canção Nova!?\s*/gi, "")
+          .replace(/^\s*0%\s*$/gm, "")
+          .replace(/^\s*Doar\s*$/gim, "")
+          .replace(/\s+x\s*$/i, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      function destacarVersiculosHTML(textoEscapado) {
+        return textoEscapado.replace(/(^|\s|\()(\d{1,3})(?=[\s.,;:!?)-]|$)/g, "$1<strong>$2</strong>");
+      }
+
+      function formatarEvangelhoHTML(texto) {
+        var linhas = String(texto)
+          .split(/\n+/)
+          .map(function (l) { return l.trim(); })
+          .filter(function (l) { return l !== ""; });
+
+        var negritosExatos = [
+          /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
+          /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
+          /^-?\s*Glória a vós, Senhor\.$/i
+        ];
+
+        var linhasFixas = [
+          /^Evangelho\s*\(/i,
+          /^-?\s*Aleluia,/i,
+          /^-?\s*Buscai o Senhor/i,
+          /^Proclamação do Evangelho de Jesus Cristo segundo/i,
+          /^-?\s*Glória a vós, Senhor\./i
+        ];
+
+        return linhas.map(function (linha) {
+          var seguro = escaparHTML(linha);
+          var ehNegrito = negritosExatos.some(function (rx) { return rx.test(linha); });
+          var ehFixa = linhasFixas.some(function (rx) { return rx.test(linha); });
+
+          if (ehNegrito) {
+            return "<p><strong>" + seguro + "</strong></p>";
+          }
+          if (ehFixa) {
+            return "<p>" + seguro + "</p>";
+          }
+          return "<p>" + destacarVersiculosHTML(seguro) + "</p>";
+        }).join("");
+      }
+
+      function buscarJsonParaData(dataObj) {
+        var iso = formatarDataISO(dataObj);
+        var candidatos = ["./evangelhos/" + iso + ".json"];
+        if (mesmaData(dataObj, dataBaseHoje)) {
+          candidatos.push("./evangelho.json");
         }
-        const url = `${candidatos[indice]}?v=${Date.now()}`;
-        return fetch(url, { cache: "no-store" })
-          .then(function (resposta) {
-            if (!resposta.ok) {
+
+        function tentarProximo(indice) {
+          if (indice >= candidatos.length) {
+            return Promise.reject(new Error("Sem ficheiro para esta data"));
+          }
+          var url = candidatos[indice] + "?v=" + Date.now();
+          return fetch(url, { cache: "no-store" })
+            .then(function (resposta) {
+              if (!resposta.ok) {
+                return tentarProximo(indice + 1);
+              }
+              return resposta.json();
+            })
+            .catch(function () {
               return tentarProximo(indice + 1);
+            });
+        }
+
+        return tentarProximo(0);
+      }
+
+      function carregarEvangelho() {
+        if (!quadroInferior) return;
+        dataAnimadaEl.textContent = formatarDataLonga(dataSelecionada);
+        quadroInferior.scrollTop = 0;
+        quadroInferior.innerHTML = "<p>A carregar o Evangelho...</p>";
+
+        buscarJsonParaData(dataSelecionada)
+          .then(function (dados) {
+            if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
+              var textoLimpo = limparTextoEvangelho(dados.evangelho);
+              if (!textoLimpo) {
+                quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
+                return;
+              }
+              quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
+            } else {
+              quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
             }
-            return resposta.json();
           })
           .catch(function () {
-            return tentarProximo(indice + 1);
+            quadroInferior.innerHTML = "<p>Não há Evangelho guardado para " + formatarDataISO(dataSelecionada) + ".</p>";
           });
       }
 
-      return tentarProximo(0);
-    }
+      function mudarDia(deltaDias) {
+        dataSelecionada = new Date(
+          dataSelecionada.getFullYear(),
+          dataSelecionada.getMonth(),
+          dataSelecionada.getDate() + deltaDias
+        );
+        carregarEvangelho();
+      }
 
-    function carregarEvangelho() {
-      if (!quadroInferior) return;
-      dataAnimadaEl.textContent = formatarDataLonga(dataSelecionada);
-      quadroInferior.scrollTop = 0;
-      quadroInferior.innerHTML = "<p>Carregando o Evangelho...</p>";
-
-      buscarJsonParaData(dataSelecionada)
-        .then(function (dados) {
-          if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
-            const textoLimpo = limparTextoEvangelho(dados.evangelho);
-            if (!textoLimpo) {
-              quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
-              return;
-            }
-            quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
-          } else {
-            quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
-          }
-        })
-        .catch(function () {
-          quadroInferior.innerHTML = `<p>Não há Evangelho salvo para ${formatarDataISO(dataSelecionada)}.</p>`;
-        });
-    }
-
-    function mudarDia(deltaDias) {
-      dataSelecionada = new Date(
-        dataSelecionada.getFullYear(),
-        dataSelecionada.getMonth(),
-        dataSelecionada.getDate() + deltaDias
-      );
       carregarEvangelho();
-    }
 
-    carregarEvangelho();
+      document.getElementById("prev").addEventListener("click", function () {
+        mudarDia(-1);
+      });
 
-    document.getElementById("prev").addEventListener("click", function () {
-      mudarDia(-1);
-    });
-
-    document.getElementById("next").addEventListener("click", function () {
-      mudarDia(1);
-    });
+      document.getElementById("next").addEventListener("click", function () {
+        mudarDia(1);
+      });
+    })();
   </script>
 </body>
 </html>
