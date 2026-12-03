@@ -148,7 +148,7 @@
       const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
       return {
         ref: ref,
-        texto: `${abertura}${mensagem}`
+        texto: `${abertura} ${mensagem}`
       };
     }
 
@@ -173,4 +173,76 @@
       function criarSlideHTML(item, ehInicial) {
         const tituloSlide = ehInicial ? "★ Versículo Aleatório" : "Novo Sorteio";
         const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
-        const textoZap = encodeURIComponent(`Palavra (${item.ref}): "${item.
+        const textoZap = encodeURIComponent(`Palavra (${item.ref}): "${item.texto}"`);
+
+        return `
+          <article class="slide">
+            <div>
+              <div class="${classeTag}">${tituloSlide}</div>
+              <p class="texto">“${item.texto}”</p>
+            </div>
+            <div>
+              <div class="referencia">${item.ref}</div>
+              <div class="acoes">
+                <button class="btn-aleatorio" type="button" onclick="gerarProximoAleatorio()">Novo Aleatório</button>
+                <a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      app.innerHTML = `
+        <div class="topo">
+          <div class="selo">Palavra Aleatória</div>
+          <div class="data">${dataFormatada}</div>
+        </div>
+
+        <div class="carrossel" id="carrossel">
+          ${criarSlideHTML(filaSlides[0], true)}
+        </div>
+
+        <div class="controles">
+          <button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>
+          <button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">›</button>
+        </div>
+
+        <p class="dica">Toque em "Novo Aleatório" ou deslize para sortear outro versículo</p>
+      `;
+
+      const carrossel = document.getElementById("carrossel");
+
+      function rolarParaIndice(idx) {
+        indiceAtual = Math.max(0, Math.min(idx, filaSlides.length - 1));
+        const larguraSlide = carrossel.clientWidth + 14;
+        carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
+      }
+
+      window.gerarProximoAleatorio = function () {
+        const novoItem = sortearItemAleatorio();
+        filaSlides.push(novoItem);
+        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(novoItem, false));
+        rolarParaIndice(filaSlides.length - 1);
+      };
+
+      document.getElementById("prev").addEventListener("click", () => {
+        if (indiceAtual > 0) {
+          rolarParaIndice(indiceAtual - 1);
+        }
+      });
+
+      document.getElementById("next").addEventListener("click", () => {
+        window.gerarProximoAleatorio();
+      });
+
+      carrossel.addEventListener("scroll", () => {
+        const larguraSlide = carrossel.clientWidth + 14;
+        const atual = Math.round(carrossel.scrollLeft / larguraSlide);
+        if (atual >= 0 && atual < filaSlides.length) {
+          indiceAtual = atual;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
