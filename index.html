@@ -100,7 +100,7 @@
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 20px;
-      padding: 14px 16px 12px;
+      padding: 16px 16px 14px;
       box-shadow: 0 12px 28px rgba(15, 25, 32, 0.24);
       display: flex;
       flex-direction: column;
@@ -152,8 +152,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: #25d366;
       color: #ffffff;
@@ -166,199 +166,10 @@
       transform: scale(1.05);
     }
     .btn-zap-icone svg {
-      width: 23px;
-      height: 23px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
-
-    /* Widget Calendario */
-    .gaveta-calendario {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 14px;
-      padding: 6px 8px;
-      box-shadow: 0 6px 18px rgba(15, 25, 32, 0.22);
-      display: none;
-    }
-    .gaveta-calendario.aberto {
-      display: block;
-    }
-    #cn-calendar {
-      float: left;
-      width: 100%;
-      margin: 0;
-      position: relative;
-      border: 1px solid #cccccc;
-      border-bottom-width: 2px;
-      border-radius: 4px;
-      background: #ffffff;
-    }
-    #wp-calendar {
-      float: left;
-      width: 100%;
-      padding: 0;
-      border-bottom: 0;
-      border-collapse: collapse;
-    }
-    #wp-calendar thead {
-      height: 10px;
-      border-top: 1px solid #d5d5d5;
-      background-color: #eee;
-    }
-    #wp-calendar .calendar-day,
-    #wp-calendar .calendar-day:active {
-      text-decoration: none;
-      background-color: #e6f5ff;
-    }
-    #wp-calendar thead th {
-      padding: 4px;
-      color: #005c99;
-      text-align: center;
-      font-size: 10px;
-    }
-    #wp-calendar tbody td {
-      width: 40px;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      font-weight: normal;
-      color: #555;
-      line-height: 21px;
-      text-align: center;
-      border-top: 1px solid #d5d5d5;
-    }
-    #wp-calendar tbody td+td {
-      border-left: 1px solid #d5d5d5;
-    }
-    #wp-calendar tbody td a {
-      display: block;
-      height: 21px;
-      font-weight: bold;
-      line-height: 21px;
-    }
-    #wp-calendar tbody td a:hover {
-      background-color: #eeeeee;
-    }
-    #wp-calendar tbody td#today,
-    #wp-calendar tbody td#today a {
-      font-weight: bold;
-      text-decoration: none;
-      background-color: #005c99;
-      color: #ffffff;
-    }
-    #cn-calendar a:link,
-    #cn-calendar a:visited {
-      color: #005c99;
-      text-decoration: none;
-    }
-    #cn-calendar a:hover,
-    #cn-calendar a:active,
-    #cn-calendar a:focus {
-      color: #006bb3;
-      text-decoration: none;
-    }
-    a.caption-date,
-    a.caption-date2,
-    #cn-calendar .search-by,
-    .mes-atual {
-      font-family: Arial, sans-serif;
-      font-size: 11px;
-      line-height: 20px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-    #cn-calendar .widget-title {
-      position: relative;
-      float: left;
-      width: 100%;
-      margin: 0;
-      padding-left: 10px;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      font-weight: bold;
-      color: #005c99;
-      text-transform: uppercase;
-      border: none;
-      border-left: 4px solid #005c99;
-      border-radius: 4px 0 0 0;
-      line-height: 28px;
-      border-bottom: 1px solid #cccccc;
-      box-sizing: border-box;
-      text-align: left;
-    }
-    #cn-calendar .search-by {
-      display: block;
-      position: absolute;
-      top: 4px;
-      right: 10px;
-      color: #888;
-      font-size: 9px;
-    }
-    #cn-calendar #nav-calendar {
-      position: relative;
-      float: left;
-      width: 100%;
-      height: 20px;
-      margin: 3px 0 4px 0;
-    }
-    #cn-calendar a.caption-date,
-    #cn-calendar a.caption-date2 {
-      position: absolute;
-      display: block;
-      top: 0;
-      color: #888888;
-    }
-    #cn-calendar a.caption-date {
-      left: 12px;
-      z-index: 2;
-    }
-    #cn-calendar a.caption-date2 {
-      right: 12px;
-      z-index: 3;
-    }
-    #cn-calendar a.caption-date:hover,
-    #cn-calendar a.caption-date2:hover {
-      color: #005c99;
-      text-decoration: none;
-    }
-    #cn-calendar a.caption-date:before,
-    #cn-calendar a.caption-date2:after {
-      content: "";
-      position: relative;
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      top: 1px;
-      padding: 5px;
-      box-shadow: -2px -2px 0 1px rgba(0,0,0,.15);
-      cursor: pointer;
-      -webkit-transition: box-shadow .3s ease-in-out 0s;
-      transition: box-shadow .2s ease-in-out 0s;
-      background: #ffffff;
-    }
-    #cn-calendar a.caption-date:before {
-      -webkit-transform: rotate(-45deg);
-      transform: rotate(-45deg);
-    }
-    #cn-calendar a.caption-date2:after {
-      -webkit-transform: rotate(140deg);
-      transform: rotate(140deg);
-    }
-    #cn-calendar a.caption-date:hover:before,
-    #cn-calendar a.caption-date2:hover:after {
-      box-shadow: -2px -2px 0 1px rgba(0, 92, 153, 1);
-    }
-    #cn-calendar .mes-atual {
-      position: relative;
-      display: block;
-      margin: 0 auto;
-      font-weight: bold;
-      color: #555555;
-      text-align: center;
-      z-index: 1;
-    }
-
     .rodape-tela {
       flex-shrink: 0;
       display: flex;
@@ -370,36 +181,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 20px;
     }
     .btn-nav {
       background: rgba(255, 255, 255, 0.95);
       color: #266b5e;
       border: 1px solid #cfe3dc;
       border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      font-size: 1.25rem;
+      width: 40px;
+      height: 40px;
+      font-size: 1.3rem;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-    }
-    .btn-cal {
-      background: rgba(255, 255, 255, 0.95);
-      color: #005c99;
-      border: 1px solid #cfe3dc;
-      border-radius: 20px;
-      height: 38px;
-      padding: 0 14px;
-      font-size: 0.78rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
     .dica {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #eef6f2;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
@@ -482,8 +279,9 @@
         .trim();
     }
 
-    async function obterEvangelhoPorData(dataISO = formatarDataISO()) {
-      const guidAlvo = `${dataISO} - EVANGELIUM`;
+    async function obterEvangelhoDeHoje() {
+      const dataHoje = formatarDataISO();
+      const guidAlvo = `${dataHoje} - EVANGELIUM`;
       const urlProxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(URL_RSS_EVANGELHO)}`;
 
       const resposta = await fetch(urlProxy);
@@ -500,11 +298,11 @@
         itens.find(
           (item) =>
             limparTextoXML(item.querySelector("category")?.textContent || "") === "EVANGELIUM" &&
-            limparTextoXML(item.querySelector("guid")?.textContent || "").startsWith(dataISO)
+            limparTextoXML(item.querySelector("guid")?.textContent || "").startsWith(dataHoje)
         );
 
       if (!itemEvangelho) {
-        throw new Error("Evangelho da data não encontrado.");
+        throw new Error("Evangelho de hoje não encontrado.");
       }
 
       const texto = limparTextoEvangelho(itemEvangelho.querySelector("description")?.textContent || "");
@@ -523,13 +321,9 @@
 
     const app = document.getElementById("app");
     const hoje = new Date();
-    const hojeISO = formatarDataISO(hoje);
     const dataFormatada = hoje.toLocaleDateString("pt-BR", {
       weekday: "long", day: "2-digit", month: "long", year: "numeric"
     }).toLocaleUpperCase("pt-BR");
-
-    let anoCalendario = hoje.getFullYear();
-    let mesCalendario = hoje.getMonth();
 
     const filaSlides = [{
       texto: "Carregando o Evangelho de hoje...",
@@ -537,9 +331,9 @@
     }];
     let indiceAtual = 0;
 
-    function criarSlideHTML(item, ehInicial, rotuloExtra = "") {
-      const tituloSlide = rotuloExtra ? rotuloExtra : (ehInicial ? "★ EVANGELHO DE HOJE ★" : "Próximo Evangelho");
-      const classeTag = (ehInicial || rotuloExtra) ? "tag-slide tag-hoje" : "tag-slide";
+    function criarSlideHTML(item, ehInicial) {
+      const tituloSlide = ehInicial ? "★ EVANGELHO DE HOJE ★" : "Próximo Sorteio";
+      const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
       const classeTexto = item.curto ? "texto curto" : "texto";
       const textoZap = encodeURIComponent('EVANGELHO DE HOJE - UM MOMENTO DE FÉ: "' + item.texto + '"');
       return (
@@ -557,127 +351,23 @@
       );
     }
 
-    function renderizarCalendario() {
-      const containerCal = document.getElementById("cn-calendar");
-      if (!containerCal) return;
-
-      const primeiroDiaSemana = new Date(anoCalendario, mesCalendario, 1).getDay();
-      const totalDiasMes = new Date(anoCalendario, mesCalendario + 1, 0).getDate();
-      const nomeMesAno = new Date(anoCalendario, mesCalendario, 1)
-        .toLocaleDateString("pt-BR", { month: "long", year: "numeric" })
-        .toUpperCase("pt-BR");
-
-      const diasSemana = ["D", "S", "T", "Q", "Q", "S", "S"];
-      let linhas = "<tr>";
-      let celula = 0;
-
-      for (let i = 0; i < primeiroDiaSemana; i++) {
-        linhas += "<td>&nbsp;</td>";
-        celula++;
-      }
-
-      for (let dia = 1; dia <= totalDiasMes; dia++) {
-        if (celula === 7) {
-          linhas += "</tr><tr>";
-          celula = 0;
-        }
-        const dataISO = `${anoCalendario}-${String(mesCalendario + 1).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
-        const ehHoje = dataISO === hojeISO;
-        const idAttr = ehHoje ? ' id="today"' : "";
-        const classeDia = ehHoje ? "" : ' class="calendar-day"';
-        linhas += `<td${idAttr}${classeDia}><a href="#" data-data="${dataISO}">${dia}</a></td>`;
-        celula++;
-      }
-
-      while (celula > 0 && celula < 7) {
-        linhas += "<td>&nbsp;</td>";
-        celula++;
-      }
-      linhas += "</tr>";
-
-      containerCal.innerHTML =
-        '<h2 class="widget-title">Calendário<span class="search-by">Evangelho</span></h2>' +
-        '<div id="nav-calendar">' +
-          '<a href="#" class="caption-date" id="cal-prev" aria-label="Mês anterior"></a>' +
-          '<span class="mes-atual">' + nomeMesAno + '</span>' +
-          '<a href="#" class="caption-date2" id="cal-next" aria-label="Próximo mês"></a>' +
-        '</div>' +
-        '<table id="wp-calendar">' +
-          '<thead><tr>' + diasSemana.map((d) => `<th>${d}</th>`).join("") + '</tr></thead>' +
-          '<tbody>' + linhas + '</tbody>' +
-        '</table>';
-
-      document.getElementById("cal-prev").addEventListener("click", function (e) {
-        e.preventDefault();
-        mesCalendario--;
-        if (mesCalendario < 0) {
-          mesCalendario = 11;
-          anoCalendario--;
-        }
-        renderizarCalendario();
-      });
-
-      document.getElementById("cal-next").addEventListener("click", function (e) {
-        e.preventDefault();
-        mesCalendario++;
-        if (mesCalendario > 11) {
-          mesCalendario = 0;
-          anoCalendario++;
-        }
-        renderizarCalendario();
-      });
-
-      containerCal.querySelectorAll("tbody a[data-data]").forEach(function (link) {
-        link.addEventListener("click", function (e) {
-          e.preventDefault();
-          const dataEscolhida = this.getAttribute("data-data");
-          const [a, m, d] = dataEscolhida.split("-");
-          const rotulo = `★ EVANGELHO (${d}/${m}/${a}) ★`;
-
-          obterEvangelhoPorData(dataEscolhida)
-            .then(function (itemData) {
-              filaSlides.push(itemData);
-              carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(itemData, false, rotulo));
-              rolarParaIndice(filaSlides.length - 1);
-            })
-            .catch(function () {
-              const fallback = sortearItemAleatorio();
-              filaSlides.push(fallback);
-              carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(fallback, false, rotulo));
-              rolarParaIndice(filaSlides.length - 1);
-            });
-        });
-      });
-    }
-
     app.innerHTML =
       '<div class="topo">' +
-        '<div class="selo">MOMENTO DE FÉ, A SUA PALAVRA DIÁRIA</div>' +
+        '<div class="selo">EVANGELHO DE HOJE</div>' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
       '</div>' +
       '<div class="carrossel" id="carrossel">' +
         criarSlideHTML(filaSlides[0], true) +
       '</div>' +
-      '<div class="gaveta-calendario" id="gaveta-calendario">' +
-        '<div id="cn-calendar"></div>' +
-      '</div>' +
       '<div class="rodape-tela">' +
         '<div class="controles">' +
           '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
-          '<button class="btn-cal" id="toggle-cal" type="button">Calendário</button>' +
           '<button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">›</button>' +
         '</div>' +
         '<p class="dica">Deslize ou use as setas para ver mais opções</p>' +
       '</div>';
 
     const carrossel = document.getElementById("carrossel");
-    const gavetaCalendario = document.getElementById("gaveta-calendario");
-
-    renderizarCalendario();
-
-    document.getElementById("toggle-cal").addEventListener("click", function () {
-      gavetaCalendario.classList.toggle("aberto");
-    });
 
     function rolarParaIndice(idx) {
       indiceAtual = Math.max(0, Math.min(idx, filaSlides.length - 1));
@@ -706,7 +396,7 @@
       if (atual >= 0 && atual < filaSlides.length) indiceAtual = atual;
     });
 
-    obterEvangelhoPorData(hojeISO)
+    obterEvangelhoDeHoje()
       .then(function (evangelho) {
         filaSlides[0] = evangelho;
         if (carrossel.firstElementChild) {
