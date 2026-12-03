@@ -65,17 +65,17 @@
       width: 100%;
       overflow: hidden;
       white-space: nowrap;
-      padding: 1px 0;
+      padding: 2px 0;
     }
     .data-animada {
       display: inline-block;
-      font-size: 0.9rem;
+      font-size: 1.22rem;
       font-weight: bold;
       color: #f3f9f6;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
-      animation: deslizarDireitaParaEsquerda 11s linear infinite;
+      animation: deslizarDireitaParaEsquerda 14s linear infinite;
     }
     @keyframes deslizarDireitaParaEsquerda {
       0% { transform: translateX(110%); }
@@ -572,7 +572,7 @@
       let celula = 0;
 
       for (let i = 0; i < primeiroDiaSemana; i++) {
-        linhas += "<td> </td>";
+        linhas += "<td>&nbsp;</td>";
         celula++;
       }
 
@@ -590,7 +590,7 @@
       }
 
       while (celula > 0 && celula < 7) {
-        linhas += "<td> </td>";
+        linhas += "<td>&nbsp;</td>";
         celula++;
       }
       linhas += "</tr>";
