@@ -73,41 +73,18 @@
       0% { transform: translateX(100vw); }
       100% { transform: translateX(-100%); }
     }
-    .bloco-duplo {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-    .quadro-creme {
+    .titulo-evangelho {
       font-family: 'Kage', Arial, sans-serif;
-      background: rgba(251, 244, 228, 0.97);
-      color: #3d3528;
-      padding: 14px 16px;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: clamp(1rem, 3.8vw, 1.18rem);
+      width: 100%;
+      padding: 6px 4px;
+      color: #fbf4e4;
+      font-size: clamp(1.75rem, 7.2vw, 2.5rem);
       font-weight: bold;
-      letter-spacing: 0.6px;
-      line-height: 1.4;
-    }
-    .quadro-pastel {
-      background: rgba(230, 243, 238, 0.97);
-      color: #24473e;
-      padding: 6px 14px;
-      min-height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      line-height: 1.15;
       text-align: center;
-      font-size: 0.85rem;
-      line-height: 1.25;
-      border-top: 1px solid rgba(36, 71, 62, 0.1);
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
     }
     .quadro-inferior {
       background: rgba(255, 255, 255, 0.96);
@@ -191,10 +168,7 @@
     app.innerHTML =
       '<div class="topo">' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
-        '<div class="bloco-duplo">' +
-          '<div class="quadro-creme" id="quadro-creme">EVANGELHO DE HOJE</div>' +
-          '<div class="quadro-pastel" id="quadro-pastel"></div>' +
-        '</div>' +
+        '<h1 class="titulo-evangelho" id="titulo-evangelho">EVANGELHO DE HOJE</h1>' +
       '</div>' +
       '<section class="quadro-inferior" id="quadro-inferior"></section>' +
       '<div class="rodape-tela">' +
