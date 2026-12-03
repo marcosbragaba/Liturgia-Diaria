@@ -63,11 +63,11 @@
       color: #f3f9f6;
       text-transform: capitalize;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-      animation: deslizarEsquerdaParaDireita 11s linear infinite;
+      animation: deslizarDireitaParaEsquerda 11s linear infinite;
     }
-    @keyframes deslizarEsquerdaParaDireita {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(110%); }
+    @keyframes deslizarDireitaParaEsquerda {
+      0% { transform: translateX(110%); }
+      100% { transform: translateX(-110%); }
     }
     .carrossel {
       display: flex;
@@ -245,57 +245,4 @@
           '<div>' +
             '<div class="referencia">' + item.ref + '</div>' +
             '<div class="acoes">' +
-              '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
-                iconeWhatsAppSVG +
-              '</a>' +
-            '</div>' +
-          '</div>' +
-        '</article>'
-      );
-    }
-
-    app.innerHTML =
-      '<div class="topo">' +
-        '<div class="selo">Palavra Diária</div>' +
-        '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
-      '</div>' +
-      '<div class="carrossel" id="carrossel">' +
-        criarSlideHTML(filaSlides[0], true) +
-      '</div>' +
-      '<div class="controles">' +
-        '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>' +
-        '<button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">&#8250;</button>' +
-      '</div>' +
-      '<p class="dica">Deslize ou use as setas para ver mais opções</p>';
-
-    const carrossel = document.getElementById("carrossel");
-
-    function rolarParaIndice(idx) {
-      indiceAtual = Math.max(0, Math.min(idx, filaSlides.length - 1));
-      const larguraSlide = carrossel.clientWidth + 16;
-      carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
-    }
-
-    function adicionarProximoSlide() {
-      const novoItem = sortearItemAleatorio();
-      filaSlides.push(novoItem);
-      carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(novoItem, false));
-      rolarParaIndice(filaSlides.length - 1);
-    }
-
-    document.getElementById("prev").addEventListener("click", function () {
-      if (indiceAtual > 0) rolarParaIndice(indiceAtual - 1);
-    });
-
-    document.getElementById("next").addEventListener("click", function () {
-      adicionarProximoSlide();
-    });
-
-    carrossel.addEventListener("scroll", function () {
-      const larguraSlide = carrossel.clientWidth + 16;
-      const atual = Math.round(carrossel.scrollLeft / larguraSlide);
-      if (atual >= 0 && atual < filaSlides.length) indiceAtual = atual;
-    });
-  </script>
-</body>
-</html>
+              '<a class="btn-zap-icone"
