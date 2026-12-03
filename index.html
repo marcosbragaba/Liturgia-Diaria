@@ -76,15 +76,29 @@
     .titulo-evangelho {
       font-family: 'Kage', Arial, sans-serif;
       width: 100%;
-      padding: 6px 4px;
-      color: #fbf4e4;
-      font-size: clamp(1.75rem, 7.2vw, 2.5rem);
+      padding: 8px 14px;
+      background: rgba(251, 244, 228, 0.72);
+      border: 1px solid rgba(251, 244, 228, 0.85);
+      border-radius: 16px;
+      color: #332a1d;
+      font-size: clamp(1.49rem, 6.12vw, 2.13rem);
       font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 0.8px;
       line-height: 1.15;
-      text-align: center;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(15, 25, 32, 0.18);
+    }
+    .icone-biblia {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 2px;
+      flex-shrink: 0;
     }
     .quadro-inferior {
       background: rgba(255, 255, 255, 0.96);
@@ -168,7 +182,10 @@
     app.innerHTML =
       '<div class="topo">' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
-        '<h1 class="titulo-evangelho" id="titulo-evangelho">EVANGELHO DE HOJE</h1>' +
+        '<h1 class="titulo-evangelho" id="titulo-evangelho">' +
+          '<img class="icone-biblia" src="biblia.jpg" alt="Desenho de uma Bíblia" />' +
+          '<span>Evangelho de Hoje</span>' +
+        '</h1>' +
       '</div>' +
       '<section class="quadro-inferior" id="quadro-inferior"></section>' +
       '<div class="rodape-tela">' +
