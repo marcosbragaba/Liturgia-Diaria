@@ -244,7 +244,7 @@
     let indiceAtual = 0;
 
     function criarSlideHTML(item, ehInicial) {
-      const tituloSlide = ehInicial ? "★ VERSÍCULO DO DIA ★";
+      const tituloSlide = ehInicial ? "★ VERSÍCULO DO DIA ★" : "Próximo Sorteio";
       const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
       const textoZap = encodeURIComponent('VERSÍCULO DO DIA - UM MOMENTO DE FÉ (' + item.ref + '): "' + item.texto + '"');
       return (
