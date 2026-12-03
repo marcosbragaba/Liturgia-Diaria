@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Palavra Diária</title>
+  <title>MOMENTO DE FÉ, A SUA PALAVRA DIÁRIA</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -21,7 +21,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 14px;
+      padding: 10px 14px;
       position: relative;
     }
     body::before {
@@ -43,7 +43,7 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
-      gap: 8px;
+      gap: 6px;
     }
     .topo {
       flex-shrink: 0;
@@ -52,24 +52,24 @@
       display: inline-block;
       background: #d9efe7;
       color: #1f5c50;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: bold;
-      padding: 6px 16px;
+      padding: 5px 15px;
       border-radius: 20px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
     .faixa-data {
       width: 100%;
       overflow: hidden;
       white-space: nowrap;
-      padding: 2px 0;
+      padding: 1px 0;
     }
     .data-animada {
       display: inline-block;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: bold;
       color: #f3f9f6;
       text-transform: uppercase;
@@ -88,7 +88,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       gap: 12px;
-      padding: 4px 0;
+      padding: 2px 0;
       scrollbar-width: none;
       flex: 1 1 auto;
       min-height: 0;
@@ -100,7 +100,7 @@
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 20px;
-      padding: 18px 16px;
+      padding: 16px 16px 14px;
       box-shadow: 0 12px 28px rgba(15, 25, 32, 0.24);
       display: flex;
       flex-direction: column;
@@ -110,18 +110,18 @@
       overflow: hidden;
     }
     .tag-slide {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: bold;
       color: #5d7587;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       flex-shrink: 0;
     }
     .tag-hoje { color: #266b5e; }
     .texto {
-      font-size: clamp(0.96rem, 3.55vw, 1.14rem);
-      line-height: 1.44;
+      font-size: clamp(0.95rem, 3.5vw, 1.12rem);
+      line-height: 1.42;
       color: #1c2a35;
       margin: auto 0;
       padding: 2px 4px;
@@ -141,13 +141,7 @@
     }
     .rodape-slide {
       flex-shrink: 0;
-      margin-top: 10px;
-    }
-    .referencia {
-      font-weight: bold;
-      font-size: 1.02rem;
-      color: #266b5e;
-      margin-bottom: 10px;
+      margin-top: 8px;
     }
     .acoes {
       display: flex;
@@ -158,8 +152,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: #25d366;
       color: #ffffff;
@@ -172,8 +166,8 @@
       transform: scale(1.05);
     }
     .btn-zap-icone svg {
-      width: 25px;
-      height: 25px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
     .rodape-tela {
@@ -181,7 +175,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .controles {
       display: flex;
@@ -194,15 +188,15 @@
       color: #266b5e;
       border: 1px solid #cfe3dc;
       border-radius: 50%;
-      width: 42px;
-      height: 42px;
-      font-size: 1.35rem;
+      width: 40px;
+      height: 40px;
+      font-size: 1.3rem;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
     .dica {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #eef6f2;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
@@ -235,13 +229,6 @@
 
     const URL_RSS_EVANGELHO = "https://rss.evangelizo.org/v2/evangelizo_rss-pt.xml";
 
-    const referencias = [
-      "Salmos 23:1", "João 3:16", "Filipenses 4:13", "Romanos 8:28",
-      "Provérbios 3:5-6", "Isaías 41:10", "Jeremias 29:11", "Mateus 11:28",
-      "Salmos 46:1", "Josué 1:9", "Salmos 91:1-2", "1 Pedro 5:7",
-      "Salmos 121:1-2", "Romanos 12:12", "2 Coríntios 5:7", "Gálatas 6:9",
-      "Salmos 37:5", "Isaías 40:31", "Mateus 6:33", "Hebreus 11:1"
-    ];
     const aberturas = [
       "Confie no cuidado de Deus hoje:",
       "Lembre-se desta verdade para o seu dia:",
@@ -309,23 +296,18 @@
         throw new Error("Evangelho de hoje não encontrado.");
       }
 
-      const tituloCompleto = limparTextoXML(itemEvangelho.querySelector("title")?.textContent || "");
-      const partesTitulo = tituloCompleto.split(":");
-      const referencia = partesTitulo.length > 1 ? partesTitulo.slice(1).join(":").trim() : tituloCompleto;
       const texto = limparTextoXML(itemEvangelho.querySelector("description")?.textContent || "");
 
       return {
-        ref: referencia,
         texto: texto,
         curto: false
       };
     }
 
     function sortearItemAleatorio() {
-      const ref = referencias[Math.floor(Math.random() * referencias.length)];
       const abertura = aberturas[Math.floor(Math.random() * aberturas.length)];
       const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
-      return { ref: ref, texto: abertura + " " + mensagem, curto: true };
+      return { texto: abertura + " " + mensagem, curto: true };
     }
 
     const app = document.getElementById("app");
@@ -335,7 +317,6 @@
     }).toLocaleUpperCase("pt-BR");
 
     const filaSlides = [{
-      ref: "EVANGELHO DE HOJE",
       texto: "Carregando o Evangelho de hoje...",
       curto: true
     }];
@@ -345,13 +326,12 @@
       const tituloSlide = ehInicial ? "★ EVANGELHO DE HOJE ★" : "Próximo Sorteio";
       const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
       const classeTexto = item.curto ? "texto curto" : "texto";
-      const textoZap = encodeURIComponent('EVANGELHO DE HOJE (' + item.ref + '): "' + item.texto + '"');
+      const textoZap = encodeURIComponent('EVANGELHO DE HOJE - UM MOMENTO DE FÉ: "' + item.texto + '"');
       return (
         '<article class="slide">' +
           '<div class="' + classeTag + '">' + tituloSlide + '</div>' +
           '<p class="' + classeTexto + '">“' + item.texto + '”</p>' +
           '<div class="rodape-slide">' +
-            '<div class="referencia">' + item.ref + '</div>' +
             '<div class="acoes">' +
               '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
                 iconeWhatsAppSVG +
@@ -364,7 +344,7 @@
 
     app.innerHTML =
       '<div class="topo">' +
-        '<div class="selo">Palavra Diária</div>' +
+        '<div class="selo">EVANGELHO DE HOJE</div>' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
       '</div>' +
       '<div class="carrossel" id="carrossel">' +
