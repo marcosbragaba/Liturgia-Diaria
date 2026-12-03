@@ -227,6 +227,16 @@
 
     const quadroInferior = document.getElementById("quadro-inferior");
 
+    function limparTextoEvangelho(texto) {
+      return texto
+        .replace(/Conferência Nacional dos Bispos do Brasil\s*©?\s*Todos os direitos reservados\.?/gi, "")
+        .replace(/Ajude a Canção Nova!?\s*/gi, "")
+        .replace(/^\s*0%\s*$/gm, "")
+        .replace(/^\s*Doar\s*$/gim, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
     function carregarEvangelho() {
       fetch("./evangelho.json?v=" + Date.now(), { cache: "no-store" })
         .then(function (resposta) {
@@ -237,7 +247,8 @@
         })
         .then(function (dados) {
           if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
-            quadroInferior.textContent = dados.evangelho.trim();
+            const textoLimpo = limparTextoEvangelho(dados.evangelho);
+            quadroInferior.textContent = textoLimpo || "Evangelho indisponível no momento.";
           } else {
             quadroInferior.textContent = "Evangelho indisponível no momento.";
           }
