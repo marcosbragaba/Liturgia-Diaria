@@ -49,7 +49,7 @@
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .faixa-data {
       width: 100vw;
@@ -73,12 +73,48 @@
       0% { transform: translateX(100vw); }
       100% { transform: translateX(-100%); }
     }
-    .quadro-texto {
+    .bloco-duplo {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .quadro-creme {
+      background: rgba(251, 244, 228, 0.97);
+      color: #3d3528;
+      padding: 14px 16px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(1rem, 3.8vw, 1.18rem);
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      line-height: 1.4;
+    }
+    .quadro-pastel {
+      background: rgba(230, 243, 238, 0.97);
+      color: #24473e;
+      padding: 6px 14px;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      border-top: 1px solid rgba(36, 71, 62, 0.1);
+    }
+    .quadro-inferior {
       background: rgba(255, 255, 255, 0.96);
       color: #1c2a35;
       border-radius: 20px;
-      padding: 18px 16px;
-      min-height: 120px;
+      padding: 16px;
+      flex: 1 1 auto;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -86,21 +122,8 @@
       font-size: clamp(1.05rem, 4vw, 1.25rem);
       line-height: 1.5;
       box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
+      overflow-y: auto;
     }
-    .carrossel {
-      display: flex;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      gap: 12px;
-      padding: 2px 0;
-      scrollbar-width: none;
-      flex: 1 1 auto;
-      min-height: 0;
-      align-items: stretch;
-    }
-    .carrossel::-webkit-scrollbar { display: none; }
     .rodape-tela {
       flex-shrink: 0;
       display: flex;
@@ -167,9 +190,12 @@
     app.innerHTML =
       '<div class="topo">' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
-        '<section class="quadro-texto" id="quadro-texto"></section>' +
+        '<div class="bloco-duplo">' +
+          '<div class="quadro-creme" id="quadro-creme">EVANGELHO DE HOJE</div>' +
+          '<div class="quadro-pastel" id="quadro-pastel"></div>' +
+        '</div>' +
       '</div>' +
-      '<div class="carrossel" id="carrossel"></div>' +
+      '<section class="quadro-inferior" id="quadro-inferior"></section>' +
       '<div class="rodape-tela">' +
         '<div class="controles">' +
           '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
@@ -178,14 +204,14 @@
         '<p class="dica">Deslize ou use as setas</p>' +
       '</div>';
 
-    const carrossel = document.getElementById("carrossel");
+    const quadroInferior = document.getElementById("quadro-inferior");
 
     document.getElementById("prev").addEventListener("click", function () {
-      carrossel.scrollBy({ left: -(carrossel.clientWidth + 12), behavior: "smooth" });
+      quadroInferior.scrollBy({ top: -120, behavior: "smooth" });
     });
 
     document.getElementById("next").addEventListener("click", function () {
-      carrossel.scrollBy({ left: carrossel.clientWidth + 12, behavior: "smooth" });
+      quadroInferior.scrollBy({ top: 120, behavior: "smooth" });
     });
   </script>
 </body>
