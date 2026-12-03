@@ -1,7 +1,3 @@
-cd C:\Projetos\Versiculo-do-Dia
-git pull origin main --no-edit
-
-$html = @'
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -192,7 +188,7 @@ $html = @'
       var camadaProxima = fundoB;
       var indiceFundo = Math.floor(Math.random() * fundosBiblicos.length);
 
-      camadaAtual.style.backgroundImage = "url(\"" + fundosBiblicos[indiceFundo] + "\")";
+      camadaAtual.style.backgroundImage = 'url("' + fundosBiblicos[indiceFundo] + '")';
 
       function sortearProximoFundo() {
         if (fundosBiblicos.length <= 1) return fundosBiblicos[0];
@@ -206,7 +202,7 @@ $html = @'
 
       setInterval(function () {
         var proximaImagem = sortearProximoFundo();
-        camadaProxima.style.backgroundImage = "url(\"" + proximaImagem + "\")";
+        camadaProxima.style.backgroundImage = 'url("' + proximaImagem + '")';
         camadaProxima.classList.add("ativa");
         camadaAtual.classList.remove("ativa");
 
@@ -242,36 +238,27 @@ $html = @'
       }
 
       app.innerHTML =
-        "<div class=\"topo\">" +
-          "<div class=\"faixa-data\"><div class=\"data-animada\" id=\"data-animada\">" + formatarDataLonga(dataSelecionada) + "</div></div>" +
-          "<h1 class=\"titulo-evangelho\" id=\"titulo-evangelho\">Evangelho de Hoje</h1>" +
-        "</div>" +
-<<<<<<< HEAD
-        "<section class=\"quadro-inferior\" id=\"quadro-inferior\"><p>A carregar o Evangelho de hoje...</p></section>" +
-=======
-        "<section class=\"quadro-inferior\" id=\"quadro-inferior\"><p>Carregando o Evangelho de hoje...</p></section>" +
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
-        "<div class=\"rodape-tela\">" +
-          "<div class=\"controles\">" +
-            "<button class=\"btn-nav\" id=\"prev\" type=\"button\" aria-label=\"Evangelho anterior\">‹</button>" +
-            "<button class=\"btn-nav\" id=\"next\" type=\"button\" aria-label=\"Proximo Evangelho\">›</button>" +
-          "</div>" +
-          "<p class=\"dica\">Deslize ou use as setas para mudar o dia</p>" +
-        "</div>";
+        '<div class="topo">' +
+          '<div class="faixa-data"><div class="data-animada" id="data-animada">' + formatarDataLonga(dataSelecionada) + '</div></div>' +
+          '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
+        '</div>' +
+        '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>' +
+        '<div class="rodape-tela">' +
+          '<div class="controles">' +
+            '<button class="btn-nav" id="prev" type="button" aria-label="Evangelho anterior">‹</button>' +
+            '<button class="btn-nav" id="next" type="button" aria-label="Proximo Evangelho">›</button>' +
+          '</div>' +
+          '<p class="dica">Deslize ou use as setas para mudar o dia</p>' +
+        '</div>';
 
       var dataAnimadaEl = document.getElementById("data-animada");
       var quadroInferior = document.getElementById("quadro-inferior");
 
       function escaparHTML(str) {
-  var aspasDuplas = String.fromCharCode(34);
-  var aspasSimples = String.fromCharCode(39);
-  return String(str)
-    .split("&").join("&")
-    .split("<").join("<")
-    .split(">").join(">")
-    .split(aspasDuplas).join(""")
-    .split(aspasSimples).join("'");
-}
+        var div = document.createElement("div");
+        div.textContent = String(str);
+        return div.innerHTML;
+      }
 
       function limparTextoEvangelho(texto) {
         return String(texto)
@@ -279,31 +266,16 @@ $html = @'
           .replace(/Ajude a Canção Nova!?\s*/gi, "")
           .replace(/^\s*0%\s*$/gm, "")
           .replace(/^\s*Doar\s*$/gim, "")
-<<<<<<< HEAD
-          .replace(/\s+x\s*$/i, "")
-=======
           .replace(/(?:\s+x|\nx)\s*$/i, "")
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
           .replace(/\n{3,}/g, "\n\n")
           .trim();
       }
 
-<<<<<<< HEAD
       function destacarVersiculosHTML(textoEscapado) {
-=======
-      function destacarVersiculosHTML(textoEscapado, ehEspecial) {
-        if (ehEspecial) return textoEscapado;
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
         return textoEscapado.replace(/(^|\s|\()(\d{1,3})(?=[\s.,;:!?)-]|$)/g, "$1<strong>$2</strong>");
       }
 
       function formatarEvangelhoHTML(texto) {
-<<<<<<< HEAD
-        var linhas = String(texto)
-          .split(/\n+/)
-          .map(function (l) { return l.trim(); })
-          .filter(function (l) { return l !== ""; });
-=======
         var separado = String(texto)
           .replace(/(Evangelho\s*\([^\)]*\))/gi, "\n$1\n")
           .replace(/(-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.)/gi, "\n$1\n")
@@ -313,9 +285,8 @@ $html = @'
 
         var blocos = separado
           .split(/\n+/)
-          .map(function (linha) { return linha.trim(); })
-          .filter(function (linha) { return linha !== ""; });
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
+          .map(function (l) { return l.trim(); })
+          .filter(function (l) { return l !== ""; });
 
         var negritosExatos = [
           /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
@@ -323,7 +294,6 @@ $html = @'
           /^-?\s*Glória a vós, Senhor\.$/i
         ];
 
-<<<<<<< HEAD
         var linhasFixas = [
           /^Evangelho\s*\(/i,
           /^-?\s*Aleluia,/i,
@@ -332,36 +302,18 @@ $html = @'
           /^-?\s*Glória a vós, Senhor\./i
         ];
 
-        return linhas.map(function (linha) {
-          var seguro = escaparHTML(linha);
-          var ehNegrito = negritosExatos.some(function (rx) { return rx.test(linha); });
-          var ehFixa = linhasFixas.some(function (rx) { return rx.test(linha); });
-=======
-        var linhasEspeciais = [
-          /^Evangelho\s*\([^\)]*\)$/i,
-          /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
-          /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
-          /^Proclamação do Evangelho de Jesus Cristo segundo/i,
-          /^-?\s*Glória a vós, Senhor\.$/i
-        ];
-
         return blocos.map(function (bloco) {
           var seguro = escaparHTML(bloco);
           var ehNegrito = negritosExatos.some(function (rx) { return rx.test(bloco); });
-          var ehEspecial = linhasEspeciais.some(function (rx) { return rx.test(bloco); });
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
+          var ehFixa = linhasFixas.some(function (rx) { return rx.test(bloco); });
 
           if (ehNegrito) {
             return "<p><strong>" + seguro + "</strong></p>";
           }
-<<<<<<< HEAD
           if (ehFixa) {
             return "<p>" + seguro + "</p>";
           }
           return "<p>" + destacarVersiculosHTML(seguro) + "</p>";
-=======
-          return "<p>" + destacarVersiculosHTML(seguro, ehEspecial) + "</p>";
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
         }).join("");
       }
 
@@ -374,11 +326,7 @@ $html = @'
 
         function tentarProximo(indice) {
           if (indice >= candidatos.length) {
-<<<<<<< HEAD
             return Promise.reject(new Error("Sem ficheiro para esta data"));
-=======
-            return Promise.reject(new Error("Sem arquivo para esta data"));
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
           }
           var url = candidatos[indice] + "?v=" + Date.now();
           return fetch(url, { cache: "no-store" })
@@ -400,39 +348,23 @@ $html = @'
         if (!quadroInferior) return;
         dataAnimadaEl.textContent = formatarDataLonga(dataSelecionada);
         quadroInferior.scrollTop = 0;
-<<<<<<< HEAD
-        quadroInferior.innerHTML = "<p>A carregar o Evangelho...</p>";
-=======
         quadroInferior.innerHTML = "<p>Carregando o Evangelho...</p>";
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
 
         buscarJsonParaData(dataSelecionada)
           .then(function (dados) {
             if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
               var textoLimpo = limparTextoEvangelho(dados.evangelho);
               if (!textoLimpo) {
-<<<<<<< HEAD
                 quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
-=======
-                quadroInferior.innerHTML = "<p>Evangelho indisponivel para esta data.</p>";
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
                 return;
               }
               quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
             } else {
-<<<<<<< HEAD
               quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
             }
           })
           .catch(function () {
-            quadroInferior.innerHTML = "<p>Não há Evangelho guardado para " + formatarDataISO(dataSelecionada) + ".</p>";
-=======
-              quadroInferior.innerHTML = "<p>Evangelho indisponivel para esta data.</p>";
-            }
-          })
-          .catch(function () {
-            quadroInferior.innerHTML = "<p>Nao ha Evangelho salvo para " + formatarDataISO(dataSelecionada) + ".</p>";
->>>>>>> 8c482b478da303eae0ef28cb853cdf83e6e4fe56
+            quadroInferior.innerHTML = "<p>Não há Evangelho salvo para " + formatarDataISO(dataSelecionada) + ".</p>";
           });
       }
 
@@ -458,9 +390,3 @@ $html = @'
   </script>
 </body>
 </html>
-'@
-
-[System.IO.File]::WriteAllText("$PWD\index.html", $html, [System.Text.UTF8Encoding]::new($false))
-git add index.html
-git commit -m "Corrige sintaxe e estrutura do index.html"
-git push origin main
