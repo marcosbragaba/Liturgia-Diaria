@@ -244,11 +244,6 @@
           '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
         '</div>' +
         '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>' +
-        '<div class="rodape-tela">' +
-          '<div class="controles">' +
-            '<button class="btn-nav" id="prev" type="button" aria-label="Evangelho anterior">‹</button>' +
-            '<button class="btn-nav" id="next" type="button" aria-label="Proximo Evangelho">›</button>' +
-          '</div>' +
           '<p class="dica">Deslize ou use as setas para mudar o dia</p>' +
         '</div>';
 
@@ -378,16 +373,7 @@
         carregarEvangelho();
       }
 
-      carregarEvangelho();
-
-      document.getElementById("prev").addEventListener("click", function () {
-        mudarDia(-1);
-      });
-
-      document.getElementById("next").addEventListener("click", function () {
-        mudarDia(1);
-      });
-    })();
+      carregarEvangelho();})();
   </script>
 </body>
 </html>
