@@ -32,7 +32,7 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       text-align: center;
     }
@@ -41,20 +41,33 @@
       display: inline-block;
       background: #d9efe7;
       color: #1f5c50;
-      font-size: 0.9rem;
+      font-size: 1.05rem;
       font-weight: bold;
-      padding: 8px 18px;
-      border-radius: 22px;
+      padding: 9px 22px;
+      border-radius: 24px;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
-    .data {
-      font-size: 1.05rem;
+    .faixa-data {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 4px 0;
+    }
+    .data-animada {
+      display: inline-block;
+      font-size: 1.22rem;
+      font-weight: bold;
       color: #f3f9f6;
       text-transform: capitalize;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      animation: deslizarEsquerdaParaDireita 11s linear infinite;
+    }
+    @keyframes deslizarEsquerdaParaDireita {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(110%); }
     }
     .carrossel {
       display: flex;
@@ -71,33 +84,33 @@
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
-      padding: 36px 28px;
+      padding: 38px 30px;
       box-shadow: 0 14px 34px rgba(15, 25, 32, 0.22);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 375px;
+      min-height: 390px;
     }
     .tag-slide {
-      font-size: 0.88rem;
+      font-size: 1.02rem;
       font-weight: bold;
       color: #5d7587;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
     .tag-hoje { color: #266b5e; }
     .texto {
-      font-size: 1.38rem;
+      font-size: 1.56rem;
       line-height: 1.65;
       color: #1c2a35;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     .referencia {
       font-weight: bold;
-      font-size: 1.22rem;
+      font-size: 1.38rem;
       color: #266b5e;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     .acoes {
       display: flex;
@@ -109,8 +122,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 54px;
-      height: 54px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
       background: #25d366;
       color: #ffffff;
@@ -123,15 +136,15 @@
       transform: scale(1.05);
     }
     .btn-zap-icone svg {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       fill: currentColor;
     }
     .controles {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 22px;
+      gap: 24px;
       margin-top: 10px;
     }
     .btn-nav {
@@ -139,18 +152,18 @@
       color: #266b5e;
       border: 1px solid #cfe3dc;
       border-radius: 50%;
-      width: 44px;
-      height: 44px;
-      font-size: 1.35rem;
+      width: 50px;
+      height: 50px;
+      font-size: 1.55rem;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
     }
     .dica {
       margin-top: 16px;
-      font-size: 0.92rem;
+      font-size: 1.05rem;
       color: #eef6f2;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
     }
   </style>
 </head>
@@ -244,14 +257,14 @@
     app.innerHTML =
       '<div class="topo">' +
         '<div class="selo">Palavra Diária</div>' +
-        '<div class="data">' + dataFormatada + '</div>' +
+        '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
       '</div>' +
       '<div class="carrossel" id="carrossel">' +
         criarSlideHTML(filaSlides[0], true) +
       '</div>' +
       '<div class="controles">' +
-        '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
-        '<button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">›</button>' +
+        '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>' +
+        '<button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">&#8250;</button>' +
       '</div>' +
       '<p class="dica">Deslize ou use as setas para ver mais opções</p>';
 
