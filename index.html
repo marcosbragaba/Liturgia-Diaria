@@ -1,3 +1,6 @@
+cd C:\Projetos\Versiculo-do-Dia
+
+$html = @'
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -176,7 +179,17 @@
       "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80"
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80"
     ];
 
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
@@ -245,4 +258,63 @@
           '<div>' +
             '<div class="referencia">' + item.ref + '</div>' +
             '<div class="acoes">' +
-              '<a class="btn-zap-icone"
+              '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
+                iconeWhatsAppSVG +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    app.innerHTML =
+      '<div class="topo">' +
+        '<div class="selo">Palavra Diária</div>' +
+        '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
+      '</div>' +
+      '<div class="carrossel" id="carrossel">' +
+        criarSlideHTML(filaSlides[0], true) +
+      '</div>' +
+      '<div class="controles">' +
+        '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>' +
+        '<button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">&#8250;</button>' +
+      '</div>' +
+      '<p class="dica">Deslize ou use as setas para ver mais opções</p>';
+
+    const carrossel = document.getElementById("carrossel");
+
+    function rolarParaIndice(idx) {
+      indiceAtual = Math.max(0, Math.min(idx, filaSlides.length - 1));
+      const larguraSlide = carrossel.clientWidth + 16;
+      carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
+    }
+
+    function adicionarProximoSlide() {
+      const novoItem = sortearItemAleatorio();
+      filaSlides.push(novoItem);
+      carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(novoItem, false));
+      rolarParaIndice(filaSlides.length - 1);
+    }
+
+    document.getElementById("prev").addEventListener("click", function () {
+      if (indiceAtual > 0) rolarParaIndice(indiceAtual - 1);
+    });
+
+    document.getElementById("next").addEventListener("click", function () {
+      adicionarProximoSlide();
+    });
+
+    carrossel.addEventListener("scroll", function () {
+      const larguraSlide = carrossel.clientWidth + 16;
+      const atual = Math.round(carrossel.scrollLeft / larguraSlide);
+      if (atual >= 0 && atual < filaSlides.length) indiceAtual = atual;
+    });
+  </script>
+</body>
+</html>
+'@
+
+[System.IO.File]::WriteAllText("$PWD\index.html", $html, [System.Text.UTF8Encoding]::new($false))
+git add index.html
+git commit -m "Adiciona mais variedades de imagens de fundo bíblico"
+git push origin main
