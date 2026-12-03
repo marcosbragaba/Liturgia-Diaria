@@ -172,6 +172,26 @@
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
     }
   </style>
+<style id="ajuste-logo-data">
+  .rodape-paroquia {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 0 2px;
+  }
+  .logo-paroquia-rodape {
+    max-height: 44px;
+    max-width: 180px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+  }
+  [class*="data"], [id*="data"], .data-atual, .barra-data {
+    transition: all 0.1s ease-out !important;
+    animation-duration: 0.1s !important;
+  }
+</style>
 </head>
 <body>
   <div class="camada-fundo ativa" id="fundo-a"></div>
@@ -389,5 +409,6 @@
 
       carregarEvangelho();})();
   </script>
+<div class="rodape-paroquia"><img class="logo-paroquia-rodape" src="logo-paroquia-branca.png" alt="Paroquia Sao Sebastiao - Seabra - BA" /></div>
 </body>
 </html>
