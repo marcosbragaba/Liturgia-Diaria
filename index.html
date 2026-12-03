@@ -312,9 +312,3 @@ $html = @'
   </script>
 </body>
 </html>
-'@
-
-[System.IO.File]::WriteAllText("$PWD\index.html", $html, [System.Text.UTF8Encoding]::new($false))
-git add index.html
-git commit -m "Adiciona mais variedades de imagens de fundo bíblico"
-git push origin main
