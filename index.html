@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -93,69 +93,187 @@
 </head>
 <body>
   <main class="container" id="app"></main>
+
   <script>
+    // Mude para false se quiser abrir direto sem ?acesso=qr
     const EXIGIR_QR = true;
+
+    // Quantos cartões iniciais aparecem na fila do dia
     const QTD_INICIAL = 10;
-    const bancoMensagens = [
-      { ref: "Salmos 23:1", texto: "Confie no cuidado de Deus hoje: quem caminha sob a direção do Bom Pastor nunca está desamparado." },
-      { ref: "Filipenses 4:13", texto: "Nos desafios deste dia, lembre-se de que a verdadeira força vem da fé em Cristo." },
-      { ref: "Salmos 46:1", texto: "Mesmo nos dias agitados, Deus continua sendo refúgio seguro e socorro bem presente." },
-      { ref: "Provérbios 3:5", texto: "Entregue suas decisões ao Senhor e descanse sabendo que Ele guia seus passos." },
-      { ref: "Isaías 41:10", texto: "Não deixe o medo paralisar o seu dia; Deus sustenta você com firmeza e paz." },
-      { ref: "Romanos 8:28", texto: "Até o que hoje parece difícil pode ser usado por Deus para gerar um propósito maior." },
-      { ref: "Mateus 11:28", texto: "Quando o peso parecer grande demais, busque descanso e renovo na presença de Jesus." },
-      { ref: "Salmos 121:1-2", texto: "Erga os olhos para o alto: o seu socorro vem do Senhor, Criador dos céus e da terra." },
-      { ref: "Josué 1:9", texto: "Seja forte e corajoso hoje; o Senhor caminha com você por onde quer que você for." },
-      { ref: "1 Pedro 5:7", texto: "Entregue suas preocupações nas mãos de Deus, porque Ele cuida de você nos detalhes." }
+
+    const referencias = [
+      "Salmos 23:1", "João 3:16", "Filipenses 4:13", "Romanos 8:28",
+      "Provérbios 3:5-6", "Isaías 41:10", "Jeremias 29:11", "Mateus 11:28",
+      "Salmos 46:1", "Josué 1:9", "Salmos 91:1-2", "1 Pedro 5:7",
+      "Salmos 121:1-2", "Romanos 12:12", "2 Coríntios 5:7", "Gálatas 6:9",
+      "Salmos 37:5", "Isaías 40:31", "Mateus 6:33", "Hebreus 11:1"
+      // Adicione mais referências aqui se quiser maior variedade
     ];
+
+    const aberturas = [
+      "Confie no cuidado de Deus hoje:",
+      "Lembre-se desta verdade para o seu dia:",
+      "Descanse o seu coração na promessa do Senhor:",
+      "Avance com fé e coragem:",
+      "Entregue suas preocupações a Deus:",
+      "Mantenha seus olhos firmes no Criador:",
+      "Receba esta palavra de ânimo hoje:",
+      "Caminhe na certeza do amor divino:"
+    ];
+
+    const mensagens = [
+      "quem caminha sob a direção do Bom Pastor nunca está desamparado.",
+      "a força que sustenta você em cada desafio vem do céu.",
+      "Deus trabalha nos bastidores para transformar tudo em bem.",
+      "os planos do Senhor para a sua vida são de paz e esperança.",
+      "ele segura a sua mão e renova as suas energias a cada manhã.",
+      "nenhuma tempestade é maior do que o poder daquele que guarda você.",
+      "no tempo certo, cada semente plantada com fé dará frutos.",
+      "você nunca enfrenta as batalhas da vida sozinho."
+    ];
+
+    // Gerador pseudoaleatório determinístico por semente (mantém consistência ao recarregar)
+    function criarRng(semente) {
+      let estado = semente % 2147483647;
+      if (estado <= 0) estado += 2147483646;
+      return function () {
+        estado = (estado * 16807) % 2147483647;
+        return (estado - 1) / 2147483646;
+      };
+    }
+
+    function gerarVersiculos365(sementeBase = 2026) {
+      const lista = [];
+      const rng = criarRng(sementeBase);
+
+      for (let i = 0; i < 365; i++) {
+        const ref = referencias[Math.floor(rng() * referencias.length)];
+        const abertura = aberturas[Math.floor(rng() * aberturas.length)];
+        const mensagem = mensagens[Math.floor(rng() * mensagens.length)];
+
+        lista.push({
+          ref: ref,
+          texto: `${abertura} ${mensagem}`
+        });
+      }
+
+      return lista;
+    }
+
+    const hoje = new Date();
+    const inicioAno = new Date(hoje.getFullYear(), 0, 0);
+    const diaDoAno = Math.floor((hoje - inicioAno) / (1000 * 60 * 60 * 24));
+
+    const versiculos365 = gerarVersiculos365(hoje.getFullYear() * 1000 + 365);
+
     const app = document.getElementById("app");
     const params = new URLSearchParams(window.location.search);
     const veioDoQr = params.get("acesso") === "qr";
+
     if (EXIGIR_QR && !veioDoQr) {
-      app.innerHTML = `<div class="bloqueio"><div class="selo">Acesso Exclusivo</div><p class="texto">Para abrir o carrossel de mensagens do dia, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p><p class="dica">Conteúdo atualizado diariamente</p></div>`;
+      app.innerHTML = `
+        <div class="bloqueio">
+          <div class="selo">Acesso Exclusivo</div>
+          <p class="texto">Para abrir o carrossel de mensagens do dia, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p>
+          <p class="dica">Conteúdo atualizado diariamente</p>
+        </div>
+      `;
     } else {
-      const hoje = new Date();
-      const inicioAno = new Date(hoje.getFullYear(), 0, 0);
-      const diaDoAno = Math.floor((hoje - inicioAno) / (1000 * 60 * 60 * 24));
-      const dataFormatada = hoje.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+      const dataFormatada = hoje.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+
       const filaAtual = [];
       for (let i = 0; i < QTD_INICIAL; i++) {
-        filaAtual.push(bancoMensagens[(diaDoAno + i) % bancoMensagens.length]);
+        filaAtual.push(versiculos365[(diaDoAno + i) % versiculos365.length]);
       }
+
       function criarSlideHTML(item, numeroExibicao, ehDestaqueHoje) {
         const tituloSlide = ehDestaqueHoje ? "★ Destaque de Hoje" : `Leitura #${numeroExibicao}`;
         const classeTag = ehDestaqueHoje ? "tag-slide tag-hoje" : "tag-slide";
         const textoZap = encodeURIComponent(`Palavra do dia (${item.ref}): "${item.texto}"`);
-        return `<article class="slide"><div><div class="${classeTag}">${tituloSlide}</div><p class="texto">“${item.texto}”</p></div><div><div class="referencia">${item.ref}</div><a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div></article>`;
+
+        return `
+          <article class="slide">
+            <div>
+              <div class="${classeTag}">${tituloSlide}</div>
+              <p class="texto">“${item.texto}”</p>
+            </div>
+            <div>
+              <div class="referencia">${item.ref}</div>
+              <a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">
+                Compartilhar no WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
       }
-      app.innerHTML = `<div class="topo"><div class="selo">Palavra do Dia</div><div class="data">${dataFormatada}</div></div><div class="carrossel" id="carrossel">${filaAtual.map((item, idx) => criarSlideHTML(item, idx + 1, idx === 0)).join("")}</div><div class="controles"><button class="btn-nav" id="prev" aria-label="Anterior">‹</button><span class="contador" id="contador">1 / ${filaAtual.length}</span><button class="btn-nav" id="next" aria-label="Próximo">›</button></div><p class="dica">Deslize ou use as setas para continuar navegando</p>`;
+
+      app.innerHTML = `
+        <div class="topo">
+          <div class="selo">Palavra do Dia</div>
+          <div class="data">${dataFormatada}</div>
+        </div>
+
+        <div class="carrossel" id="carrossel">
+          ${filaAtual.map((item, idx) => criarSlideHTML(item, idx + 1, idx === 0)).join("")}
+        </div>
+
+        <div class="controles">
+          <button class="btn-nav" id="prev" aria-label="Anterior">‹</button>
+          <span class="contador" id="contador">1 / ${filaAtual.length}</span>
+          <button class="btn-nav" id="next" aria-label="Próximo">›</button>
+        </div>
+
+        <p class="dica">Deslize ou use as setas para continuar navegando</p>
+      `;
+
       const carrossel = document.getElementById("carrossel");
       const contador = document.getElementById("contador");
       let indiceAtual = 0;
       let proximoOffset = filaAtual.length;
+
       function anexarNovoSlideNoFinal() {
-        const item = bancoMensagens[(diaDoAno + proximoOffset) % bancoMensagens.length];
+        const item = versiculos365[(diaDoAno + proximoOffset) % versiculos365.length];
         filaAtual.push(item);
         carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(item, filaAtual.length, false));
         proximoOffset++;
       }
-      function atualizarUI() { contador.textContent = `${indiceAtual + 1} / ${filaAtual.length}`; }
+
+      function atualizarUI() {
+        contador.textContent = `${indiceAtual + 1} / ${filaAtual.length}`;
+      }
+
       function irPara(novoIndice) {
         if (novoIndice < 0) return;
-        while (novoIndice >= filaAtual.length - 1) { anexarNovoSlideNoFinal(); }
+        while (novoIndice >= filaAtual.length - 1) {
+          anexarNovoSlideNoFinal();
+        }
         indiceAtual = novoIndice;
         const larguraSlide = carrossel.clientWidth + 14;
         carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
         atualizarUI();
       }
-      document.getElementById("prev").addEventListener("click", () => { if (indiceAtual > 0) irPara(indiceAtual - 1); });
-      document.getElementById("next").addEventListener("click", () => { irPara(indiceAtual + 1); });
+
+      document.getElementById("prev").addEventListener("click", () => {
+        if (indiceAtual > 0) irPara(indiceAtual - 1);
+      });
+
+      document.getElementById("next").addEventListener("click", () => {
+        irPara(indiceAtual + 1);
+      });
+
       carrossel.addEventListener("scroll", () => {
         const larguraSlide = carrossel.clientWidth + 14;
         const atual = Math.round(carrossel.scrollLeft / larguraSlide);
         if (atual !== indiceAtual && atual >= 0) {
           indiceAtual = atual;
-          if (indiceAtual >= filaAtual.length - 2) { anexarNovoSlideNoFinal(); }
+          if (indiceAtual >= filaAtual.length - 2) {
+            anexarNovoSlideNoFinal();
+          }
           atualizarUI();
         }
       });
