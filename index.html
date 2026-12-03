@@ -110,15 +110,18 @@
       padding: 16px;
       flex: 1 1 auto;
       min-height: 0;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
+      display: block;
       text-align: left;
-      white-space: pre-line;
       font-size: clamp(1rem, 3.8vw, 1.18rem);
       line-height: 1.55;
       box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
       overflow-y: auto;
+    }
+    .quadro-inferior p {
+      margin-bottom: 14px;
+    }
+    .quadro-inferior p:last-child {
+      margin-bottom: 0;
     }
     .rodape-tela {
       flex-shrink: 0;
@@ -216,7 +219,7 @@
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
         '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
       '</div>' +
-      '<section class="quadro-inferior" id="quadro-inferior">Carregando o Evangelho de hoje...</section>' +
+      '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>' +
       '<div class="rodape-tela">' +
         '<div class="controles">' +
           '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
@@ -227,6 +230,15 @@
 
     const quadroInferior = document.getElementById("quadro-inferior");
 
+    function escaparHTML(str) {
+      return str
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
+
     function limparTextoEvangelho(texto) {
       return texto
         .replace(/Conferência Nacional dos Bispos do Brasil\s*©?\s*Todos os direitos reservados\.?/gi, "")
@@ -235,6 +247,35 @@
         .replace(/^\s*Doar\s*$/gim, "")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
+    }
+
+    function formatarEvangelhoHTML(texto) {
+      const linhasSeparadas = texto
+        .replace(/(Evangelho\s*\([^\)]*\))/gi, "\n$1\n")
+        .replace(/(-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.)/gi, "\n$1\n")
+        .replace(/(-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!)/gi, "\n$1\n")
+        .replace(/(Proclamação do Evangelho de Jesus Cristo segundo [^\n\.]+(?:\.[^\n]+)?)/gi, "\n$1\n")
+        .replace(/(-?\s*Glória a vós, Senhor\.)/gi, "\n$1\n");
+
+      const blocos = linhasSeparadas
+        .split(/\n+/)
+        .map(linha => linha.trim())
+        .filter(linha => linha !== "");
+
+      const negritos = [
+        /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
+        /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
+        /^-?\s*Glória a vós, Senhor\.$/i
+      ];
+
+      return blocos.map(bloco => {
+        const seguro = escaparHTML(bloco);
+        const ehNegrito = negritos.some(regex => regex.test(bloco));
+        if (ehNegrito) {
+          return `<p><strong>${seguro}</strong></p>`;
+        }
+        return `<p>${seguro}</p>`;
+      }).join("");
     }
 
     function carregarEvangelho() {
@@ -248,13 +289,17 @@
         .then(function (dados) {
           if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
             const textoLimpo = limparTextoEvangelho(dados.evangelho);
-            quadroInferior.textContent = textoLimpo || "Evangelho indisponível no momento.";
+            if (!textoLimpo) {
+              quadroInferior.innerHTML = "<p>Evangelho indisponível no momento.</p>";
+              return;
+            }
+            quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
           } else {
-            quadroInferior.textContent = "Evangelho indisponível no momento.";
+            quadroInferior.innerHTML = "<p>Evangelho indisponível no momento.</p>";
           }
         })
         .catch(function () {
-          quadroInferior.textContent = "Não foi possível carregar o arquivo evangelho.json.";
+          quadroInferior.innerHTML = "<p>Não foi possível carregar o arquivo evangelho.json.</p>";
         });
     }
 
