@@ -111,11 +111,12 @@
       flex: 1 1 auto;
       min-height: 0;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      text-align: center;
-      font-size: clamp(1.05rem, 4vw, 1.25rem);
-      line-height: 1.5;
+      text-align: left;
+      white-space: pre-line;
+      font-size: clamp(1rem, 3.8vw, 1.18rem);
+      line-height: 1.55;
       box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
       overflow-y: auto;
     }
@@ -215,7 +216,7 @@
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
         '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
       '</div>' +
-      '<section class="quadro-inferior" id="quadro-inferior"></section>' +
+      '<section class="quadro-inferior" id="quadro-inferior">Carregando o Evangelho de hoje...</section>' +
       '<div class="rodape-tela">' +
         '<div class="controles">' +
           '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
@@ -225,6 +226,28 @@
       '</div>';
 
     const quadroInferior = document.getElementById("quadro-inferior");
+
+    function carregarEvangelho() {
+      fetch("./evangelho.json?v=" + Date.now(), { cache: "no-store" })
+        .then(function (resposta) {
+          if (!resposta.ok) {
+            throw new Error("Falha ao carregar evangelho.json");
+          }
+          return resposta.json();
+        })
+        .then(function (dados) {
+          if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
+            quadroInferior.textContent = dados.evangelho.trim();
+          } else {
+            quadroInferior.textContent = "Evangelho indisponível no momento.";
+          }
+        })
+        .catch(function () {
+          quadroInferior.textContent = "Não foi possível carregar o arquivo evangelho.json.";
+        });
+    }
+
+    carregarEvangelho();
 
     document.getElementById("prev").addEventListener("click", function () {
       quadroInferior.scrollBy({ top: -120, behavior: "smooth" });
