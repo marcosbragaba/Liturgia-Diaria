@@ -43,10 +43,13 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
-      gap: 6px;
+      gap: 8px;
     }
     .topo {
       flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .faixa-data {
       width: 100vw;
@@ -64,11 +67,25 @@
       letter-spacing: 0.6px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
       will-change: transform;
-      animation: deslizarDireitaParaEsquerda 16s linear infinite;
+      animation: deslizarDireitaParaEsquerda 24s linear infinite;
     }
     @keyframes deslizarDireitaParaEsquerda {
       0% { transform: translateX(100vw); }
       100% { transform: translateX(-100%); }
+    }
+    .quadro-texto {
+      background: rgba(255, 255, 255, 0.96);
+      color: #1c2a35;
+      border-radius: 20px;
+      padding: 18px 16px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(1.05rem, 4vw, 1.25rem);
+      line-height: 1.5;
+      box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
     }
     .carrossel {
       display: flex;
@@ -150,6 +167,7 @@
     app.innerHTML =
       '<div class="topo">' +
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
+        '<section class="quadro-texto" id="quadro-texto"></section>' +
       '</div>' +
       '<div class="carrossel" id="carrossel"></div>' +
       '<div class="rodape-tela">' +
