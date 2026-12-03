@@ -155,42 +155,9 @@
       font-size: 0.78rem;
       color: #eef6f2;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
-    }
-    .rodape-logo {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 2px;
-    }
-    .logo-marca {
-      max-height: 36px;
-      max-width: 140px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
-    }
-  </style>
-<style id="ajuste-logo-data">
-  .rodape-paroquia {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 6px 0 2px;
-  }
-  .logo-paroquia-rodape {
-    max-height: 44px;
-    max-width: 180px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
-  }
-  [class*="data"], [id*="data"], .data-atual, .barra-data {
-    transition: all 0.1s ease-out !important;
-    animation-duration: 0.1s !important;
-  }
+    }</style>
+<style id="data-anim-20s">
+  [class*="data"], [id*="data"], .data-atual, .barra-data, .data-animada { animation-duration: 20s !important; transition-duration: 20s !important; }
 </style>
 </head>
 <body>
@@ -279,7 +246,7 @@
           '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
         '</div>' +
         '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>'
-        '<div class="rodape-logo"><img class="logo-marca" src="Logo.png" alt="Logomarca" /></div>' + '</div>';
+        '' + '</div>';
 
       var dataAnimadaEl = document.getElementById("data-animada");
       var quadroInferior = document.getElementById("quadro-inferior");
@@ -409,6 +376,5 @@
 
       carregarEvangelho();})();
   </script>
-<div class="rodape-paroquia"><img class="logo-paroquia-rodape" src="logo-paroquia-branca.png" alt="Paroquia Sao Sebastiao - Seabra - BA" /></div>
 </body>
 </html>
