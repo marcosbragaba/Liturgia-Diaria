@@ -41,12 +41,6 @@
       color: #556978;
       text-transform: capitalize;
     }
-
-    /* Área do Carrossel */
-    .carrossel-wrapper {
-      position: relative;
-      width: 100%;
-    }
     .carrossel {
       display: flex;
       overflow-x: auto;
@@ -54,24 +48,22 @@
       scroll-behavior: smooth;
       gap: 14px;
       padding: 6px 2px 14px;
-      scrollbar-width: none; /* Firefox */
+      scrollbar-width: none;
     }
     .carrossel::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
+      display: none;
     }
-
-    /* Cada Slide / Cartão */
     .slide {
       flex: 0 0 100%;
       scroll-snap-align: center;
       background: #ffffff;
       border-radius: 18px;
-      padding: 30px 24px;
+      padding: 28px 24px;
       box-shadow: 0 10px 26px rgba(36, 50, 61, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 290px;
+      min-height: 295px;
     }
     .tag-slide {
       font-size: 0.75rem;
@@ -84,10 +76,10 @@
       color: #266b5e;
     }
     .texto {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       line-height: 1.6;
       color: #1c2a35;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .referencia {
       font-weight: bold;
@@ -108,8 +100,6 @@
       transition: background 0.2s;
     }
     .btn-zap:hover { background: #1c5248; }
-
-    /* Controles inferiores */
     .controles {
       display: flex;
       align-items: center;
@@ -129,37 +119,16 @@
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
     }
-    .btn-nav:active {
-      transform: scale(0.95);
-    }
-    .indicadores {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      flex-wrap: wrap;
-      max-width: 240px;
-    }
-    .bolinha {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #bfd3cd;
-      border: none;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .bolinha.ativa {
-      background: #266b5e;
-      width: 20px;
-      border-radius: 6px;
+    .contador {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #486070;
     }
     .dica {
       margin-top: 14px;
       font-size: 0.8rem;
       color: #708391;
     }
-
-    /* Tela de bloqueio sem QR */
     .bloqueio {
       background: #ffffff;
       border-radius: 18px;
@@ -172,13 +141,13 @@
   <main class="container" id="app"></main>
 
   <script>
-    // Mude para false se quiser liberar o acesso direto sem ?acesso=qr
+    // Mude para false se quiser abrir direto sem ?acesso=qr
     const EXIGIR_QR = true;
 
-    // Quantos versículos aparecerão no carrossel por dia (ex: 5 cartões deslizáveis)
-    const QTD_NO_CARROSSEL = 5;
+    // Quantos cartões iniciais aparecem na sequência do dia
+    const QTD_INICIAL = 10;
 
-    // Lista base (substitua ou amplie com textos em domínio público ou reflexões próprias)
+    // Substitua ou amplie com textos em domínio público ou reflexões próprias
     const bancoMensagens = [
       { ref: "Salmos 23:1", texto: "Confie no cuidado de Deus hoje: quem caminha sob a direção do Bom Pastor nunca está desamparado." },
       { ref: "Filipenses 4:13", texto: "Nos desafios deste dia, lembre-se de que a verdadeira força vem da fé em Cristo." },
@@ -189,7 +158,27 @@
       { ref: "Mateus 11:28", texto: "Quando o peso parecer grande demais, busque descanso e renovo na presença de Jesus." },
       { ref: "Salmos 121:1-2", texto: "Erga os olhos para o alto: o seu socorro vem do Senhor, Criador dos céus e da terra." },
       { ref: "Josué 1:9", texto: "Seja forte e corajoso hoje; o Senhor caminha com você por onde quer que você for." },
-      { ref: "1 Pedro 5:7", texto: "Entregue suas preocupações nas mãos de Deus, porque Ele cuida de você nos detalhes." }
+      { ref: "1 Pedro 5:7", texto: "Entregue suas preocupações nas mãos de Deus, porque Ele cuida de você nos detalhes." },
+      { ref: "Salmos 37:5", texto: "Confie o seu caminho ao Senhor; entregue-se a Ele e o mais Ele fará." },
+      { ref: "Lamentações 3:22-23", texto: "A cada manhã as misericórdias de Deus se renovam como um recomeço real." },
+      { ref: "Romanos 15:13", texto: "Que a esperança encha o seu coração de alegria e paz pela força do Espírito." },
+      { ref: "Salmos 27:1", texto: "Quando Deus é a sua luz e a sua salvação, o receio perde espaço no coração." },
+      { ref: "Mateus 6:33", texto: "Coloque o propósito de Deus em primeiro lugar e o restante encontrará o seu devido lugar." },
+      { ref: "Isaías 40:31", texto: "Quem espera no Senhor renova as forças e segue adiante com firmeza." },
+      { ref: "Tiago 1:5", texto: "Se faltar sabedoria diante de uma escolha hoje, peça com confiança a Deus." },
+      { ref: "Salmos 91:1-2", texto: "Habitar sob a proteção do Altíssimo traz segurança mesmo em tempos instáveis." },
+      { ref: "João 14:27", texto: "A paz que Cristo oferece acalma a mente de um jeito que o mundo não consegue dar." },
+      { ref: "2 Timóteo 1:7", texto: "Deus não nos deu espírito de covardia, mas de poder, amor e equilíbrio." },
+      { ref: "Salmos 119:105", texto: "A Palavra funciona como lâmpada para iluminar o próximo passo do caminho." },
+      { ref: "Gálatas 6:9", texto: "Não desanime de fazer o bem; no tempo certo virá a colheita." },
+      { ref: "Colossenses 3:23", texto: "Faça tudo de coração, como quem serve ao Senhor e não apenas por obrigação." },
+      { ref: "Salmos 34:8", texto: "Experimente e veja como o Senhor é bom; feliz é quem busca refúgio nEle." },
+      { ref: "Hebreus 13:5", texto: "Deus promete nunca deixar você sozinho nem desamparado em momento algum." },
+      { ref: "1 Coríntios 16:13", texto: "Mantenha-se vigilante, firme na fé, corajoso e forte no agir." },
+      { ref: "Salmos 139:23-24", texto: "Peça a Deus que sonde o coração, alinhe seus passos e conduza você pelo caminho eterno." },
+      { ref: "Efésios 3:20", texto: "Deus é poderoso para fazer infinitamente mais do que tudo o que pedimos ou imaginamos." },
+      { ref: "Provérbios 16:3", texto: "Consagre suas obras ao Senhor e os seus planos serão estabelecidos." },
+      { ref: "Apocalipse 21:4", texto: "Há uma promessa final de consolo completo onde toda dor e lágrima ficam para trás." }
     ];
 
     const app = document.getElementById("app");
@@ -216,16 +205,14 @@
         year: "numeric"
       });
 
-      // Seleciona uma sequência de cartões baseada no dia de hoje
-      const slidesDoDia = [];
-      for (let i = 0; i < QTD_NO_CARROSSEL; i++) {
-        const indice = (diaDoAno + i) % bancoMensagens.length;
-        slidesDoDia.push(bancoMensagens[indice]);
+      const filaAtual = [];
+      for (let i = 0; i < QTD_INICIAL; i++) {
+        filaAtual.push(bancoMensagens[(diaDoAno + i) % bancoMensagens.length]);
       }
 
-      const slidesHTML = slidesDoDia.map((item, idx) => {
-        const tituloSlide = idx === 0 ? "★ Destaque de Hoje" : `Leitura ${idx + 1} de ${QTD_NO_CARROSSEL}`;
-        const classeTag = idx === 0 ? "tag-slide tag-hoje" : "tag-slide";
+      function criarSlideHTML(item, numeroExibicao, ehDestaqueHoje) {
+        const tituloSlide = ehDestaqueHoje ? "★ Destaque de Hoje" : `Leitura #${numeroExibicao}`;
+        const classeTag = ehDestaqueHoje ? "tag-slide tag-hoje" : "tag-slide";
         const textoZap = encodeURIComponent(`Palavra do dia (${item.ref}): "${item.texto}"`);
 
         return `
@@ -242,11 +229,7 @@
             </div>
           </article>
         `;
-      }).join("");
-
-      const bolinhasHTML = slidesDoDia.map((_, idx) => `
-        <button class="bolinha ${idx === 0 ? "ativa" : ""}" data-index="${idx}" aria-label="Ir para cartão ${idx + 1}"></button>
-      `).join("");
+      }
 
       app.innerHTML = `
         <div class="topo">
@@ -254,51 +237,66 @@
           <div class="data">${dataFormatada}</div>
         </div>
 
-        <div class="carrossel-wrapper">
-          <div class="carrossel" id="carrossel">
-            ${slidesHTML}
-          </div>
-
-          <div class="controles">
-            <button class="btn-nav" id="prev" aria-label="Anterior">‹</button>
-            <div class="indicadores" id="indicadores">${bolinhasHTML}</div>
-            <button class="btn-nav" id="next" aria-label="Próximo">›</button>
-          </div>
+        <div class="carrossel" id="carrossel">
+          ${filaAtual.map((item, idx) => criarSlideHTML(item, idx + 1, idx === 0)).join("")}
         </div>
 
-        <p class="dica">Deslize para o lado para ler mais versículos de hoje</p>
+        <div class="controles">
+          <button class="btn-nav" id="prev" aria-label="Anterior">‹</button>
+          <span class="contador" id="contador">1 / ${filaAtual.length}</span>
+          <button class="btn-nav" id="next" aria-label="Próximo">›</button>
+        </div>
+
+        <p class="dica">Deslize ou use as setas para continuar navegando</p>
       `;
 
       const carrossel = document.getElementById("carrossel");
-      const bolinhas = document.querySelectorAll(".bolinha");
+      const contador = document.getElementById("contador");
       let indiceAtual = 0;
+      let proximoOffset = filaAtual.length;
 
-      function irParaSlide(indice) {
-        const total = slidesDoDia.length;
-        indiceAtual = (indice + total) % total;
-        const larguraSlide = carrossel.clientWidth + 14; // largura + gap
+      function anexarNovoSlideNoFinal() {
+        const item = bancoMensagens[(diaDoAno + proximoOffset) % bancoMensagens.length];
+        filaAtual.push(item);
+        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(item, filaAtual.length, false));
+        proximoOffset++;
+      }
+
+      function atualizarUI() {
+        contador.textContent = `${indiceAtual + 1} / ${filaAtual.length}`;
+      }
+
+      function irPara(novoIndice) {
+        if (novoIndice < 0) return;
+
+        // Se estiver chegando perto do fim, adiciona mais cartões automaticamente
+        while (novoIndice >= filaAtual.length - 1) {
+          anexarNovoSlideNoFinal();
+        }
+
+        indiceAtual = novoIndice;
+        const larguraSlide = carrossel.clientWidth + 14;
         carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
-        atualizarBolinhas(indiceAtual);
+        atualizarUI();
       }
 
-      function atualizarBolinhas(indice) {
-        bolinhas.forEach((b, i) => b.classList.toggle("ativa", i === indice));
-      }
-
-      document.getElementById("prev").addEventListener("click", () => irParaSlide(indiceAtual - 1));
-      document.getElementById("next").addEventListener("click", () => irParaSlide(indiceAtual + 1));
-
-      bolinhas.forEach(b => {
-        b.addEventListener("click", () => irParaSlide(Number(b.dataset.index)));
+      document.getElementById("prev").addEventListener("click", () => {
+        if (indiceAtual > 0) irPara(indiceAtual - 1);
       });
 
-      // Atualiza a bolinha ativa quando a pessoa desliza com o dedo
+      document.getElementById("next").addEventListener("click", () => {
+        irPara(indiceAtual + 1);
+      });
+
       carrossel.addEventListener("scroll", () => {
         const larguraSlide = carrossel.clientWidth + 14;
-        const novoIndice = Math.round(carrossel.scrollLeft / larguraSlide);
-        if (novoIndice !== indiceAtual && novoIndice >= 0 && novoIndice < slidesDoDia.length) {
-          indiceAtual = novoIndice;
-          atualizarBolinhas(indiceAtual);
+        const atual = Math.round(carrossel.scrollLeft / larguraSlide);
+        if (atual !== indiceAtual && atual >= 0) {
+          indiceAtual = atual;
+          if (indiceAtual >= filaAtual.length - 2) {
+            anexarNovoSlideNoFinal();
+          }
+          atualizarUI();
         }
       });
     }
