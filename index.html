@@ -221,26 +221,8 @@
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
     document.body.style.backgroundImage = `url("${fundoSorteado}")`;
 
-    const aberturas = [
-      "Confie no cuidado de Deus hoje:",
-      "Lembre-se desta verdade para o seu dia:",
-      "Descanse o seu coração na promessa do Senhor:",
-      "Avance com fé e coragem:",
-      "Entregue suas preocupações a Deus:",
-      "Mantenha seus olhos firmes no Criador:",
-      "Receba esta palavra de ânimo hoje:",
-      "Caminhe na certeza do amor divino:"
-    ];
-    const mensagens = [
-      "quem caminha sob a direção do Bom Pastor nunca está desamparado.",
-      "a força que sustenta você em cada desafio vem do céu.",
-      "Deus trabalha nos bastidores para transformar tudo em bem.",
-      "os planos do Senhor para a sua vida são de paz e esperança.",
-      "ele segura a sua mão e renova as suas energias a cada manhã.",
-      "nenhuma tempestade é maior do que o poder daquele que guarda você.",
-      "no tempo certo, cada semente plantada com fé dará frutos.",
-      "você nunca enfrenta as batalhas da vida sozinho."
-    ];
+    const aberturas = [];
+    const mensagens = [];
 
     const iconeWhatsAppSVG = `
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -249,6 +231,9 @@
     `;
 
     function sortearItemAleatorio() {
+      if (!aberturas.length || !mensagens.length) {
+        return { texto: "" };
+      }
       const abertura = aberturas[Math.floor(Math.random() * aberturas.length)];
       const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
       return { texto: abertura + " " + mensagem };
@@ -265,11 +250,11 @@
 
     function criarSlideHTML(item, ehInicial) {
       const tituloSlide = ehInicial ? "★ PALAVRA DO DIA ★" : "Próximo Sorteio";
-      const textoZap = encodeURIComponent('UM MOMENTO DE FÉ: "' + item.texto + '"');
+      const textoZap = encodeURIComponent(item.texto);
       return (
         '<article class="slide">' +
           '<div class="tag-slide">' + tituloSlide + '</div>' +
-          '<p class="texto">“' + item.texto + '”</p>' +
+          '<p class="texto">' + item.texto + '</p>' +
           '<div class="rodape-slide">' +
             '<div class="acoes">' +
               '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
@@ -294,7 +279,7 @@
           '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
           '<button class="btn-nav" id="next" type="button" aria-label="Próximo aleatório">›</button>' +
         '</div>' +
-        '<p class="dica">Deslize ou use as setas para sortear mais mensagens</p>' +
+        '<p class="dica">Deslize ou use as setas para navegar</p>' +
       '</div>';
 
     const carrossel = document.getElementById("carrossel");
