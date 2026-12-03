@@ -61,7 +61,8 @@
       font-size: 1.22rem;
       font-weight: bold;
       color: #f3f9f6;
-      text-transform: capitalize;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
       animation: deslizarDireitaParaEsquerda 11s linear infinite;
     }
@@ -237,15 +238,15 @@
     const hoje = new Date();
     const dataFormatada = hoje.toLocaleDateString("pt-BR", {
       weekday: "long", day: "2-digit", month: "long", year: "numeric"
-    });
+    }).toLocaleUpperCase("pt-BR");
 
     const filaSlides = [sortearItemAleatorio()];
     let indiceAtual = 0;
 
     function criarSlideHTML(item, ehInicial) {
-      const tituloSlide = ehInicial ? "★ Versículo do Dia ★" : "Próximo Sorteio";
+      const tituloSlide = ehInicial ? "★ VERSÍCULO DO DIA ★";
       const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
-      const textoZap = encodeURIComponent('Palavra Diária (' + item.ref + '): "' + item.texto + '"');
+      const textoZap = encodeURIComponent('VERSÍCULO DO DIA - UM MOMENTO DE FÉ (' + item.ref + '): "' + item.texto + '"');
       return (
         '<article class="slide">' +
           '<div>' +
