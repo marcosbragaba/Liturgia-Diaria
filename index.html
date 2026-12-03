@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -16,14 +16,8 @@
       justify-content: center;
       padding: 16px;
     }
-    .container {
-      max-width: 460px;
-      width: 100%;
-      text-align: center;
-    }
-    .topo {
-      margin-bottom: 14px;
-    }
+    .container { max-width: 460px; width: 100%; text-align: center; }
+    .topo { margin-bottom: 14px; }
     .selo {
       display: inline-block;
       background: #d9efe7;
@@ -36,11 +30,7 @@
       text-transform: uppercase;
       margin-bottom: 8px;
     }
-    .data {
-      font-size: 0.9rem;
-      color: #556978;
-      text-transform: capitalize;
-    }
+    .data { font-size: 0.9rem; color: #556978; text-transform: capitalize; }
     .carrossel {
       display: flex;
       overflow-x: auto;
@@ -50,9 +40,7 @@
       padding: 6px 2px 14px;
       scrollbar-width: none;
     }
-    .carrossel::-webkit-scrollbar {
-      display: none;
-    }
+    .carrossel::-webkit-scrollbar { display: none; }
     .slide {
       flex: 0 0 100%;
       scroll-snap-align: center;
@@ -65,28 +53,10 @@
       justify-content: space-between;
       min-height: 295px;
     }
-    .tag-slide {
-      font-size: 0.75rem;
-      font-weight: bold;
-      color: #6a8294;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-    .tag-hoje {
-      color: #266b5e;
-    }
-    .texto {
-      font-size: 1.15rem;
-      line-height: 1.6;
-      color: #1c2a35;
-      margin-bottom: 16px;
-    }
-    .referencia {
-      font-weight: bold;
-      font-size: 1.05rem;
-      color: #266b5e;
-      margin-bottom: 18px;
-    }
+    .tag-slide { font-size: 0.75rem; font-weight: bold; color: #6a8294; margin-bottom: 12px; text-transform: uppercase; }
+    .tag-hoje { color: #266b5e; }
+    .texto { font-size: 1.15rem; line-height: 1.6; color: #1c2a35; margin-bottom: 16px; }
+    .referencia { font-weight: bold; font-size: 1.05rem; color: #266b5e; margin-bottom: 18px; }
     .btn-zap {
       display: inline-block;
       background: #266b5e;
@@ -97,16 +67,8 @@
       font-size: 0.9rem;
       font-weight: bold;
       text-decoration: none;
-      transition: background 0.2s;
     }
-    .btn-zap:hover { background: #1c5248; }
-    .controles {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      padding: 0 6px;
-    }
+    .controles { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 6px; }
     .btn-nav {
       background: #ffffff;
       color: #266b5e;
@@ -119,16 +81,8 @@
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
     }
-    .contador {
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: #486070;
-    }
-    .dica {
-      margin-top: 14px;
-      font-size: 0.8rem;
-      color: #708391;
-    }
+    .contador { font-size: 0.85rem; font-weight: bold; color: #486070; }
+    .dica { margin-top: 14px; font-size: 0.8rem; color: #708391; }
     .bloqueio {
       background: #ffffff;
       border-radius: 18px;
@@ -139,15 +93,9 @@
 </head>
 <body>
   <main class="container" id="app"></main>
-
   <script>
-    // Mude para false se quiser abrir direto sem ?acesso=qr
     const EXIGIR_QR = true;
-
-    // Quantos cartões iniciais aparecem na sequência do dia
     const QTD_INICIAL = 10;
-
-    // Substitua ou amplie com textos em domínio público ou reflexões próprias
     const bancoMensagens = [
       { ref: "Salmos 23:1", texto: "Confie no cuidado de Deus hoje: quem caminha sob a direção do Bom Pastor nunca está desamparado." },
       { ref: "Filipenses 4:13", texto: "Nos desafios deste dia, lembre-se de que a verdadeira força vem da fé em Cristo." },
@@ -158,144 +106,56 @@
       { ref: "Mateus 11:28", texto: "Quando o peso parecer grande demais, busque descanso e renovo na presença de Jesus." },
       { ref: "Salmos 121:1-2", texto: "Erga os olhos para o alto: o seu socorro vem do Senhor, Criador dos céus e da terra." },
       { ref: "Josué 1:9", texto: "Seja forte e corajoso hoje; o Senhor caminha com você por onde quer que você for." },
-      { ref: "1 Pedro 5:7", texto: "Entregue suas preocupações nas mãos de Deus, porque Ele cuida de você nos detalhes." },
-      { ref: "Salmos 37:5", texto: "Confie o seu caminho ao Senhor; entregue-se a Ele e o mais Ele fará." },
-      { ref: "Lamentações 3:22-23", texto: "A cada manhã as misericórdias de Deus se renovam como um recomeço real." },
-      { ref: "Romanos 15:13", texto: "Que a esperança encha o seu coração de alegria e paz pela força do Espírito." },
-      { ref: "Salmos 27:1", texto: "Quando Deus é a sua luz e a sua salvação, o receio perde espaço no coração." },
-      { ref: "Mateus 6:33", texto: "Coloque o propósito de Deus em primeiro lugar e o restante encontrará o seu devido lugar." },
-      { ref: "Isaías 40:31", texto: "Quem espera no Senhor renova as forças e segue adiante com firmeza." },
-      { ref: "Tiago 1:5", texto: "Se faltar sabedoria diante de uma escolha hoje, peça com confiança a Deus." },
-      { ref: "Salmos 91:1-2", texto: "Habitar sob a proteção do Altíssimo traz segurança mesmo em tempos instáveis." },
-      { ref: "João 14:27", texto: "A paz que Cristo oferece acalma a mente de um jeito que o mundo não consegue dar." },
-      { ref: "2 Timóteo 1:7", texto: "Deus não nos deu espírito de covardia, mas de poder, amor e equilíbrio." },
-      { ref: "Salmos 119:105", texto: "A Palavra funciona como lâmpada para iluminar o próximo passo do caminho." },
-      { ref: "Gálatas 6:9", texto: "Não desanime de fazer o bem; no tempo certo virá a colheita." },
-      { ref: "Colossenses 3:23", texto: "Faça tudo de coração, como quem serve ao Senhor e não apenas por obrigação." },
-      { ref: "Salmos 34:8", texto: "Experimente e veja como o Senhor é bom; feliz é quem busca refúgio nEle." },
-      { ref: "Hebreus 13:5", texto: "Deus promete nunca deixar você sozinho nem desamparado em momento algum." },
-      { ref: "1 Coríntios 16:13", texto: "Mantenha-se vigilante, firme na fé, corajoso e forte no agir." },
-      { ref: "Salmos 139:23-24", texto: "Peça a Deus que sonde o coração, alinhe seus passos e conduza você pelo caminho eterno." },
-      { ref: "Efésios 3:20", texto: "Deus é poderoso para fazer infinitamente mais do que tudo o que pedimos ou imaginamos." },
-      { ref: "Provérbios 16:3", texto: "Consagre suas obras ao Senhor e os seus planos serão estabelecidos." },
-      { ref: "Apocalipse 21:4", texto: "Há uma promessa final de consolo completo onde toda dor e lágrima ficam para trás." }
+      { ref: "1 Pedro 5:7", texto: "Entregue suas preocupações nas mãos de Deus, porque Ele cuida de você nos detalhes." }
     ];
-
     const app = document.getElementById("app");
     const params = new URLSearchParams(window.location.search);
     const veioDoQr = params.get("acesso") === "qr";
-
     if (EXIGIR_QR && !veioDoQr) {
-      app.innerHTML = `
-        <div class="bloqueio">
-          <div class="selo">Acesso Exclusivo</div>
-          <p class="texto">Para abrir o carrossel de mensagens do dia, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p>
-          <p class="dica">Conteúdo atualizado diariamente</p>
-        </div>
-      `;
+      app.innerHTML = `<div class="bloqueio"><div class="selo">Acesso Exclusivo</div><p class="texto">Para abrir o carrossel de mensagens do dia, leia o <strong>QR Code personalizado</strong> com a câmera do seu celular.</p><p class="dica">Conteúdo atualizado diariamente</p></div>`;
     } else {
       const hoje = new Date();
       const inicioAno = new Date(hoje.getFullYear(), 0, 0);
       const diaDoAno = Math.floor((hoje - inicioAno) / (1000 * 60 * 60 * 24));
-
-      const dataFormatada = hoje.toLocaleDateString("pt-BR", {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-      });
-
+      const dataFormatada = hoje.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
       const filaAtual = [];
       for (let i = 0; i < QTD_INICIAL; i++) {
         filaAtual.push(bancoMensagens[(diaDoAno + i) % bancoMensagens.length]);
       }
-
       function criarSlideHTML(item, numeroExibicao, ehDestaqueHoje) {
         const tituloSlide = ehDestaqueHoje ? "★ Destaque de Hoje" : `Leitura #${numeroExibicao}`;
         const classeTag = ehDestaqueHoje ? "tag-slide tag-hoje" : "tag-slide";
         const textoZap = encodeURIComponent(`Palavra do dia (${item.ref}): "${item.texto}"`);
-
-        return `
-          <article class="slide">
-            <div>
-              <div class="${classeTag}">${tituloSlide}</div>
-              <p class="texto">“${item.texto}”</p>
-            </div>
-            <div>
-              <div class="referencia">${item.ref}</div>
-              <a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">
-                Compartilhar no WhatsApp
-              </a>
-            </div>
-          </article>
-        `;
+        return `<article class="slide"><div><div class="${classeTag}">${tituloSlide}</div><p class="texto">“${item.texto}”</p></div><div><div class="referencia">${item.ref}</div><a class="btn-zap" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div></article>`;
       }
-
-      app.innerHTML = `
-        <div class="topo">
-          <div class="selo">Palavra do Dia</div>
-          <div class="data">${dataFormatada}</div>
-        </div>
-
-        <div class="carrossel" id="carrossel">
-          ${filaAtual.map((item, idx) => criarSlideHTML(item, idx + 1, idx === 0)).join("")}
-        </div>
-
-        <div class="controles">
-          <button class="btn-nav" id="prev" aria-label="Anterior">‹</button>
-          <span class="contador" id="contador">1 / ${filaAtual.length}</span>
-          <button class="btn-nav" id="next" aria-label="Próximo">›</button>
-        </div>
-
-        <p class="dica">Deslize ou use as setas para continuar navegando</p>
-      `;
-
+      app.innerHTML = `<div class="topo"><div class="selo">Palavra do Dia</div><div class="data">${dataFormatada}</div></div><div class="carrossel" id="carrossel">${filaAtual.map((item, idx) => criarSlideHTML(item, idx + 1, idx === 0)).join("")}</div><div class="controles"><button class="btn-nav" id="prev" aria-label="Anterior">‹</button><span class="contador" id="contador">1 / ${filaAtual.length}</span><button class="btn-nav" id="next" aria-label="Próximo">›</button></div><p class="dica">Deslize ou use as setas para continuar navegando</p>`;
       const carrossel = document.getElementById("carrossel");
       const contador = document.getElementById("contador");
       let indiceAtual = 0;
       let proximoOffset = filaAtual.length;
-
       function anexarNovoSlideNoFinal() {
         const item = bancoMensagens[(diaDoAno + proximoOffset) % bancoMensagens.length];
         filaAtual.push(item);
         carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(item, filaAtual.length, false));
         proximoOffset++;
       }
-
-      function atualizarUI() {
-        contador.textContent = `${indiceAtual + 1} / ${filaAtual.length}`;
-      }
-
+      function atualizarUI() { contador.textContent = `${indiceAtual + 1} / ${filaAtual.length}`; }
       function irPara(novoIndice) {
         if (novoIndice < 0) return;
-
-        // Se estiver chegando perto do fim, adiciona mais cartões automaticamente
-        while (novoIndice >= filaAtual.length - 1) {
-          anexarNovoSlideNoFinal();
-        }
-
+        while (novoIndice >= filaAtual.length - 1) { anexarNovoSlideNoFinal(); }
         indiceAtual = novoIndice;
         const larguraSlide = carrossel.clientWidth + 14;
         carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
         atualizarUI();
       }
-
-      document.getElementById("prev").addEventListener("click", () => {
-        if (indiceAtual > 0) irPara(indiceAtual - 1);
-      });
-
-      document.getElementById("next").addEventListener("click", () => {
-        irPara(indiceAtual + 1);
-      });
-
+      document.getElementById("prev").addEventListener("click", () => { if (indiceAtual > 0) irPara(indiceAtual - 1); });
+      document.getElementById("next").addEventListener("click", () => { irPara(indiceAtual + 1); });
       carrossel.addEventListener("scroll", () => {
         const larguraSlide = carrossel.clientWidth + 14;
         const atual = Math.round(carrossel.scrollLeft / larguraSlide);
         if (atual !== indiceAtual && atual >= 0) {
           indiceAtual = atual;
-          if (indiceAtual >= filaAtual.length - 2) {
-            anexarNovoSlideNoFinal();
-          }
+          if (indiceAtual >= filaAtual.length - 2) { anexarNovoSlideNoFinal(); }
           atualizarUI();
         }
       });
