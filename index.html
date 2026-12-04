@@ -2,98 +2,388 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/x-icon" href="Icone.ico" />
-  <link rel="shortcut icon" href="Icone.ico" />
-  <title>A SUA PALAVRA DIÁRIA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Minuto de Fé; a sua Palavra diária</title>
   <style>
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
+
     html, body {
-      width: 100%;
       height: 100dvh;
+      width: 100%;
       overflow: hidden;
-      background-color: #24323d;
     }
-    .camada-fundo {
-      position: fixed;
-      inset: 0;
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #24323d;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0;
-      transition: opacity 1.2s ease-in-out;
-      z-index: -1;
-      pointer-events: none;
+      color: #24323d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 12px) 14px env(safe-area-inset-bottom, 12px);
+      position: relative;
     }
-    .camada-fundo.ativa {
-      opacity: 1;
-    }
+
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(20, 32, 38, 0.35);
+      background: rgba(18, 29, 35, 0.5);
       z-index: 0;
       pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      width: 100%;
+      height: 100%;
+      max-height: 820px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    .topo {
+      flex-shrink: 0;
+      margin-bottom: 6px;
+    }
+
+    .selo {
+      display: inline-block;
+      background: #d9efe7;
+      color: #1f5c50;
+      font-size: clamp(0.82rem, 3.4vw, 0.98rem);
+      font-weight: bold;
+      padding: 7px 16px;
+      border-radius: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .faixa-data {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 2px 0;
+    }
+
+    .data-animada {
+      display: inline-block;
+      font-size: clamp(0.88rem, 3.6vw, 1.05rem);
+      font-weight: bold;
+      color: #f3f9f6;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      animation: deslizarDireitaParaEsquerda 11s linear infinite;
+    }
+
+    @keyframes deslizarDireitaParaEsquerda {
+      0% { transform: translateX(105%); }
+      100% { transform: translateX(-105%); }
+    }
+
+    .carrossel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 12px;
+      padding: 4px 2px;
+      scrollbar-width: none;
+    }
+
+    .carrossel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 20px;
+      padding: clamp(20px, 4vh, 32px) clamp(18px, 5vw, 26px);
+      box-shadow: 0 12px 28px rgba(15, 25, 32, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide-conteudo {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tag-slide {
+      font-size: clamp(0.82rem, 3.2vw, 0.95rem);
+      font-weight: bold;
+      color: #5d7587;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tag-hoje {
+      color: #266b5e;
+    }
+
+    .texto {
+      font-size: clamp(1.18rem, 4.8vw, 1.45rem);
+      line-height: 1.55;
+      color: #1c2a35;
+      margin-bottom: 14px;
+    }
+
+    .slide-rodape {
+      flex-shrink: 0;
+      padding-top: 6px;
+    }
+
+    .referencia {
+      font-weight: bold;
+      font-size: clamp(1.12rem, 4.4vw, 1.3rem);
+      color: #266b5e;
+      margin-bottom: 14px;
+    }
+
+    .acoes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-zap-icone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-zap-icone:active {
+      background: #1ebe5d;
+      transform: scale(0.95);
+    }
+
+    .btn-zap-icone svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    .rodape-app {
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .controles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.95);
+      color: #266b5e;
+      border: 1px solid #cfe3dc;
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      font-size: 1.45rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-nav:active {
+      transform: scale(0.94);
+    }
+
+    .dica {
+      margin-top: 8px;
+      font-size: clamp(0.84rem, 3.3vw, 0.95rem);
+      color: #eef6f2;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
   </style>
 </head>
 <body>
-  <div class="camada-fundo ativa" id="fundo-a"></div>
-  <div class="camada-fundo" id="fundo-b"></div>
+  <main class="container" id="app"></main>
 
   <script>
     const fundosBiblicos = [
-      "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80"
+      "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1080&q=80",
+      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1080&q=80"
     ];
 
-    const fundoA = document.getElementById("fundo-a");
-    const fundoB = document.getElementById("fundo-b");
-    let camadaAtual = fundoA;
-    let camadaProxima = fundoB;
-    let indiceFundo = Math.floor(Math.random() * fundosBiblicos.length);
+    const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
+    document.body.style.backgroundImage = `url("${fundoSorteado}")`;
 
-    camadaAtual.style.backgroundImage = `url("${fundosBiblicos[indiceFundo]}")`;
+    const referencias = [
+      "Salmos 23:1", "João 3:16", "Filipenses 4:13", "Romanos 8:28",
+      "Provérbios 3:5-6", "Isaías 41:10", "Jeremias 29:11", "Mateus 11:28",
+      "Salmos 46:1", "Josué 1:9", "Salmos 91:1-2", "1 Pedro 5:7",
+      "Salmos 121:1-2", "Romanos 12:12", "2 Coríntios 5:7", "Gálatas 6:9",
+      "Salmos 37:5", "Isaías 40:31", "Mateus 6:33", "Hebreus 11:1"
+    ];
 
-    function sortearProximoFundo() {
-      if (fundosBiblicos.length <= 1) return fundosBiblicos[0];
-      let proximo = Math.floor(Math.random() * fundosBiblicos.length);
-      if (proximo === indiceFundo) {
-        proximo = (indiceFundo + 1) % fundosBiblicos.length;
-      }
-      indiceFundo = proximo;
-      return fundosBiblicos[indiceFundo];
+    const aberturas = [
+      "Confie no cuidado de Deus hoje:",
+      "Lembre-se desta verdade para o seu dia:",
+      "Descanse o seu coração na promessa do Senhor:",
+      "Avance com fé e coragem:",
+      "Entregue suas preocupações a Deus:",
+      "Mantenha seus olhos firmes no Criador:",
+      "Receba esta palavra de ânimo hoje:",
+      "Caminhe na certeza do amor divino:"
+    ];
+
+    const mensagens = [
+      "quem caminha sob a direção do Bom Pastor nunca está desamparado.",
+      "a força que sustenta você em cada desafio vem do céu.",
+      "Deus trabalha nos bastidores para transformar tudo em bem.",
+      "os planos do Senhor para a sua vida são de paz e esperança.",
+      "ele segura a sua mão e renova as suas energias a cada manhã.",
+      "nenhuma tempestade é maior do que o poder daquele que guarda você.",
+      "no tempo certo, cada semente plantada com fé dará frutos.",
+      "você nunca enfrenta as batalhas da vida sozinho."
+    ];
+
+    const iconeWhatsAppSVG = `
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+      </svg>
+    `;
+
+    function sortearItemAleatorio() {
+      const ref = referencias[Math.floor(Math.random() * referencias.length)];
+      const abertura = aberturas[Math.floor(Math.random() * aberturas.length)];
+      const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
+      return { ref: ref, texto: abertura + " " + mensagem };
     }
 
-    setInterval(function () {
-      const proximaImagem = sortearProximoFundo();
-      camadaProxima.style.backgroundImage = `url("${proximaImagem}")`;
-      camadaProxima.classList.add("ativa");
-      camadaAtual.classList.remove("ativa");
+    const app = document.getElementById("app");
+    const hoje = new Date();
+    const dataFormatada = hoje.toLocaleDateString("pt-BR", {
+      weekday: "long", day: "2-digit", month: "long", year: "numeric"
+    }).toLocaleUpperCase("pt-BR");
 
-      const temp = camadaAtual;
-      camadaAtual = camadaProxima;
-      camadaProxima = temp;
-    }, 4000);
+    const filaSlides = [sortearItemAleatorio(), sortearItemAleatorio()];
+    let indiceAtual = 0;
+
+    function criarSlideHTML(item, ehInicial) {
+      const tituloSlide = ehInicial ? "★ VERSÍCULO DO DIA ★" : "Próximo Versículo";
+      const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
+      const textoZap = encodeURIComponent('VERSÍCULO DO DIA - UM MOMENTO DE FÉ (' + item.ref + '): "' + item.texto + '"');
+      return (
+        '<article class="slide">' +
+          '<div class="slide-conteudo">' +
+            '<div class="' + classeTag + '">' + tituloSlide + '</div>' +
+            '<p class="texto">“' + item.texto + '”</p>' +
+          '</div>' +
+          '<div class="slide-rodape">' +
+            '<div class="referencia">' + item.ref + '</div>' +
+            '<div class="acoes">' +
+              '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
+                iconeWhatsAppSVG +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }
+
+    app.innerHTML =
+      '<div class="topo">' +
+        '<div class="selo">Minuto de Fé; a sua Palavra diária</div>' +
+        '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
+      '</div>' +
+      '<div class="carrossel" id="carrossel">' +
+        criarSlideHTML(filaSlides[0], true) +
+        criarSlideHTML(filaSlides[1], false) +
+      '</div>' +
+      '<div class="rodape-app">' +
+        '<div class="controles">' +
+          '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
+          '<button class="btn-nav" id="next" type="button" aria-label="Próximo">›</button>' +
+        '</div>' +
+        '<p class="dica">Deslize ou use as setas para ver mais opções</p>' +
+      '</div>';
+
+    const carrossel = document.getElementById("carrossel");
+
+    function garantirProximoSlide() {
+      if (indiceAtual >= filaSlides.length - 1) {
+        const novoItem = sortearItemAleatorio();
+        filaSlides.push(novoItem);
+        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(novoItem, false));
+      }
+    }
+
+    function rolarParaIndice(idx) {
+      indiceAtual = Math.max(0, Math.min(idx, filaSlides.length - 1));
+      const larguraSlide = carrossel.clientWidth + 12;
+      carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
+      garantirProximoSlide();
+    }
+
+    document.getElementById("prev").addEventListener("click", function () {
+      if (indiceAtual > 0) rolarParaIndice(indiceAtual - 1);
+    });
+
+    document.getElementById("next").addEventListener("click", function () {
+      garantirProximoSlide();
+      rolarParaIndice(indiceAtual + 1);
+    });
+
+    carrossel.addEventListener("scroll", function () {
+      const larguraSlide = carrossel.clientWidth + 12;
+      const atual = Math.round(carrossel.scrollLeft / larguraSlide);
+      if (atual >= 0 && atual < filaSlides.length && atual !== indiceAtual) {
+        indiceAtual = atual;
+        garantirProximoSlide();
+      }
+    });
   </script>
 </body>
 </html>
