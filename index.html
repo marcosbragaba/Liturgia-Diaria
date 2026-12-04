@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Minuto de Fé; a sua Palavra diária</title>
+  <title>Evangelho do Dia</title>
   <style>
     * {
       box-sizing: border-box;
@@ -89,8 +89,7 @@
       display: inline-block;
       font-size: clamp(0.84rem, 2.5vw, 0.98rem);
       font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       color: #f3f9f6;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
       will-change: transform;
@@ -145,6 +144,13 @@
       color: #182630;
       font-size: clamp(0.95rem, 2.7vw, 1.05rem);
       margin-bottom: 12px;
+    }
+
+    .evangelho-abertura {
+      font-style: italic;
+      color: #20303a;
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      margin-bottom: 10px;
     }
 
     .evangelho-linha {
@@ -340,17 +346,26 @@
     aplicarFundoImediato(sortearProximoIndice());
     setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
 
-    function formatarDataSlide(dataRef = new Date()) {
+    function capitalizarInicial(texto) {
+      if (!texto) return "";
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    function formatarDataInteiraSlide(dataRef = new Date()) {
       const dataValida = dataRef instanceof Date && !Number.isNaN(dataRef.getTime())
         ? dataRef
         : new Date();
-      const diaSemana = dataValida.toLocaleDateString("pt-BR", { weekday: "long" });
-      const dataNum = dataValida.toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
-      });
-      return `${diaSemana} • ${dataNum}`;
+
+      const diaSemana = capitalizarInicial(
+        dataValida.toLocaleDateString("pt-BR", { weekday: "long" })
+      );
+      const dia = String(dataValida.getDate()).padStart(2, "0");
+      const mes = capitalizarInicial(
+        dataValida.toLocaleDateString("pt-BR", { month: "long" })
+      );
+      const ano = dataValida.getFullYear();
+
+      return `${diaSemana}, ${dia} de ${mes} de ${ano}`;
     }
 
     function atualizarPercursoDataSlide() {
@@ -366,7 +381,7 @@
     }
 
     const elementoData = document.getElementById("data-animada");
-    elementoData.textContent = formatarDataSlide(new Date());
+    elementoData.textContent = formatarDataInteiraSlide(new Date());
     atualizarPercursoDataSlide();
     window.addEventListener("resize", atualizarPercursoDataSlide);
 
@@ -391,14 +406,40 @@
       return texto.endsWith(".") ? texto : `${texto}.`;
     }
 
+    function organizarLinhasEvangelho(linhasBrutas) {
+      let abertura = "";
+      const itensCorpo = [];
+
+      for (const linhaOriginal of linhasBrutas) {
+        const linha = linhaOriginal.trim();
+        if (!linha) continue;
+
+        const matchAbertura = linha.match(/^(Naquele tempo[.,…]*)\s*(.*)$/i);
+        if (matchAbertura && !abertura) {
+          abertura = "Naquele tempo";
+          const resto = matchAbertura[2].trim();
+          if (resto) {
+            itensCorpo.push(resto);
+          }
+          continue;
+        }
+
+        itensCorpo.push(linha);
+      }
+
+      return { abertura, itensCorpo };
+    }
+
     function atualizarLinkWhatsApp(dados) {
       const linkZap = document.getElementById("btn-compartilhar-zap");
       if (!linkZap) return;
 
       const partes = [
+        dados?.dataSlide || "",
         dados?.tituloTopo || "EVANGELHO DO DIA",
         dados?.proclamacao || "",
-        ...(dados?.linhas || [])
+        dados?.abertura || "",
+        ...(dados?.itensCorpo || [])
       ].filter(Boolean);
 
       let textoCompartilhar = partes.join("\n\n");
@@ -442,12 +483,14 @@
       if (!trecho.length) return null;
 
       const dataItem = pubDateStr ? new Date(pubDateStr) : new Date();
+      const { abertura, itensCorpo } = organizarLinhasEvangelho(trecho.slice(2));
 
       return {
-        dataSlide: formatarDataSlide(dataItem),
+        dataSlide: formatarDataInteiraSlide(dataItem),
         tituloTopo: formatarTituloEvangelhoTopo(trecho[0], trecho[1]),
         proclamacao: formatarProclamacao(trecho[0]),
-        linhas: trecho.slice(2)
+        abertura,
+        itensCorpo
       };
     }
 
@@ -530,9 +573,16 @@
         destino.appendChild(pProc);
       }
 
-      for (let i = 0; i < dados.linhas.length; i++) {
-        const atual = dados.linhas[i];
-        const proximo = dados.linhas[i + 1];
+      if (dados.abertura) {
+        const pAbert = document.createElement("p");
+        pAbert.className = "evangelho-abertura";
+        pAbert.textContent = dados.abertura;
+        destino.appendChild(pAbert);
+      }
+
+      for (let i = 0; i < dados.itensCorpo.length; i++) {
+        const atual = dados.itensCorpo[i];
+        const proximo = dados.itensCorpo[i + 1];
 
         if (/^\d{1,3}[a-z]?$/i.test(atual) && proximo) {
           const divVers = document.createElement("div");
