@@ -12,7 +12,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       height: 100dvh;
       width: 100%;
       overflow: hidden;
@@ -28,7 +29,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 12px) 14px env(safe-area-inset-bottom, 12px);
+      padding: env(safe-area-inset-top, 14px) 16px env(safe-area-inset-bottom, 14px);
       position: relative;
     }
 
@@ -57,7 +58,6 @@
 
     .topo {
       flex-shrink: 0;
-      margin-bottom: 6px;
     }
 
     .selo {
@@ -81,7 +81,8 @@
       padding: 2px 0;
       position: relative;
     }
-      .data-animada {
+
+    .data-animada {
       display: inline-block;
       font-size: clamp(0.88rem, 3.6vw, 1.05rem);
       font-weight: bold;
@@ -90,15 +91,15 @@
       letter-spacing: 0.5px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
       will-change: transform;
-      animation: deslizarDireitaParaEsquerda 11s linear infinite;
+      animation: deslizarDireitaParaEsquerda var(--duracao-data, 11s) linear infinite;
     }
 
     @keyframes deslizarDireitaParaEsquerda {
       0% {
-        transform: translateX(100vw);
+        transform: translateX(var(--inicio-x, 360px));
       }
       100% {
-        transform: translateX(-120%);
+        transform: translateX(var(--fim-x, -260px));
       }
     }
 
@@ -121,8 +122,8 @@
 
     .slide {
       flex: 0 0 100%;
-      height: 100%;
-      max-height: 800px;
+      height: 92%;
+      max-height: 580px;
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
@@ -132,12 +133,6 @@
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
-    }
-
-    .acoes {
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .btn-zap-icone {
@@ -224,55 +219,79 @@
       "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1080&q=80"
     ];
 
-    const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
-    document.body.style.backgroundImage = `url("${fundoSorteado}")`;
-
     const iconeWhatsAppSVG = `
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
       </svg>
     `;
 
-    const app = document.getElementById("app");
-    const hoje = new Date();
-    const dataFormatada = hoje.toLocaleDateString("pt-BR", {
-      weekday: "long", day: "2-digit", month: "long", year: "numeric"
-    }).toLocaleUpperCase("pt-BR");
+    const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
+    document.body.style.backgroundImage = `url("${fundoSorteado}")`;
 
+    const hoje = new Date();
+    const dataFormatada = hoje
+      .toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      })
+      .toLocaleUpperCase("pt-BR");
+
+    const textoZap = encodeURIComponent("Minuto de Fé; a sua Palavra diária");
+
+    function criarSlideHTML() {
+      return `
+        <article class="slide">
+          <a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">
+            ${iconeWhatsAppSVG}
+          </a>
+        </article>
+      `;
+    }
+
+    const app = document.getElementById("app");
+    app.innerHTML = `
+      <div class="topo">
+        <div class="selo">Minuto de Fé; a sua Palavra diária</div>
+        <div class="faixa-data"><div class="data-animada">${dataFormatada}</div></div>
+      </div>
+      <div class="carrossel" id="carrossel">
+        ${criarSlideHTML()}
+        ${criarSlideHTML()}
+      </div>
+      <div class="rodape-app">
+        <div class="controles">
+          <button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>
+          <button class="btn-nav" id="next" type="button" aria-label="Próximo">›</button>
+        </div>
+        <p class="dica">Deslize ou use as setas para ver mais opções</p>
+      </div>
+    `;
+
+    function atualizarLimitesDataAnimada() {
+      const faixa = document.querySelector(".faixa-data");
+      const textoData = document.querySelector(".data-animada");
+      if (!faixa || !textoData) return;
+
+      const larguraFaixa = faixa.clientWidth;
+      const larguraTexto = textoData.scrollWidth;
+
+      textoData.style.setProperty("--inicio-x", `${larguraFaixa + 16}px`);
+      textoData.style.setProperty("--fim-x", `${-(larguraTexto + 16)}px`);
+    }
+
+    atualizarLimitesDataAnimada();
+    window.addEventListener("resize", atualizarLimitesDataAnimada);
+
+    const carrossel = document.getElementById("carrossel");
     let totalSlides = 2;
     let indiceAtual = 0;
 
-    function criarSlideHTML() {
-      const textoZap = encodeURIComponent("Minuto de Fé; a sua Palavra diária");
-      return (
-        '<article class="slide">' +
-          '<div class="acoes">' +
-            '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
-              iconeWhatsAppSVG +
-            '</a>' +
-          '</div>' +
-        '</article>'
-      );
+    function obterPassoSlide() {
+      const slide = carrossel.querySelector(".slide");
+      return slide ? slide.offsetWidth + 24 : carrossel.clientWidth;
     }
-
-    app.innerHTML =
-      '<div class="topo">' +
-        '<div class="selo">Minuto de Fé; a sua Palavra diária</div>' +
-        '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
-      '</div>' +
-      '<div class="carrossel" id="carrossel">' +
-        criarSlideHTML() +
-        criarSlideHTML() +
-      '</div>' +
-      '<div class="rodape-app">' +
-        '<div class="controles">' +
-          '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>' +
-          '<button class="btn-nav" id="next" type="button" aria-label="Próximo">&#8250;</button>' +
-        '</div>' +
-        '<p class="dica">Deslize ou use as setas para ver mais opções</p>' +
-      '</div>';
-
-    const carrossel = document.getElementById("carrossel");
 
     function garantirProximoSlide() {
       if (indiceAtual >= totalSlides - 1) {
@@ -283,23 +302,21 @@
 
     function rolarParaIndice(idx) {
       indiceAtual = Math.max(0, Math.min(idx, totalSlides - 1));
-      const larguraSlide = carrossel.clientWidth + 12;
-      carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
+      carrossel.scrollTo({ left: indiceAtual * obterPassoSlide(), behavior: "smooth" });
       garantirProximoSlide();
     }
 
-    document.getElementById("prev").addEventListener("click", function () {
+    document.getElementById("prev").addEventListener("click", () => {
       if (indiceAtual > 0) rolarParaIndice(indiceAtual - 1);
     });
 
-    document.getElementById("next").addEventListener("click", function () {
+    document.getElementById("next").addEventListener("click", () => {
       garantirProximoSlide();
       rolarParaIndice(indiceAtual + 1);
     });
 
-    carrossel.addEventListener("scroll", function () {
-      const larguraSlide = carrossel.clientWidth + 12;
-      const atual = Math.round(carrossel.scrollLeft / larguraSlide);
+    carrossel.addEventListener("scroll", () => {
+      const atual = Math.round(carrossel.scrollLeft / obterPassoSlide());
       if (atual >= 0 && atual < totalSlides && atual !== indiceAtual) {
         indiceAtual = atual;
         garantirProximoSlide();
