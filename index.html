@@ -9,6 +9,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html,
@@ -60,48 +61,89 @@
       align-items: center;
       justify-content: center;
       padding:
-        max(16px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-top))
         max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-bottom))
         max(16px, env(safe-area-inset-left));
+    }
+
+    .bloco-principal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faixa-data-slide {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 2px 0;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .data-slide-texto {
+      display: inline-block;
+      font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #f3f9f6;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      will-change: transform;
+      animation: slideDataEsquerda 5s linear infinite;
+    }
+
+    @keyframes slideDataEsquerda {
+      0% {
+        transform: translateX(var(--data-inicio, 320px));
+      }
+      100% {
+        transform: translateX(var(--data-fim, -380px));
+      }
     }
 
     .quadro-evangelho {
       width: 100%;
-      max-width: 560px;
-      max-height: 82dvh;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: #1f2d36;
       border-radius: 20px;
-      padding: 20px 22px;
+      padding: 20px 22px 16px;
       box-shadow: 0 14px 34px rgba(10, 18, 24, 0.28);
-      overflow-y: auto;
-      line-height: 1.5;
-      scrollbar-width: thin;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
-    .quadro-cabecalho {
-      font-size: 0.78rem;
+    .quadro-titulo-topo {
+      font-size: clamp(0.88rem, 2.6vw, 1.02rem);
       font-weight: bold;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: #1f5c50;
       margin-bottom: 12px;
-      white-space: pre-wrap;
+      flex-shrink: 0;
     }
 
-    .evangelho-referencia-topo {
-      font-weight: bold;
-      color: #182630;
-      font-size: clamp(1rem, 2.9vw, 1.14rem);
-      margin-bottom: 14px;
+    .corpo-evangelho {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      line-height: 1.5;
+      padding-right: 4px;
+      scrollbar-width: thin;
     }
 
     .evangelho-proclamacao {
       font-weight: bold;
-      color: #20303a;
-      font-size: clamp(0.94rem, 2.7vw, 1.04rem);
+      color: #182630;
+      font-size: clamp(0.95rem, 2.7vw, 1.05rem);
       margin-bottom: 12px;
     }
 
@@ -132,6 +174,44 @@
       font-size: 0.95rem;
       color: #324652;
     }
+
+    .rodape-quadro {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(31, 92, 80, 0.14);
+    }
+
+    .btn-zap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-zap:hover {
+      background: #22c55e;
+    }
+
+    .btn-zap:active {
+      background: #1ebe5d;
+      transform: scale(0.95);
+    }
+
+    .btn-zap svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
   </style>
 </head>
 <body>
@@ -140,10 +220,33 @@
   <div class="veu-escuro"></div>
 
   <main class="palco">
-    <section class="quadro-evangelho" id="quadro-evangelho" aria-live="polite">
-      <div class="quadro-cabecalho" id="cabecalho-quadro">EVANGELHO DO DIA</div>
-      <p class="status-msg" id="conteudo-evangelho">Carregando Evangelho do dia...</p>
-    </section>
+    <div class="bloco-principal">
+      <div class="faixa-data-slide" id="faixa-data">
+        <div class="data-slide-texto" id="data-animada"></div>
+      </div>
+
+      <section class="quadro-evangelho" id="quadro-evangelho" aria-live="polite">
+        <div class="quadro-titulo-topo" id="titulo-evangelho">EVANGELHO DO DIA</div>
+        <div class="corpo-evangelho" id="conteudo-evangelho">
+          <p class="status-msg">Carregando Evangelho do dia...</p>
+        </div>
+        <div class="rodape-quadro">
+          <a
+            class="btn-zap"
+            id="btn-compartilhar-zap"
+            href="https://api.whatsapp.com/send?text=EVANGELHO%20DO%20DIA"
+            target="_blank"
+            rel="noopener"
+            aria-label="Compartilhar Evangelho no WhatsApp"
+            title="Compartilhar no WhatsApp"
+          >
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
@@ -186,7 +289,7 @@
       "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80"
     ];
 
-    const INTERVALO_MS = 4000;
+    const INTERVALO_FUNDO_MS = 4000;
     const fundoA = document.getElementById("fundo-a");
     const fundoB = document.getElementById("fundo-b");
 
@@ -235,27 +338,41 @@
     }
 
     aplicarFundoImediato(sortearProximoIndice());
-    setInterval(trocarFundoComFade, INTERVALO_MS);
+    setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
 
-    const RSS_VATICAN_PT = "https://www.vaticannews.va/pt/palavra-do-dia.rss.xml";
-
-    function formatarDataCabecalho(dataRef = new Date()) {
+    function formatarDataSlide(dataRef = new Date()) {
       const dataValida = dataRef instanceof Date && !Number.isNaN(dataRef.getTime())
         ? dataRef
         : new Date();
-
-      const diaSemanaBruto = dataValida.toLocaleDateString("pt-BR", { weekday: "long" });
-      const diaSemana = diaSemanaBruto.charAt(0).toUpperCase() + diaSemanaBruto.slice(1);
-      const dataCurta = dataValida.toLocaleDateString("pt-BR", {
+      const diaSemana = dataValida.toLocaleDateString("pt-BR", { weekday: "long" });
+      const dataNum = dataValida.toLocaleDateString("pt-BR", {
         day: "2-digit",
         month: "2-digit",
         year: "numeric"
       });
-
-      return `EVANGELHO DO DIA  |  ${diaSemana}, ${dataCurta}`;
+      return `${diaSemana} • ${dataNum}`;
     }
 
-    function formatarReferenciaCurta(cabecalhoLeitura, referenciaBruta) {
+    function atualizarPercursoDataSlide() {
+      const faixa = document.getElementById("faixa-data");
+      const elementoData = document.getElementById("data-animada");
+      if (!faixa || !elementoData) return;
+
+      const larguraFaixa = faixa.clientWidth;
+      const larguraTexto = elementoData.scrollWidth;
+
+      elementoData.style.setProperty("--data-inicio", `${larguraFaixa + 20}px`);
+      elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
+    }
+
+    const elementoData = document.getElementById("data-animada");
+    elementoData.textContent = formatarDataSlide(new Date());
+    atualizarPercursoDataSlide();
+    window.addEventListener("resize", atualizarPercursoDataSlide);
+
+    const RSS_VATICAN_PT = "https://www.vaticannews.va/pt/palavra-do-dia.rss.xml";
+
+    function formatarTituloEvangelhoTopo(cabecalhoLeitura, referenciaBruta) {
       const matchEvangelista = (cabecalhoLeitura || "").match(
         /segundo\s+(Mateus|Marcos|Lucas|João|Joao)/i
       );
@@ -263,11 +380,10 @@
         ? matchEvangelista[1].replace(/^joao$/i, "João")
         : "Evangelho";
 
-      const refLimpa = (referenciaBruta || "")
-        .replace(/,\s*/g, ", ")
-        .trim();
-
-      return refLimpa ? `${evangelista} (${refLimpa})` : evangelista;
+      const refLimpa = (referenciaBruta || "").replace(/,\s*/g, ", ").trim();
+      return refLimpa
+        ? `EVANGELHO DO DIA  |  ${evangelista} (${refLimpa})`
+        : `EVANGELHO DO DIA  |  ${evangelista}`;
     }
 
     function formatarProclamacao(cabecalhoLeitura) {
@@ -275,11 +391,22 @@
       return texto.endsWith(".") ? texto : `${texto}.`;
     }
 
-    function normalizarLinhaAbertura(linha) {
-      if (/^naquele tempo\s*,?$/i.test(linha.trim())) {
-        return "Naquele tempo...";
+    function atualizarLinkWhatsApp(dados) {
+      const linkZap = document.getElementById("btn-compartilhar-zap");
+      if (!linkZap) return;
+
+      const partes = [
+        dados?.tituloTopo || "EVANGELHO DO DIA",
+        dados?.proclamacao || "",
+        ...(dados?.linhas || [])
+      ].filter(Boolean);
+
+      let textoCompartilhar = partes.join("\n\n");
+      if (textoCompartilhar.length > 1400) {
+        textoCompartilhar = `${textoCompartilhar.slice(0, 1397)}...`;
       }
-      return linha.trim();
+
+      linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoCompartilhar)}`;
     }
 
     async function fetchComTimeout(url, timeoutMs = 4000) {
@@ -317,10 +444,10 @@
       const dataItem = pubDateStr ? new Date(pubDateStr) : new Date();
 
       return {
-        cabecalhoTopo: formatarDataCabecalho(dataItem),
-        referenciaCurta: formatarReferenciaCurta(trecho[0], trecho[1]),
+        dataSlide: formatarDataSlide(dataItem),
+        tituloTopo: formatarTituloEvangelhoTopo(trecho[0], trecho[1]),
         proclamacao: formatarProclamacao(trecho[0]),
-        linhas: trecho.slice(2).map(normalizarLinhaAbertura)
+        linhas: trecho.slice(2)
       };
     }
 
@@ -352,7 +479,7 @@
             if (dados) return dados;
           }
         } catch (_) {
-          // Passa para a próxima tentativa
+          // Tenta próxima fonte
         }
       }
 
@@ -377,26 +504,24 @@
     }
 
     function renderizarEvangelho(dados) {
-      const cabecalhoTopo = document.getElementById("cabecalho-quadro");
+      const tituloTopo = document.getElementById("titulo-evangelho");
       const destino = document.getElementById("conteudo-evangelho");
 
-      cabecalhoTopo.textContent = formatarDataCabecalho(new Date());
+      if (dados?.dataSlide) {
+        elementoData.textContent = dados.dataSlide;
+        atualizarPercursoDataSlide();
+      }
 
       if (!dados) {
-        destino.textContent =
-          "Não foi possível obter o Evangelho automaticamente agora. Recarregue a página para tentar novamente.";
+        tituloTopo.textContent = "EVANGELHO DO DIA";
+        destino.innerHTML =
+          '<p class="status-msg">Não foi possível carregar o Evangelho automaticamente agora. Recarregue a página para tentar novamente.</p>';
+        atualizarLinkWhatsApp(null);
         return;
       }
 
-      cabecalhoTopo.textContent = dados.cabecalhoTopo;
+      tituloTopo.textContent = dados.tituloTopo;
       destino.innerHTML = "";
-
-      if (dados.referenciaCurta) {
-        const pRef = document.createElement("p");
-        pRef.className = "evangelho-referencia-topo";
-        pRef.textContent = dados.referenciaCurta;
-        destino.appendChild(pRef);
-      }
 
       if (dados.proclamacao) {
         const pProc = document.createElement("p");
@@ -431,6 +556,8 @@
           destino.appendChild(pLinha);
         }
       }
+
+      atualizarLinkWhatsApp(dados);
     }
 
     async function iniciarEvangelhoAutomatico() {
