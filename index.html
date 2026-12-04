@@ -9,7 +9,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     html,
@@ -20,20 +19,10 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
       background-color: #24323d;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      color: #24323d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding:
-        max(14px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(14px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
       position: relative;
     }
 
@@ -41,158 +30,12 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(18, 29, 35, 0.5);
-      z-index: 0;
+      background: rgba(18, 29, 35, 0.35);
       pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 520px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      gap: 10px;
-    }
-
-    @media (min-width: 768px) {
-      .container {
-        max-height: 860px;
-        padding: 8px 0;
-      }
-    }
-
-    .topo {
-      flex-shrink: 0;
-      width: 100%;
-    }
-
-    .selo {
-      display: inline-block;
-      background: #d9efe7;
-      color: #1f5c50;
-      font-size: clamp(0.82rem, 2.5vw, 1rem);
-      font-weight: bold;
-      padding: 7px 18px;
-      border-radius: 24px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    }
-
-    .carrossel {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: stretch;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      gap: 24px;
-      padding: 0 24px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .carrossel::-webkit-scrollbar {
-      display: none;
-    }
-
-    .slide {
-      flex: 0 0 100%;
-      height: 100%;
-      scroll-snap-align: center;
-      background: rgba(255, 255, 255, 0.97);
-      border-radius: 22px;
-      padding: 18px 20px 22px;
-      box-shadow: 0 12px 28px rgba(15, 25, 32, 0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .btn-zap-icone {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 41px;
-      height: 41px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #ffffff;
-      text-decoration: none;
-      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-zap-icone:hover {
-      background: #22c55e;
-    }
-
-    .btn-zap-icone:active {
-      background: #1ebe5d;
-      transform: scale(0.95);
-    }
-
-    .btn-zap-icone svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-    }
-
-    .rodape-app {
-      flex-shrink: 0;
-      margin-top: 4px;
-    }
-
-    .controles {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-    }
-
-    .btn-nav {
-      background: rgba(255, 255, 255, 0.95);
-      color: #266b5e;
-      border: 1px solid #cfe3dc;
-      border-radius: 50%;
-      width: 46px;
-      height: 46px;
-      font-size: 1.45rem;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      transition: transform 0.14s ease, background 0.14s ease;
-    }
-
-    .btn-nav:hover {
-      background: #ffffff;
-    }
-
-    .btn-nav:active {
-      transform: scale(0.94);
-    }
-
-    .dica {
-      margin-top: 8px;
-      font-size: clamp(0.82rem, 2.6vw, 0.95rem);
-      color: #eef6f2;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
   </style>
 </head>
 <body>
-  <main class="container" id="app"></main>
-
   <script>
     const fundosBiblicos = [
       "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
@@ -209,83 +52,8 @@
       "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80"
     ];
 
-    const iconeWhatsAppSVG = `
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
-      </svg>
-    `;
-
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
     document.body.style.backgroundImage = `url("${fundoSorteado}")`;
-
-    const textoZap = encodeURIComponent("Minuto de Fé; a sua Palavra diária");
-
-    function criarSlideHTML() {
-      return `
-        <article class="slide">
-          <a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=${textoZap}" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">
-            ${iconeWhatsAppSVG}
-          </a>
-        </article>
-      `;
-    }
-
-    const app = document.getElementById("app");
-    app.innerHTML = `
-      <div class="topo">
-        <div class="selo">Minuto de Fé; a sua Palavra diária</div>
-      </div>
-      <div class="carrossel" id="carrossel">
-        ${criarSlideHTML()}
-        ${criarSlideHTML()}
-      </div>
-      <div class="rodape-app">
-        <div class="controles">
-          <button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>
-          <button class="btn-nav" id="next" type="button" aria-label="Próximo">&#8250;</button>
-        </div>
-        <p class="dica">Deslize ou use as setas para ver mais opções</p>
-      </div>
-    `;
-
-    const carrossel = document.getElementById("carrossel");
-    let totalSlides = 2;
-    let indiceAtual = 0;
-
-    function obterPassoSlide() {
-      const slide = carrossel.querySelector(".slide");
-      return slide ? slide.offsetWidth + 24 : carrossel.clientWidth;
-    }
-
-    function garantirProximoSlide() {
-      if (indiceAtual >= totalSlides - 1) {
-        totalSlides += 1;
-        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML());
-      }
-    }
-
-    function rolarParaIndice(idx) {
-      indiceAtual = Math.max(0, Math.min(idx, totalSlides - 1));
-      carrossel.scrollTo({ left: indiceAtual * obterPassoSlide(), behavior: "smooth" });
-      garantirProximoSlide();
-    }
-
-    document.getElementById("prev").addEventListener("click", () => {
-      if (indiceAtual > 0) rolarParaIndice(indiceAtual - 1);
-    });
-
-    document.getElementById("next").addEventListener("click", () => {
-      garantirProximoSlide();
-      rolarParaIndice(indiceAtual + 1);
-    });
-
-    carrossel.addEventListener("scroll", () => {
-      const atual = Math.round(carrossel.scrollLeft / obterPassoSlide());
-      if (atual >= 0 && atual < totalSlides && atual !== indiceAtual) {
-        indiceAtual = atual;
-        garantirProximoSlide();
-      }
-    });
   </script>
 </body>
 </html>
