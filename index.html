@@ -257,9 +257,7 @@
         return div.innerHTML;
       }
 
-      ];
-
-        return blocos.map(function (bloco) {
+          return blocos.map(function (bloco) {
           var seguro = escaparHTML(bloco);
           var ehNegrito = negritosExatos.some(function (rx) { return rx.test(bloco); });
           var ehFixa = linhasFixas.some(function (rx) { return rx.test(bloco); });
