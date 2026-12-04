@@ -70,6 +70,7 @@
     .bloco-principal {
       width: 100%;
       max-width: 560px;
+      max-height: 88dvh;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -92,7 +93,7 @@
       color: #f3f9f6;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
       will-change: transform;
-      animation: slideDataEsquerda 30s linear infinite;
+      animation: slideDataEsquerda 20s linear infinite;
     }
 
     @keyframes slideDataEsquerda {
@@ -106,36 +107,81 @@
 
     .quadro-evangelho {
       width: 100%;
+      flex: 1;
+      min-height: 0;
       background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       color: #1f2d36;
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px 22px 16px;
       box-shadow: 0 14px 34px rgba(10, 18, 24, 0.28);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
+      overflow: hidden;
     }
 
     .quadro-titulo-topo {
-      font-size: clamp(0.95rem, 2.8vw, 1.1rem);
+      font-size: clamp(0.9rem, 2.6vw, 1.04rem);
       font-weight: bold;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: #1f5c50;
+      margin-bottom: 12px;
+      flex-shrink: 0;
     }
 
-    .data-quadro {
+    .corpo-evangelho {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      line-height: 1.5;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .evangelho-proclamacao {
+      font-weight: bold;
+      color: #182630;
+      font-size: clamp(0.95rem, 2.7vw, 1.05rem);
+      margin-bottom: 12px;
+    }
+
+    .evangelho-abertura {
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      margin-bottom: 10px;
+      color: #20303a;
+    }
+
+    .evangelho-linha {
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      margin-bottom: 8px;
+      color: #20303a;
+    }
+
+    .evangelho-versiculo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
       font-size: clamp(0.92rem, 2.6vw, 1.02rem);
       color: #20303a;
     }
 
+    .num-versiculo {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #1f5c50;
+      min-width: 1.4em;
+      flex-shrink: 0;
+    }
+
     .rodape-quadro {
+      flex-shrink: 0;
       display: flex;
       justify-content: center;
-      padding-top: 4px;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(31, 92, 80, 0.14);
     }
 
     .btn-zap {
@@ -180,8 +226,8 @@
       </div>
 
       <section class="quadro-evangelho" id="quadro-evangelho">
-        <div class="quadro-titulo-topo">EVANGELHO DO DIA</div>
-        <p class="data-quadro" id="data-hoje-quadro"></p>
+        <div class="quadro-titulo-topo" id="titulo-evangelho">EVANGELHO DO DIA  |  Mateus (9, 27-31)</div>
+        <div class="corpo-evangelho" id="conteudo-evangelho"></div>
         <div class="rodape-quadro">
           <a
             class="btn-zap"
@@ -322,18 +368,73 @@
       elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
     }
 
+    const evangelhoDoDia = {
+      tituloTopo: "EVANGELHO DO DIA  |  Mateus (9, 27-31)",
+      proclamacao: "Proclamação do Evangelho de Jesus segundo Mateus.",
+      abertura: "Naquele tempo, 27 partindo Jesus, dois cegos o seguiram, gritando:",
+      versiculos: [
+        { numero: "27", texto: 'partindo Jesus, dois cegos o seguiram, gritando: "Tem piedade de nós, filho de Davi!"' },
+        { numero: "28", texto: 'Quando Jesus entrou em casa, os cegos se aproximaram dele. Então Jesus perguntou-lhes: "Vós acreditais que eu posso fazer isso?" Eles responderam: "Sim, Senhor".' },
+        { numero: "29", texto: 'Então Jesus tocou nos olhos deles, dizendo: "Faça-se conforme a vossa fé".' },
+        { numero: "30", texto: 'E os olhos deles se abriram. Jesus os advertiu severamente: "Tomai cuidado para que ninguém fique sabendo".' },
+        { numero: "31", texto: "Mas eles saíram, e espalharam sua fama por toda aquela região." }
+      ]
+    };
+
     const dataHojeFormatada = formatarDataHoje(new Date());
     const elementoDataSlide = document.getElementById("data-animada");
-    const elementoDataQuadro = document.getElementById("data-hoje-quadro");
+    const destinoEvangelho = document.getElementById("conteudo-evangelho");
     const linkZap = document.getElementById("btn-compartilhar-zap");
 
     elementoDataSlide.textContent = dataHojeFormatada;
-    elementoDataQuadro.textContent = dataHojeFormatada;
     atualizarPercursoDataSlide();
     window.addEventListener("resize", atualizarPercursoDataSlide);
 
-    const textoZap = `Evangelho do Dia — ${dataHojeFormatada}`;
-    linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoZap)}`;
+    function renderizarEvangelho() {
+      destinoEvangelho.innerHTML = "";
+
+      const pProc = document.createElement("p");
+      pProc.className = "evangelho-proclamacao";
+      pProc.textContent = evangelhoDoDia.proclamacao;
+      destinoEvangelho.appendChild(pProc);
+
+      const pAbert = document.createElement("p");
+      pAbert.className = "evangelho-abertura";
+      pAbert.textContent = evangelhoDoDia.abertura;
+      destinoEvangelho.appendChild(pAbert);
+
+      evangelhoDoDia.versiculos.forEach((v) => {
+        const divVers = document.createElement("div");
+        divVers.className = "evangelho-versiculo";
+
+        const spanNum = document.createElement("span");
+        spanNum.className = "num-versiculo";
+        spanNum.textContent = v.numero;
+
+        const spanTexto = document.createElement("span");
+        spanTexto.textContent = v.texto;
+
+        divVers.appendChild(spanNum);
+        divVers.appendChild(spanTexto);
+        destinoEvangelho.appendChild(divVers);
+      });
+
+      const corpoTexto = evangelhoDoDia.versiculos
+        .map((v) => `${v.numero} ${v.texto}`)
+        .join("\n\n");
+
+      const mensagemCompleta = [
+        dataHojeFormatada,
+        evangelhoDoDia.tituloTopo,
+        evangelhoDoDia.proclamacao,
+        evangelhoDoDia.abertura,
+        corpoTexto
+      ].join("\n\n");
+
+      linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemCompleta)}`;
+    }
+
+    renderizarEvangelho();
   </script>
 </body>
 </html>
