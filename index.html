@@ -218,4 +218,122 @@
       "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1280&q=80",
-      "
+      "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80"
+    ];
+
+    const INTERVALO_FUNDO_MS = 4000;
+    const fundoA = document.getElementById("fundo-a");
+    const fundoB = document.getElementById("fundo-b");
+
+    let camadaAtual = fundoA;
+    let camadaProxima = fundoB;
+    let indiceAtual = -1;
+
+    function sortearProximoIndice() {
+      if (fundosReligiosos.length <= 1) return 0;
+      let candidato = Math.floor(Math.random() * fundosReligiosos.length);
+      if (candidato === indiceAtual) {
+        candidato = (candidato + 1) % fundosReligiosos.length;
+      }
+      return candidato;
+    }
+
+    function aplicarFundoImediato(indice) {
+      indiceAtual = indice;
+      camadaAtual.style.backgroundImage = `url("${fundosReligiosos[indice]}")`;
+      camadaAtual.classList.add("ativa");
+      camadaAtual.classList.remove("saindo");
+    }
+
+    function trocarFundoComFade() {
+      const proximoIndice = sortearProximoIndice();
+      const urlProxima = fundosReligiosos[proximoIndice];
+
+      const imgPreload = new Image();
+      imgPreload.onload = () => {
+        indiceAtual = proximoIndice;
+        camadaProxima.style.backgroundImage = `url("${urlProxima}")`;
+        camadaProxima.classList.remove("saindo");
+        camadaProxima.classList.add("ativa");
+
+        camadaAtual.classList.remove("ativa");
+        camadaAtual.classList.add("saindo");
+
+        const temp = camadaAtual;
+        camadaAtual = camadaProxima;
+        camadaProxima = temp;
+      };
+      imgPreload.onerror = () => {
+        indiceAtual = proximoIndice;
+      };
+      imgPreload.src = urlProxima;
+    }
+
+    aplicarFundoImediato(sortearProximoIndice());
+    setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
+
+    function capitalizarInicial(texto) {
+      if (!texto) return "";
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    function formatarDataHoje(dataRef = new Date()) {
+      const diaSemana = capitalizarInicial(
+        dataRef.toLocaleDateString("pt-BR", { weekday: "long" })
+      );
+      const dia = String(dataRef.getDate()).padStart(2, "0");
+      const mes = capitalizarInicial(
+        dataRef.toLocaleDateString("pt-BR", { month: "long" })
+      );
+      const ano = dataRef.getFullYear();
+
+      return `${diaSemana}, ${dia} de ${mes} de ${ano}`;
+    }
+
+    function atualizarPercursoDataSlide() {
+      const faixa = document.getElementById("faixa-data");
+      const elementoData = document.getElementById("data-animada");
+      if (!faixa || !elementoData) return;
+
+      const larguraFaixa = faixa.clientWidth;
+      const larguraTexto = elementoData.scrollWidth;
+
+      elementoData.style.setProperty("--data-inicio", `${larguraFaixa + 20}px`);
+      elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
+    }
+
+    const dataHojeFormatada = formatarDataHoje(new Date());
+    const elementoDataSlide = document.getElementById("data-animada");
+    const elementoDataQuadro = document.getElementById("data-hoje-quadro");
+    const linkZap = document.getElementById("btn-compartilhar-zap");
+
+    elementoDataSlide.textContent = dataHojeFormatada;
+    elementoDataQuadro.textContent = dataHojeFormatada;
+    atualizarPercursoDataSlide();
+    window.addEventListener("resize", atualizarPercursoDataSlide);
+
+    const textoZap = `Evangelho do Dia — ${dataHojeFormatada}`;
+    linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoZap)}`;
+  </script>
+</body>
+</html>
