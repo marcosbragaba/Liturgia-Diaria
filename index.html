@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Minuto de Fé; a sua Palavra diária</title>
   <style>
     * {
@@ -29,7 +29,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: env(safe-area-inset-top, 14px) 16px env(safe-area-inset-bottom, 14px);
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
       position: relative;
     }
 
@@ -45,15 +49,21 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 480px;
       width: 100%;
+      max-width: 520px;
       height: 100%;
-      max-height: 820px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: center;
-      padding: 6px 0;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-height: 860px;
+        padding: 8px 0;
+      }
     }
 
     .topo {
@@ -65,9 +75,9 @@
       display: inline-block;
       background: #d9efe7;
       color: #1f5c50;
-      font-size: clamp(0.82rem, 3.4vw, 0.98rem);
+      font-size: clamp(0.82rem, 2.5vw, 1rem);
       font-weight: bold;
-      padding: 7px 16px;
+      padding: 7px 18px;
       border-radius: 24px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
@@ -85,7 +95,7 @@
 
     .data-animada {
       display: inline-block;
-      font-size: clamp(0.88rem, 3.6vw, 1.05rem);
+      font-size: clamp(0.88rem, 2.8vw, 1.06rem);
       font-weight: bold;
       color: #f3f9f6;
       text-transform: uppercase;
@@ -115,6 +125,7 @@
       gap: 24px;
       padding: 0 24px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .carrossel::-webkit-scrollbar {
@@ -124,11 +135,10 @@
     .slide {
       flex: 0 0 100%;
       height: 100%;
-      max-height: none;
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
-      padding: 16px 20px 22px;
+      padding: 18px 20px 22px;
       box-shadow: 0 12px 28px rgba(15, 25, 32, 0.25);
       display: flex;
       flex-direction: column;
@@ -150,6 +160,10 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
 
+    .btn-zap-icone:hover {
+      background: #22c55e;
+    }
+
     .btn-zap-icone:active {
       background: #1ebe5d;
       transform: scale(0.95);
@@ -163,7 +177,7 @@
 
     .rodape-app {
       flex-shrink: 0;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .controles {
@@ -187,6 +201,11 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .btn-nav:hover {
+      background: #ffffff;
     }
 
     .btn-nav:active {
@@ -195,7 +214,7 @@
 
     .dica {
       margin-top: 8px;
-      font-size: clamp(0.84rem, 3.3vw, 0.95rem);
+      font-size: clamp(0.82rem, 2.6vw, 0.95rem);
       color: #eef6f2;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
@@ -206,18 +225,18 @@
 
   <script>
     const fundosBiblicos = [
-      "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1080&q=80",
-      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1080&q=80"
+      "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80"
     ];
 
     const iconeWhatsAppSVG = `
