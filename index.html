@@ -122,48 +122,8 @@
       padding: clamp(20px, 4vh, 32px) clamp(18px, 5vw, 26px);
       box-shadow: 0 12px 28px rgba(15, 25, 32, 0.25);
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-    }
-
-    .slide-conteudo {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-    }
-
-    .tag-slide {
-      font-size: clamp(0.82rem, 3.2vw, 0.95rem);
-      font-weight: bold;
-      color: #5d7587;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .tag-hoje {
-      color: #266b5e;
-    }
-
-    .texto {
-      font-size: clamp(1.18rem, 4.8vw, 1.45rem);
-      line-height: 1.55;
-      color: #1c2a35;
-      margin-bottom: 14px;
-    }
-
-    .slide-rodape {
-      flex-shrink: 0;
-      padding-top: 6px;
-    }
-
-    .referencia {
-      font-weight: bold;
-      font-size: clamp(1.12rem, 4.4vw, 1.3rem);
-      color: #266b5e;
-      margin-bottom: 14px;
     }
 
     .acoes {
@@ -176,8 +136,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 52px;
-      height: 52px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       background: #25d366;
       color: #ffffff;
@@ -192,8 +152,8 @@
     }
 
     .btn-zap-icone svg {
-      width: 28px;
-      height: 28px;
+      width: 36px;
+      height: 36px;
       fill: currentColor;
     }
 
@@ -259,24 +219,11 @@
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
     document.body.style.backgroundImage = `url("${fundoSorteado}")`;
 
-    // Lista limpa de itens: preencha com os seus próprios textos e referências
-    const itensPalavra = [];
-
     const iconeWhatsAppSVG = `
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
       </svg>
     `;
-
-    function sortearItemAleatorio() {
-      if (!Array.isArray(itensPalavra) || itensPalavra.length === 0) {
-        return {
-          ref: "Sem referência definida",
-          texto: "Adicione seus itens no array itensPalavra para exibir o conteúdo aqui."
-        };
-      }
-      return itensPalavra[Math.floor(Math.random() * itensPalavra.length)];
-    }
 
     const app = document.getElementById("app");
     const hoje = new Date();
@@ -284,26 +231,17 @@
       weekday: "long", day: "2-digit", month: "long", year: "numeric"
     }).toLocaleUpperCase("pt-BR");
 
-    const filaSlides = [sortearItemAleatorio(), sortearItemAleatorio()];
+    let totalSlides = 2;
     let indiceAtual = 0;
 
-    function criarSlideHTML(item, ehInicial) {
-      const tituloSlide = ehInicial ? "★ VERSÍCULO DO DIA ★" : "Próximo Versículo";
-      const classeTag = ehInicial ? "tag-slide tag-hoje" : "tag-slide";
-      const textoZap = encodeURIComponent('VERSÍCULO DO DIA - UM MOMENTO DE FÉ (' + item.ref + '): "' + item.texto + '"');
+    function criarSlideHTML() {
+      const textoZap = encodeURIComponent("Minuto de Fé; a sua Palavra diária");
       return (
         '<article class="slide">' +
-          '<div class="slide-conteudo">' +
-            '<div class="' + classeTag + '">' + tituloSlide + '</div>' +
-            '<p class="texto">“' + item.texto + '”</p>' +
-          '</div>' +
-          '<div class="slide-rodape">' +
-            '<div class="referencia">' + item.ref + '</div>' +
-            '<div class="acoes">' +
-              '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
-                iconeWhatsAppSVG +
-              '</a>' +
-            '</div>' +
+          '<div class="acoes">' +
+            '<a class="btn-zap-icone" href="https://api.whatsapp.com/send?text=' + textoZap + '" target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp" title="Compartilhar no WhatsApp">' +
+              iconeWhatsAppSVG +
+            '</a>' +
           '</div>' +
         '</article>'
       );
@@ -315,8 +253,8 @@
         '<div class="faixa-data"><div class="data-animada">' + dataFormatada + '</div></div>' +
       '</div>' +
       '<div class="carrossel" id="carrossel">' +
-        criarSlideHTML(filaSlides[0], true) +
-        criarSlideHTML(filaSlides[1], false) +
+        criarSlideHTML() +
+        criarSlideHTML() +
       '</div>' +
       '<div class="rodape-app">' +
         '<div class="controles">' +
@@ -329,15 +267,14 @@
     const carrossel = document.getElementById("carrossel");
 
     function garantirProximoSlide() {
-      if (indiceAtual >= filaSlides.length - 1) {
-        const novoItem = sortearItemAleatorio();
-        filaSlides.push(novoItem);
-        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML(novoItem, false));
+      if (indiceAtual >= totalSlides - 1) {
+        totalSlides += 1;
+        carrossel.insertAdjacentHTML("beforeend", criarSlideHTML());
       }
     }
 
     function rolarParaIndice(idx) {
-      indiceAtual = Math.max(0, Math.min(idx, filaSlides.length - 1));
+      indiceAtual = Math.max(0, Math.min(idx, totalSlides - 1));
       const larguraSlide = carrossel.clientWidth + 12;
       carrossel.scrollTo({ left: indiceAtual * larguraSlide, behavior: "smooth" });
       garantirProximoSlide();
@@ -355,7 +292,7 @@
     carrossel.addEventListener("scroll", function () {
       const larguraSlide = carrossel.clientWidth + 12;
       const atual = Math.round(carrossel.scrollLeft / larguraSlide);
-      if (atual >= 0 && atual < filaSlides.length && atual !== indiceAtual) {
+      if (atual >= 0 && atual < totalSlides && atual !== indiceAtual) {
         indiceAtual = atual;
         garantirProximoSlide();
       }
