@@ -259,35 +259,8 @@
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
     document.body.style.backgroundImage = `url("${fundoSorteado}")`;
 
-    const referencias = [
-      "Salmos 23:1", "João 3:16", "Filipenses 4:13", "Romanos 8:28",
-      "Provérbios 3:5-6", "Isaías 41:10", "Jeremias 29:11", "Mateus 11:28",
-      "Salmos 46:1", "Josué 1:9", "Salmos 91:1-2", "1 Pedro 5:7",
-      "Salmos 121:1-2", "Romanos 12:12", "2 Coríntios 5:7", "Gálatas 6:9",
-      "Salmos 37:5", "Isaías 40:31", "Mateus 6:33", "Hebreus 11:1"
-    ];
-
-    const aberturas = [
-      "Confie no cuidado de Deus hoje:",
-      "Lembre-se desta verdade para o seu dia:",
-      "Descanse o seu coração na promessa do Senhor:",
-      "Avance com fé e coragem:",
-      "Entregue suas preocupações a Deus:",
-      "Mantenha seus olhos firmes no Criador:",
-      "Receba esta palavra de ânimo hoje:",
-      "Caminhe na certeza do amor divino:"
-    ];
-
-    const mensagens = [
-      "quem caminha sob a direção do Bom Pastor nunca está desamparado.",
-      "a força que sustenta você em cada desafio vem do céu.",
-      "Deus trabalha nos bastidores para transformar tudo em bem.",
-      "os planos do Senhor para a sua vida são de paz e esperança.",
-      "ele segura a sua mão e renova as suas energias a cada manhã.",
-      "nenhuma tempestade é maior do que o poder daquele que guarda você.",
-      "no tempo certo, cada semente plantada com fé dará frutos.",
-      "você nunca enfrenta as batalhas da vida sozinho."
-    ];
+    // Lista limpa de itens: preencha com os seus próprios textos e referências
+    const itensPalavra = [];
 
     const iconeWhatsAppSVG = `
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -296,10 +269,13 @@
     `;
 
     function sortearItemAleatorio() {
-      const ref = referencias[Math.floor(Math.random() * referencias.length)];
-      const abertura = aberturas[Math.floor(Math.random() * aberturas.length)];
-      const mensagem = mensagens[Math.floor(Math.random() * mensagens.length)];
-      return { ref: ref, texto: abertura + " " + mensagem };
+      if (!Array.isArray(itensPalavra) || itensPalavra.length === 0) {
+        return {
+          ref: "Sem referência definida",
+          texto: "Adicione seus itens no array itensPalavra para exibir o conteúdo aqui."
+        };
+      }
+      return itensPalavra[Math.floor(Math.random() * itensPalavra.length)];
     }
 
     const app = document.getElementById("app");
@@ -344,8 +320,8 @@
       '</div>' +
       '<div class="rodape-app">' +
         '<div class="controles">' +
-          '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>' +
-          '<button class="btn-nav" id="next" type="button" aria-label="Próximo">›</button>' +
+          '<button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>' +
+          '<button class="btn-nav" id="next" type="button" aria-label="Próximo">&#8250;</button>' +
         '</div>' +
         '<p class="dica">Deslize ou use as setas para ver mais opções</p>' +
       '</div>';
