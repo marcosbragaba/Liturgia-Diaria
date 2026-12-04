@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -85,23 +85,23 @@
     .quadro-cabecalho {
       font-size: 0.78rem;
       font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: #1f5c50;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
     }
 
-    .evangelho-cabecalho-leitura {
+    .evangelho-referencia-topo {
       font-weight: bold;
       color: #182630;
-      font-size: clamp(0.98rem, 2.8vw, 1.1rem);
-      margin-bottom: 4px;
+      font-size: clamp(1rem, 2.9vw, 1.14rem);
+      margin-bottom: 14px;
     }
 
-    .evangelho-referencia {
+    .evangelho-proclamacao {
       font-weight: bold;
-      color: #266b5e;
-      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      color: #20303a;
+      font-size: clamp(0.94rem, 2.7vw, 1.04rem);
       margin-bottom: 12px;
     }
 
@@ -141,8 +141,8 @@
 
   <main class="palco">
     <section class="quadro-evangelho" id="quadro-evangelho" aria-live="polite">
-      <div class="quadro-cabecalho">Evangelho do Dia</div>
-      <p class="status-msg" id="conteudo-evangelho">A carregar o Evangelho do dia...</p>
+      <div class="quadro-cabecalho" id="cabecalho-quadro">EVANGELHO DO DIA</div>
+      <p class="status-msg" id="conteudo-evangelho">Carregando Evangelho do dia...</p>
     </section>
   </main>
 
@@ -239,6 +239,49 @@
 
     const RSS_VATICAN_PT = "https://www.vaticannews.va/pt/palavra-do-dia.rss.xml";
 
+    function formatarDataCabecalho(dataRef = new Date()) {
+      const dataValida = dataRef instanceof Date && !Number.isNaN(dataRef.getTime())
+        ? dataRef
+        : new Date();
+
+      const diaSemanaBruto = dataValida.toLocaleDateString("pt-BR", { weekday: "long" });
+      const diaSemana = diaSemanaBruto.charAt(0).toUpperCase() + diaSemanaBruto.slice(1);
+      const dataCurta = dataValida.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+
+      return `EVANGELHO DO DIA  |  ${diaSemana}, ${dataCurta}`;
+    }
+
+    function formatarReferenciaCurta(cabecalhoLeitura, referenciaBruta) {
+      const matchEvangelista = (cabecalhoLeitura || "").match(
+        /segundo\s+(Mateus|Marcos|Lucas|João|Joao)/i
+      );
+      const evangelista = matchEvangelista
+        ? matchEvangelista[1].replace(/^joao$/i, "João")
+        : "Evangelho";
+
+      const refLimpa = (referenciaBruta || "")
+        .replace(/,\s*/g, ", ")
+        .trim();
+
+      return refLimpa ? `${evangelista} (${refLimpa})` : evangelista;
+    }
+
+    function formatarProclamacao(cabecalhoLeitura) {
+      const texto = (cabecalhoLeitura || "Proclamação do Evangelho").trim();
+      return texto.endsWith(".") ? texto : `${texto}.`;
+    }
+
+    function normalizarLinhaAbertura(linha) {
+      if (/^naquele tempo\s*,?$/i.test(linha.trim())) {
+        return "Naquele tempo...";
+      }
+      return linha.trim();
+    }
+
     async function fetchComTimeout(url, timeoutMs = 4000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -249,7 +292,7 @@
       }
     }
 
-    function extrairEvangelhoDeHtmlDescricao(tituloItem, htmlDesc) {
+    function extrairEvangelhoDeHtmlDescricao(htmlDesc, pubDateStr) {
       const docHtml = new DOMParser().parseFromString(htmlDesc, "text/html");
       const paragrafos = Array.from(docHtml.querySelectorAll("p"))
         .map((p) => p.textContent.replace(/\s+/g, " ").trim())
@@ -271,11 +314,13 @@
 
       if (!trecho.length) return null;
 
+      const dataItem = pubDateStr ? new Date(pubDateStr) : new Date();
+
       return {
-        titulo: tituloItem || "Evangelho do Dia",
-        cabecalho: trecho[0] || "",
-        referencia: trecho[1] || "",
-        linhas: trecho.slice(2)
+        cabecalhoTopo: formatarDataCabecalho(dataItem),
+        referenciaCurta: formatarReferenciaCurta(trecho[0], trecho[1]),
+        proclamacao: formatarProclamacao(trecho[0]),
+        linhas: trecho.slice(2).map(normalizarLinhaAbertura)
       };
     }
 
@@ -285,9 +330,9 @@
       if (!itens.length) return null;
 
       const itemAtual = itens[0];
-      const tituloItem = (itemAtual.querySelector("title")?.textContent || "").trim();
       const htmlDesc = itemAtual.querySelector("description")?.textContent || "";
-      return extrairEvangelhoDeHtmlDescricao(tituloItem, htmlDesc);
+      const pubDateStr = itemAtual.querySelector("pubDate")?.textContent || "";
+      return extrairEvangelhoDeHtmlDescricao(htmlDesc, pubDateStr);
     }
 
     async function buscarEvangelhoAutomatico() {
@@ -320,7 +365,7 @@
           const data = await respJson.json();
           const primeiro = data?.items?.[0];
           if (primeiro?.description) {
-            const dados = extrairEvangelhoDeHtmlDescricao(primeiro.title, primeiro.description);
+            const dados = extrairEvangelhoDeHtmlDescricao(primeiro.description, primeiro.pubDate);
             if (dados) return dados;
           }
         }
@@ -332,30 +377,32 @@
     }
 
     function renderizarEvangelho(dados) {
+      const cabecalhoTopo = document.getElementById("cabecalho-quadro");
       const destino = document.getElementById("conteudo-evangelho");
-      const cabecalhoQuadro = document.querySelector(".quadro-cabecalho");
+
+      cabecalhoTopo.textContent = formatarDataCabecalho(new Date());
 
       if (!dados) {
         destino.textContent =
-          "Não foi possível obter o Evangelho automaticamente agora (bloqueio de acesso externo ou rede). Recarregue a página para tentar novamente.";
+          "Não foi possível obter o Evangelho automaticamente agora. Recarregue a página para tentar novamente.";
         return;
       }
 
-      cabecalhoQuadro.textContent = dados.titulo;
+      cabecalhoTopo.textContent = dados.cabecalhoTopo;
       destino.innerHTML = "";
 
-      if (dados.cabecalho) {
-        const pCab = document.createElement("p");
-        pCab.className = "evangelho-cabecalho-leitura";
-        pCab.textContent = dados.cabecalho;
-        destino.appendChild(pCab);
+      if (dados.referenciaCurta) {
+        const pRef = document.createElement("p");
+        pRef.className = "evangelho-referencia-topo";
+        pRef.textContent = dados.referenciaCurta;
+        destino.appendChild(pRef);
       }
 
-      if (dados.referencia) {
-        const pRef = document.createElement("p");
-        pRef.className = "evangelho-referencia";
-        pRef.textContent = dados.referencia;
-        destino.appendChild(pRef);
+      if (dados.proclamacao) {
+        const pProc = document.createElement("p");
+        pProc.className = "evangelho-proclamacao";
+        pProc.textContent = dados.proclamacao;
+        destino.appendChild(pProc);
       }
 
       for (let i = 0; i < dados.linhas.length; i++) {
