@@ -7,21 +7,16 @@
   <link rel="shortcut icon" href="Icone.ico" />
   <title>A SUA PALAVRA DIÁRIA</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
     html, body {
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-    }
-    body {
-      font-family: Arial, sans-serif;
       background-color: #24323d;
-      color: #24323d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 14px;
-      position: relative;
     }
     .camada-fundo {
       position: fixed;
@@ -31,7 +26,7 @@
       background-repeat: no-repeat;
       opacity: 0;
       transition: opacity 1.2s ease-in-out;
-      z-index: -2;
+      z-index: -1;
       pointer-events: none;
     }
     .camada-fundo.ativa {
@@ -41,127 +36,16 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(20, 32, 38, 0.45);
+      background: rgba(20, 32, 38, 0.35);
       z-index: 0;
       pointer-events: none;
-    }
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 460px;
-      width: 100%;
-      height: 100%;
-      max-height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
-      gap: 7px;
-    }
-    .topo {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .faixa-data {
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 3px 0;
-    }
-    .data-animada {
-      display: inline-block;
-      font-size: clamp(0.75rem, 2.7vw, 0.88rem);
-      font-weight: bold;
-      color: #f3f9f6;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
-      will-change: transform;
-      animation: deslizarDireitaParaEsquerda 20s linear infinite;
-    }
-    @keyframes deslizarDireitaParaEsquerda {
-      0% { transform: translateX(100vw); }
-      100% { transform: translateX(-100%); }
-    }
-    .titulo-evangelho {
-      font-family: 'Kage', Arial, sans-serif;
-      width: 100%;
-      padding: 7px 12px;
-      background: rgba(251, 244, 228, 0.72);
-      border: 1px solid rgba(251, 244, 228, 0.85);
-      border-radius: 16px;
-      color: #332a1d;
-      font-size: clamp(1.32rem, 5.4vw, 1.85rem);
-      font-weight: bold;
-      letter-spacing: 0.7px;
-      line-height: 1.15;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px rgba(15, 25, 32, 0.18);
-    }
-    .quadro-inferior {
-      background: rgba(255, 255, 255, 0.82);
-      color: #1c2a35;
-      border-radius: 18px;
-      padding: 12px 14px;
-      max-height: 68dvh;
-      flex: 0 1 auto;
-      min-height: 180px;
-      display: block;
-      text-align: justify;
-      font-size: clamp(0.9rem, 3.3vw, 1.05rem);
-      line-height: 1.48;
-      box-shadow: 0 10px 24px rgba(15, 25, 32, 0.22);
-      overflow-y: auto;
-    }
-    .quadro-inferior p {
-      margin-bottom: 12px;
-      text-align: justify;
-      hyphens: auto;
-    }
-    .quadro-inferior p:last-child {
-      margin-bottom: 0;
-    }
-    .rodape-tela {
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-    .controles {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-    }
-    .btn-nav {
-      background: rgba(255, 255, 255, 0.92);
-      color: #266b5e;
-      border: 1px solid #cfe3dc;
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      font-size: 1.25rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-    }
-    .dica {
-      font-size: 0.78rem;
-      color: #eef6f2;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
   </style>
 </head>
 <body>
   <div class="camada-fundo ativa" id="fundo-a"></div>
   <div class="camada-fundo" id="fundo-b"></div>
-  <main class="container" id="app"></main>
+
   <script>
     const fundosBiblicos = [
       "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
@@ -210,241 +94,6 @@
       camadaAtual = camadaProxima;
       camadaProxima = temp;
     }, 4000);
-
-    const app = document.getElementById("app");
-    const dataBaseHoje = new Date();
-    let dataSelecionada = new Date(dataBaseHoje.getFullYear(), dataBaseHoje.getMonth(), dataBaseHoje.getDate());
-
-    function formatarDataLonga(dataObj) {
-      return dataObj.toLocaleDateString("pt-BR", {
-        weekday: "long", day: "2-digit", month: "long", year: "numeric"
-      }).toLocaleUpperCase("pt-BR");
-    }
-
-    function formatarDataISO(dataObj) {
-      const ano = dataObj.getFullYear();
-      const mes = String(dataObj.getMonth() + 1).padStart(2, "0");
-      const dia = String(dataObj.getDate()).padStart(2, "0");
-      return `${ano}-${mes}-${dia}`;
-    }
-
-    function mesmaData(d1, d2) {
-      return (
-        d1.getFullYear() === d2.getFullYear() &&
-        d1.getMonth() === d2.getMonth() &&
-        d1.getDate() === d2.getDate()
-      );
-    }
-
-    const evangelhoPadraoMt9 = [
-      "<p><strong>Evangelho (Mt 9,27-31)</strong></p>",
-      "<p>- Aleluia, Aleluia, Aleluia.</p>",
-      "<p>- Eis que virá o nosso Deus com poder e majestade, E ele há de iluminar os olhos dos seus servos!</p>",
-      "<p><strong>Proclamação do Evangelho de Jesus Cristo segundo Mateus.</strong></p>",
-      "<p>- Glória a vós, Senhor.</p>",
-      "<p>Naquele tempo, <strong>27</strong> partindo Jesus, dois cegos o seguiram, gritando: \\"Tem piedade de nós, filho de Davi!\\" <strong>28</strong> Quando Jesus entrou em casa, os cegos se aproximaram dele. Então Jesus perguntou-lhes: \\"Vós acreditais que eu posso fazer isso?\\" Eles responderam: \\"Sim, Senhor\\". <strong>29</strong> Então Jesus tocou nos olhos deles, dizendo: \\"Faça-se conforme a vossa fé\\". <strong>30</strong> E os olhos deles se abriram. Jesus os advertiu severamente: \\"Tomai cuidado para que ninguém fique sabendo\\". <strong>31</strong> Mas eles saíram, e espalharam sua fama por toda aquela região.</p>",
-      "<p><strong>— Palavra da Salvação.</strong></p>",
-      "<p><strong>— Glória a vós, Senhor.</strong></p>"
-    ].join("\n");
-
-    const app = document.getElementById("app");
-    const dataBaseHoje = new Date();
-    let dataSelecionada = new Date(dataBaseHoje.getFullYear(), dataBaseHoje.getMonth(), dataBaseHoje.getDate());
-
-    function formatarDataLonga(dataObj) {
-      return dataObj.toLocaleDateString("pt-BR", {
-        weekday: "long", day: "2-digit", month: "long", year: "numeric"
-      }).toLocaleUpperCase("pt-BR");
-    }
-
-    function formatarDataISO(dataObj) {
-      const ano = dataObj.getFullYear();
-      const mes = String(dataObj.getMonth() + 1).padStart(2, "0");
-      const dia = String(dataObj.getDate()).padStart(2, "0");
-      return `${ano}-${mes}-${dia}`;
-    }
-
-    function mesmaData(d1, d2) {
-      return (
-        d1.getFullYear() === d2.getFullYear() &&
-        d1.getMonth() === d2.getMonth() &&
-        d1.getDate() === d2.getDate()
-      );
-    }
-
-    app.innerHTML =
-      '<div class="topo">' +
-        '<div class="faixa-data"><div class="data-animada" id="data-animada">' + formatarDataLonga(dataSelecionada) + '</div></div>' +
-        '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
-      '</div>' +
-      '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>' +
-      '<section class="quadro-inferior" id="quadro-inferior">' + evangelhoPadraoMt9 + '</section>' +
-      '<div class="rodape-tela">' +
-        '<div class="controles">' +
-          '<button class="btn-nav" id="prev" type="button" aria-label="Evangelho anterior">‹</button>' +
-          '<button class="btn-nav" id="next" type="button" aria-label="Próximo Evangelho">›</button>' +
-        '</div>' +
-        '<p class="dica">Deslize ou use as setas para mudar o dia</p>' +
-      '</div>';
-
-    const dataAnimadaEl = document.getElementById("data-animada");
-    const quadroInferior = document.getElementById("quadro-inferior");
-
-    function escaparHTML(str) {
-      return String(str)
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """)
-        .replace(/'/g, "'");
-    }
-
-    function limparTextoEvangelho(texto) {
-      return String(texto)
-        .replace(/Conferência Nacional dos Bispos do Brasil\s*©?\s*Todos os direitos reservados\.?/gi, "")
-        .replace(/Ajude a Canção Nova!?\s*/gi, "")
-        .replace(/^\s*0%\s*$/gm, "")
-        .replace(/^\s*Doar\s*$/gim, "")
-        .replace(/(?:\s+x|\nx)\s*$/i, "")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
-    }
-
-    function destacarVersiculosHTML(textoEscapado, ehLinhaEspecial) {
-      if (ehLinhaEspecial) return textoEscapado;
-      return textoEscapado.replace(/(^|[\s(«“"])(\d{1,3})(?=[\s.,;:!?»”")-]|$)/g, "$1<strong>$2</strong>");
-    }
-
-    function formatarEvangelhoHTML(texto) {
-      const linhasSeparadas = String(texto)
-        .replace(/(Evangelho\s*\([^\)]*\))/gi, "\n$1\n")
-        .replace(/(-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.)/gi, "\n$1\n")
-        .replace(/(-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!)/gi, "\n$1\n")
-        .replace(/(Proclamação do Evangelho de Jesus Cristo segundo [^\n\.]+(?:\.[^\n]+)?)/gi, "\n$1\n")
-        .replace(/(-?\s*Glória a vós, Senhor\.)/gi, "\n- Glória a vós, Senhor.\n");
-
-      const blocos = linhasSeparadas
-        .split(/\n+/)
-        .map(linha => linha.trim())
-        .filter(linha => linha !== "");
-
-      const negritosExatos = [
-        /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
-        /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
-        /^-?\s*Glória a vós, Senhor\.$/i
-      ];
-
-      const linhasCabecalhoOuAclamacao = [
-        /^Evangelho\s*\([^\)]*\)$/i,
-        /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
-        /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
-        /^Proclamação do Evangelho de Jesus Cristo segundo/i,
-        /^-?\s*Glória a vós, Senhor\.$/i
-      ];
-
-      return blocos.map(bloco => {
-        const seguro = escaparHTML(bloco);
-        const ehNegrito = negritosExatos.some(regex => regex.test(bloco));
-        const ehEspecial = linhasCabecalhoOuAclamacao.some(regex => regex.test(bloco));
-
-        if (ehNegrito) {
-          return `<p><strong>${seguro}</strong></p>`;
-        }
-        return `<p>${destacarVersiculosHTML(seguro, ehEspecial)}</p>`;
-      }).join("");
-    }
-
-    function buscarJsonParaData(dataObj) {
-      const iso = formatarDataISO(dataObj);
-      const candidatos = [`./evangelhos/${iso}.json`];
-      if (mesmaData(dataObj, dataBaseHoje)) {
-        candidatos.push("./evangelho.json");
-      }
-
-      function tentarProximo(indice) {
-        if (indice >= candidatos.length) {
-          return Promise.reject(new Error("Sem arquivo para esta data"));
-        }
-        const url = `${candidatos[indice]}?v=${Date.now()}`;
-        return fetch(url, { cache: "no-store" })
-          .then(function (resposta) {
-            if (!resposta.ok) {
-              return tentarProximo(indice + 1);
-            }
-            return resposta.json();
-          })
-          .catch(function () {
-            return tentarProximo(indice + 1);
-          });
-      }
-
-      return tentarProximo(0);
-    }
-
-    function carregarEvangelho() {
-      if (!quadroInferior) return;
-      dataAnimadaEl.textContent = formatarDataLonga(dataSelecionada);
-      quadroInferior.scrollTop = 0;
-      quadroInferior.innerHTML = "<p>Carregando o Evangelho...</p>";
-
-
-    function carregarEvangelho() {
-      if (!quadroInferior) return;
-      dataAnimadaEl.textContent = formatarDataLonga(dataSelecionada);
-      quadroInferior.scrollTop = 0;
-
-      if (mesmaData(dataSelecionada, dataBaseHoje)) {
-        quadroInferior.innerHTML = evangelhoPadraoMt9;
-      } else {
-        quadroInferior.innerHTML = "<p>Carregando o Evangelho...</p>";
-      }
-
-      buscarJsonParaData(dataSelecionada)
-        .then(function (dados) {
-          if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
-            const textoLimpo = limparTextoEvangelho(dados.evangelho);
-            if (!textoLimpo) {
-              quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
-              return;
-            }
-            quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
-          } else {
-              if (!mesmaData(dataSelecionada, dataBaseHoje)) {
-                quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
-              }
-              return;
-            }
-            quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
-          } else if (!mesmaData(dataSelecionada, dataBaseHoje)) {
-            quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
-          }
-        })
-        .catch(function () {
-          quadroInferior.innerHTML = `<p>Não há Evangelho salvo para ${formatarDataISO(dataSelecionada)}.</p>`;
-          if (!mesmaData(dataSelecionada, dataBaseHoje)) {
-            quadroInferior.innerHTML = `<p>Não há Evangelho salvo para ${formatarDataISO(dataSelecionada)}.</p>`;
-          }
-        });
-    }
-
-    function mudarDia(deltaDias) {
-      dataSelecionada = new Date(
-        dataSelecionada.getFullYear(),
-        dataSelecionada.getMonth(),
-        dataSelecionada.getDate() + deltaDias
-      );
-      carregarEvangelho();
-    }
-
-    carregarEvangelho();
-
-    document.getElementById("prev").addEventListener("click", function () {
-      mudarDia(-1);
-    });
-
-    document.getElementById("next").addEventListener("click", function () {
-      mudarDia(1);
-    });
   </script>
 </body>
 </html>
