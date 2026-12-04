@@ -80,14 +80,14 @@
       width: 100%;
       overflow: hidden;
       white-space: nowrap;
-      padding: 2px 0;
+      padding: 4px 0;
       position: relative;
       flex-shrink: 0;
     }
 
     .data-slide-texto {
       display: inline-block;
-      font-size: clamp(0.84rem, 2.5vw, 0.98rem);
+      font-size: calc(clamp(0.84rem, 2.5vw, 0.98rem) * 1.3);
       font-weight: bold;
       letter-spacing: 0.4px;
       color: #f3f9f6;
@@ -336,7 +336,7 @@
       return texto.charAt(0).toUpperCase() + texto.slice(1);
     }
 
-    function formatarDataHoje(dataRef = new Date()) {
+    function formatarDataCompleta(dataRef = new Date()) {
       const diaSemana = capitalizarInicial(
         dataRef.toLocaleDateString("pt-BR", { weekday: "long" })
       );
@@ -347,6 +347,13 @@
       const ano = dataRef.getFullYear();
 
       return `${diaSemana}, ${dia} de ${mes} de ${ano}`;
+    }
+
+    function formatarDataBarra(dataRef = new Date()) {
+      const dia = String(dataRef.getDate()).padStart(2, "0");
+      const mes = String(dataRef.getMonth() + 1).padStart(2, "0");
+      const ano = dataRef.getFullYear();
+      return `${dia}/${mes}/${ano}`;
     }
 
     function atualizarPercursoDataSlide() {
@@ -361,8 +368,12 @@
       elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
     }
 
+    const dataHoje = new Date();
+    const dataCompletaSlide = formatarDataCompleta(dataHoje);
+    const dataCurtaBarra = formatarDataBarra(dataHoje);
+
     const dadosEvangelho = {
-      tituloMaiorNegrito: "Evangelho (Mt 9,27-31)",
+      tituloPrincipal: `Evangelho de Hoje (Mt 9, 27-31) | ${dataCurtaBarra}`,
       aleluiaNegrito: "- Aleluia, Aleluia, Aleluia.",
       versoItalico: "- Eis que virá o nosso Deus com poder e majestade, E ele há de iluminar os olhos dos seus servos!",
       proclamacao: "Proclamação do Evangelho de Jesus Cristo segundo Mateus.",
@@ -380,26 +391,25 @@
         { tipo: "numero", valor: "31" },
         { tipo: "texto", valor: " Mas eles saíram, e espalharam sua fama por toda aquela região." }
       ],
-      palavraSalvacaoItalico: "— Palavra da Salvação.",
-      gloriaFinalNegrito: "— Glória a vós, Senhor."
+      palavraSalvacaoItalico: "- Palavra da Salvação.",
+      gloriaFinalNegrito: "- Glória a vós, Senhor."
     };
 
-    const dataHojeFormatada = formatarDataHoje(new Date());
     const elementoDataSlide = document.getElementById("data-animada");
     const destinoEvangelho = document.getElementById("conteudo-evangelho");
     const linkZap = document.getElementById("btn-compartilhar-zap");
 
-    elementoDataSlide.textContent = dataHojeFormatada;
+    elementoDataSlide.textContent = dataCompletaSlide;
     atualizarPercursoDataSlide();
     window.addEventListener("resize", atualizarPercursoDataSlide);
 
     function renderizarEvangelho() {
       destinoEvangelho.innerHTML = "";
 
-      const h1Titulo = document.createElement("div");
-      h1Titulo.className = "titulo-evangelho-destaque";
-      h1Titulo.textContent = dadosEvangelho.tituloMaiorNegrito;
-      destinoEvangelho.appendChild(h1Titulo);
+      const divTitulo = document.createElement("div");
+      divTitulo.className = "titulo-evangelho-destaque";
+      divTitulo.textContent = dadosEvangelho.tituloPrincipal;
+      destinoEvangelho.appendChild(divTitulo);
 
       const pAleluia = document.createElement("p");
       pAleluia.className = "linha-negrito";
@@ -454,8 +464,7 @@
         .trim();
 
       const mensagemZap = [
-        dataHojeFormatada,
-        dadosEvangelho.tituloMaiorNegrito,
+        dadosEvangelho.tituloPrincipal,
         dadosEvangelho.aleluiaNegrito,
         dadosEvangelho.versoItalico,
         dadosEvangelho.proclamacao,
