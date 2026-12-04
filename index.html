@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/x-icon" href="Icone.ico" />
   <link rel="shortcut icon" href="Icone.ico" />
-  <title>A SUA PALAVRA DIÁRIA</title>
+  <title>A PALAVRA DIÁRIA</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -257,47 +257,7 @@
         return div.innerHTML;
       }
 
-      function limparTextoEvangelho(texto) {
-        return String(texto)
-          .replace(/Conferência Nacional dos Bispos do Brasil\s*©?\s*Todos os direitos reservados\.?/gi, "")
-          .replace(/Ajude a Canção Nova!?\s*/gi, "")
-          .replace(/^\s*0%\s*$/gm, "")
-          .replace(/^\s*Doar\s*$/gim, "")
-          .replace(/(?:\s+x|\nx)\s*$/i, "")
-          .replace(/\n{3,}/g, "\n\n")
-          .trim();
-      }
-
-      function destacarVersiculosHTML(textoEscapado) {
-        return textoEscapado.replace(/(^|\s|\()(\d{1,3})(?=[\s.,;:!?)-]|$)/g, "$1<strong>$2</strong>");
-      }
-
-      function formatarEvangelhoHTML(texto) {
-        var separado = String(texto)
-          .replace(/(Evangelho\s*\([^\)]*\))/gi, "\n$1\n")
-          .replace(/(-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.)/gi, "\n$1\n")
-          .replace(/(-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!)/gi, "\n$1\n")
-          .replace(/(Proclamação do Evangelho de Jesus Cristo segundo [^\n.]+(?:\.[^\n]+)?)/gi, "\n$1\n")
-          .replace(/(-?\s*Glória a vós, Senhor\.)/gi, "\n- Glória a vós, Senhor.\n");
-
-        var blocos = separado
-          .split(/\n+/)
-          .map(function (l) { return l.trim(); })
-          .filter(function (l) { return l !== ""; });
-
-        var negritosExatos = [
-          /^-?\s*Aleluia,\s*Aleluia,\s*Aleluia\.$/i,
-          /^-?\s*Buscai o Senhor, vosso Deus, invocai-o enquanto está perto!$/i,
-          /^-?\s*Glória a vós, Senhor\.$/i
-        ];
-
-        var linhasFixas = [
-          /^Evangelho\s*\(/i,
-          /^-?\s*Aleluia,/i,
-          /^-?\s*Buscai o Senhor/i,
-          /^Proclamação do Evangelho de Jesus Cristo segundo/i,
-          /^-?\s*Glória a vós, Senhor\./i
-        ];
+      ];
 
         return blocos.map(function (bloco) {
           var seguro = escaparHTML(bloco);
