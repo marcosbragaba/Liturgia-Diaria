@@ -425,4 +425,214 @@
           } else if (/^\d{1,3}[a-z]?$/i.test(proxLinha) && segLinha) {
             abertura = `Naquele tempo, ${proxLinha} ${segLinha}`;
             i += 2;
-          } else if
+          } else if (/^\d{1,3}[a-z]?$/i.test(proxLinha)) {
+            abertura = `Naquele tempo, ${proxLinha}`;
+            i += 1;
+            aguardandoPrimeiroVersiculoParaAbertura = true;
+          } else {
+            abertura = "Naquele tempo,";
+          }
+          continue;
+        }
+
+        if (aguardandoPrimeiroVersiculoParaAbertura) {
+          abertura = `${abertura} ${linha}`.trim();
+          aguardandoPrimeiroVersiculoParaAbertura = false;
+          continue;
+        }
+
+        itensCorpo.push(linha);
+      }
+
+      return { abertura, itensCorpo };
+    }
+
+    function atualizarLinkWhatsApp(dados) {
+      const linkZap = document.getElementById("btn-compartilhar-zap");
+      if (!linkZap) return;
+
+      const partes = [
+        dados?.dataSlide || "",
+        dados?.tituloTopo || "EVANGELHO DO DIA",
+        dados?.proclamacao || "",
+        dados?.abertura || "",
+        ...(dados?.itensCorpo || [])
+      ].filter(Boolean);
+
+      let textoCompartilhar = partes.join("\n\n");
+      if (textoCompartilhar.length > 1400) {
+        textoCompartilhar = `${textoCompartilhar.slice(0, 1397)}...`;
+      }
+
+      linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoCompartilhar)}`;
+    }
+
+    async function fetchComTimeout(url, timeoutMs = 4000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { cache: "no-store", signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function extrairEvangelhoDeHtmlDescricao(htmlDesc, pubDateStr) {
+      const docHtml = new DOMParser().parseFromString(htmlDesc, "text/html");
+      const paragrafos = Array.from(docHtml.querySelectorAll("p"))
+        .map((p) => p.textContent.replace(/\s+/g, " ").trim())
+        .filter(Boolean);
+
+      const idxInicio = paragrafos.findIndex((txt) =>
+        /^Proclamação do Evangelho/i.test(txt)
+      );
+      if (idxInicio === -1) return null;
+
+      const trecho = [];
+      for (let i = idxInicio; i < paragrafos.length; i++) {
+        const linha = paragrafos[i];
+        if (i > idxInicio + 1 && (/^\(\.\.\.\)/.test(linha) || /^\(Papa\b/i.test(linha))) {
+          break;
+        }
+        trecho.push(linha);
+      }
+
+      if (!trecho.length) return null;
+
+      const dataItem = pubDateStr ? new Date(pubDateStr) : new Date();
+      const { abertura, itensCorpo } = organizarLinhasEvangelho(trecho.slice(2));
+
+      return {
+        dataSlide: formatarDataInteiraSlide(dataItem),
+        tituloTopo: formatarTituloEvangelhoTopo(trecho[0], trecho[1]),
+        proclamacao: formatarProclamacao(trecho[0]),
+        abertura,
+        itensCorpo
+      };
+    }
+
+    function extrairApenasEvangelhoDoXml(xmlString) {
+      const xmlDoc = new DOMParser().parseFromString(xmlString, "text/xml");
+      const itens = Array.from(xmlDoc.querySelectorAll("item"));
+      if (!itens.length) return null;
+
+      const itemAtual = itens[0];
+      const htmlDesc = itemAtual.querySelector("description")?.textContent || "";
+      const pubDateStr = itemAtual.querySelector("pubDate")?.textContent || "";
+      return extrairEvangelhoDeHtmlDescricao(htmlDesc, pubDateStr);
+    }
+
+    async function buscarEvangelhoAutomatico() {
+      const endpointsXml = [
+        RSS_VATICAN_PT,
+        `https://corsproxy.io/?${encodeURIComponent(RSS_VATICAN_PT)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(RSS_VATICAN_PT)}`
+      ];
+
+      for (const url of endpointsXml) {
+        try {
+          const resp = await fetchComTimeout(url, 4000);
+          if (!resp.ok) continue;
+          const texto = await resp.text();
+          if (texto.includes("<item>") || texto.includes("<rss")) {
+            const dados = extrairApenasEvangelhoDoXml(texto);
+            if (dados) return dados;
+          }
+        } catch (_) {
+          // Tenta próxima fonte
+        }
+      }
+
+      try {
+        const respJson = await fetchComTimeout(
+          `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(RSS_VATICAN_PT)}`,
+          4500
+        );
+        if (respJson.ok) {
+          const data = await respJson.json();
+          const primeiro = data?.items?.[0];
+          if (primeiro?.description) {
+            const dados = extrairEvangelhoDeHtmlDescricao(primeiro.description, primeiro.pubDate);
+            if (dados) return dados;
+          }
+        }
+      } catch (_) {
+        // Sem resposta JSON
+      }
+
+      return null;
+    }
+
+    function renderizarEvangelho(dados) {
+      const tituloTopo = document.getElementById("titulo-evangelho");
+      const destino = document.getElementById("conteudo-evangelho");
+
+      if (dados?.dataSlide) {
+        elementoData.textContent = dados.dataSlide;
+        atualizarPercursoDataSlide();
+      }
+
+      if (!dados) {
+        tituloTopo.textContent = "EVANGELHO DO DIA";
+        destino.innerHTML =
+          '<p class="status-msg">Não foi possível carregar o Evangelho automaticamente agora. Recarregue a página para tentar novamente.</p>';
+        atualizarLinkWhatsApp(null);
+        return;
+      }
+
+      tituloTopo.textContent = dados.tituloTopo;
+      destino.innerHTML = "";
+
+      if (dados.proclamacao) {
+        const pProc = document.createElement("p");
+        pProc.className = "evangelho-proclamacao";
+        pProc.textContent = dados.proclamacao;
+        destino.appendChild(pProc);
+      }
+
+      if (dados.abertura) {
+        const pAbert = document.createElement("p");
+        pAbert.className = "evangelho-abertura";
+        pAbert.textContent = dados.abertura;
+        destino.appendChild(pAbert);
+      }
+
+      for (let i = 0; i < dados.itensCorpo.length; i++) {
+        const atual = dados.itensCorpo[i];
+        const proximo = dados.itensCorpo[i + 1];
+
+        if (/^\d{1,3}[a-z]?$/i.test(atual) && proximo) {
+          const divVers = document.createElement("div");
+          divVers.className = "evangelho-versiculo";
+
+          const spanNum = document.createElement("span");
+          spanNum.className = "num-versiculo";
+          spanNum.textContent = atual;
+
+          const spanTexto = document.createElement("span");
+          spanTexto.textContent = proximo;
+
+          divVers.appendChild(spanNum);
+          divVers.appendChild(spanTexto);
+          destino.appendChild(divVers);
+          i++;
+        } else {
+          const pLinha = document.createElement("p");
+          pLinha.className = "evangelho-linha";
+          pLinha.textContent = atual;
+          destino.appendChild(pLinha);
+        }
+      }
+
+      atualizarLinkWhatsApp(dados);
+    }
+
+    async function iniciarEvangelhoAutomatico() {
+      const dados = await buscarEvangelhoAutomatico();
+      renderizarEvangelho(dados);
+    }
+
+    iniciarEvangelhoAutomatico();
+  </script>
+</body>
+</html>
