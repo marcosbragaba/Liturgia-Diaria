@@ -81,37 +81,7 @@
       border-radius: 24px;
       letter-spacing: 0.5px;
       text-transform: uppercase;
-      margin-bottom: 8px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-    }
-
-    .faixa-data {
-      width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 4px 0;
-      position: relative;
-    }
-
-    .data-animada {
-      display: inline-block;
-      font-size: clamp(0.88rem, 2.8vw, 1.06rem);
-      font-weight: bold;
-      color: #f3f9f6;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-      will-change: transform;
-      animation: deslizarDireitaParaEsquerda var(--duracao-data, 14s) linear infinite;
-    }
-
-    @keyframes deslizarDireitaParaEsquerda {
-      0% {
-        transform: translateX(var(--inicio-x, 220px));
-      }
-      100% {
-        transform: translateX(var(--fim-x, -560px));
-      }
     }
 
     .carrossel {
@@ -248,16 +218,6 @@
     const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
     document.body.style.backgroundImage = `url("${fundoSorteado}")`;
 
-    const hoje = new Date();
-    const dataFormatada = hoje
-      .toLocaleDateString("pt-BR", {
-        weekday: "long",
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-      })
-      .toLocaleUpperCase("pt-BR");
-
     const textoZap = encodeURIComponent("Minuto de Fé; a sua Palavra diária");
 
     function criarSlideHTML() {
@@ -274,7 +234,6 @@
     app.innerHTML = `
       <div class="topo">
         <div class="selo">Minuto de Fé; a sua Palavra diária</div>
-        <div class="faixa-data"><div class="data-animada">${dataFormatada}</div></div>
       </div>
       <div class="carrossel" id="carrossel">
         ${criarSlideHTML()}
@@ -282,30 +241,12 @@
       </div>
       <div class="rodape-app">
         <div class="controles">
-          <button class="btn-nav" id="prev" type="button" aria-label="Anterior">‹</button>
-          <button class="btn-nav" id="next" type="button" aria-label="Próximo">›</button>
+          <button class="btn-nav" id="prev" type="button" aria-label="Anterior">&#8249;</button>
+          <button class="btn-nav" id="next" type="button" aria-label="Próximo">&#8250;</button>
         </div>
         <p class="dica">Deslize ou use as setas para ver mais opções</p>
       </div>
     `;
-
-    function atualizarLimitesDataAnimada() {
-      const faixa = document.querySelector(".faixa-data");
-      const textoData = document.querySelector(".data-animada");
-      if (!faixa || !textoData) return;
-
-      const larguraFaixa = faixa.clientWidth;
-      const larguraTexto = textoData.scrollWidth;
-
-      const inicioX = Math.max(larguraFaixa * 0.6, larguraFaixa - 60);
-      const fimX = -(larguraTexto + larguraFaixa + 120);
-
-      textoData.style.setProperty("--inicio-x", `${inicioX}px`);
-      textoData.style.setProperty("--fim-x", `${fimX}px`);
-    }
-
-    atualizarLimitesDataAnimada();
-    window.addEventListener("resize", atualizarLimitesDataAnimada);
 
     const carrossel = document.getElementById("carrossel");
     let totalSlides = 2;
