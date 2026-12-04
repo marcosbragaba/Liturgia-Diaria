@@ -151,14 +151,11 @@
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
-<<<<<<< HEAD
     .dica {
       font-size: 0.78rem;
       color: #eef6f2;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
     }
-=======
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
   </style>
 </head>
 <body>
@@ -214,7 +211,6 @@
       camadaProxima = temp;
     }, 4000);
 
-<<<<<<< HEAD
     const app = document.getElementById("app");
     const dataBaseHoje = new Date();
     let dataSelecionada = new Date(dataBaseHoje.getFullYear(), dataBaseHoje.getMonth(), dataBaseHoje.getDate());
@@ -240,7 +236,6 @@
       );
     }
 
-=======
     const evangelhoPadraoMt9 = [
       "<p><strong>Evangelho (Mt 9,27-31)</strong></p>",
       "<p>- Aleluia, Aleluia, Aleluia.</p>",
@@ -277,26 +272,19 @@
       );
     }
 
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
     app.innerHTML =
       '<div class="topo">' +
         '<div class="faixa-data"><div class="data-animada" id="data-animada">' + formatarDataLonga(dataSelecionada) + '</div></div>' +
         '<h1 class="titulo-evangelho" id="titulo-evangelho">Evangelho de Hoje</h1>' +
       '</div>' +
-<<<<<<< HEAD
       '<section class="quadro-inferior" id="quadro-inferior"><p>Carregando o Evangelho de hoje...</p></section>' +
-=======
       '<section class="quadro-inferior" id="quadro-inferior">' + evangelhoPadraoMt9 + '</section>' +
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
       '<div class="rodape-tela">' +
         '<div class="controles">' +
           '<button class="btn-nav" id="prev" type="button" aria-label="Evangelho anterior">‹</button>' +
           '<button class="btn-nav" id="next" type="button" aria-label="Próximo Evangelho">›</button>' +
         '</div>' +
-<<<<<<< HEAD
         '<p class="dica">Deslize ou use as setas para mudar o dia</p>' +
-=======
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
       '</div>';
 
     const dataAnimadaEl = document.getElementById("data-animada");
@@ -392,7 +380,6 @@
 
       return tentarProximo(0);
     }
-<<<<<<< HEAD
 
     function carregarEvangelho() {
       if (!quadroInferior) return;
@@ -400,7 +387,6 @@
       quadroInferior.scrollTop = 0;
       quadroInferior.innerHTML = "<p>Carregando o Evangelho...</p>";
 
-=======
 
     function carregarEvangelho() {
       if (!quadroInferior) return;
@@ -413,19 +399,16 @@
         quadroInferior.innerHTML = "<p>Carregando o Evangelho...</p>";
       }
 
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
       buscarJsonParaData(dataSelecionada)
         .then(function (dados) {
           if (dados && typeof dados.evangelho === "string" && dados.evangelho.trim() !== "") {
             const textoLimpo = limparTextoEvangelho(dados.evangelho);
             if (!textoLimpo) {
-<<<<<<< HEAD
               quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
               return;
             }
             quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
           } else {
-=======
               if (!mesmaData(dataSelecionada, dataBaseHoje)) {
                 quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
               }
@@ -433,18 +416,14 @@
             }
             quadroInferior.innerHTML = formatarEvangelhoHTML(textoLimpo);
           } else if (!mesmaData(dataSelecionada, dataBaseHoje)) {
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
             quadroInferior.innerHTML = "<p>Evangelho indisponível para esta data.</p>";
           }
         })
         .catch(function () {
-<<<<<<< HEAD
           quadroInferior.innerHTML = `<p>Não há Evangelho salvo para ${formatarDataISO(dataSelecionada)}.</p>`;
-=======
           if (!mesmaData(dataSelecionada, dataBaseHoje)) {
             quadroInferior.innerHTML = `<p>Não há Evangelho salvo para ${formatarDataISO(dataSelecionada)}.</p>`;
           }
->>>>>>> 8bbff4c16a7d57e06efa18353b85a751b66d12f3
         });
     }
 
