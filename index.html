@@ -79,9 +79,9 @@
       overflow: hidden;
       white-space: nowrap;
       padding: 2px 0;
+      position: relative;
     }
-
-    .data-animada {
+      .data-animada {
       display: inline-block;
       font-size: clamp(0.88rem, 3.6vw, 1.05rem);
       font-weight: bold;
@@ -89,6 +89,7 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      will-change: transform;
       animation: deslizarDireitaParaEsquerda 11s linear infinite;
     }
 
