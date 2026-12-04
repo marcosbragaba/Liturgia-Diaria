@@ -17,6 +17,7 @@
       width: 100%;
       overflow: hidden;
       background-color: #24323d;
+      font-family: Arial, sans-serif;
     }
 
     .camada-fundo {
@@ -49,6 +50,88 @@
       z-index: 2;
       pointer-events: none;
     }
+
+    .palco {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+
+    .quadro-evangelho {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82dvh;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #1f2d36;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 34px rgba(10, 18, 24, 0.28);
+      overflow-y: auto;
+      line-height: 1.5;
+      scrollbar-width: thin;
+    }
+
+    .quadro-cabecalho {
+      font-size: 0.78rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #1f5c50;
+      margin-bottom: 10px;
+    }
+
+    .evangelho-cabecalho-leitura {
+      font-weight: bold;
+      color: #182630;
+      font-size: clamp(0.98rem, 2.8vw, 1.1rem);
+      margin-bottom: 4px;
+    }
+
+    .evangelho-referencia {
+      font-weight: bold;
+      color: #266b5e;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      margin-bottom: 12px;
+    }
+
+    .evangelho-linha {
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      margin-bottom: 8px;
+      color: #20303a;
+    }
+
+    .evangelho-versiculo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      color: #20303a;
+    }
+
+    .num-versiculo {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #1f5c50;
+      min-width: 1.4em;
+      flex-shrink: 0;
+    }
+
+    .status-msg {
+      font-size: 0.95rem;
+      color: #324652;
+    }
   </style>
 </head>
 <body>
@@ -56,105 +139,37 @@
   <div class="camada-fundo" id="fundo-b"></div>
   <div class="veu-escuro"></div>
 
+  <main class="palco">
+    <section class="quadro-evangelho" id="quadro-evangelho" aria-live="polite">
+      <div class="quadro-cabecalho">Evangelho do Dia</div>
+      <p class="status-msg" id="conteudo-evangelho">Carregando Evangelho do dia...</p>
+    </section>
+  </main>
+
   <script>
     const fundosReligiosos = [
-      // Bíblia, leitura e devocional
       "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1519791883288-dc8bd696e667?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1280&q=80",
-
-      // Cruzes, luz e fé
       "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1518398046578-8cca57782e17?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1280&q=80",
-
-      // Igrejas, capelas, vitrais e velas
       "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&q=80",
-
-      // Céus dourados, raios de sol e nuvens
       "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=1280&q=80",
-
-      // Montanhas, campos e criação serena
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80"
-    ];
-
-    const INTERVALO_MS = 4000;
-    const fundoA = document.getElementById("fundo-a");
-    const fundoB = document.getElementById("fundo-b");
-
-    let camadaAtual = fundoA;
-    let camadaProxima = fundoB;
-    let indiceAtual = -1;
-
-    function sortearProximoIndice() {
-      if (fundosReligiosos.length <= 1) return 0;
-      let candidato = Math.floor(Math.random() * fundosReligiosos.length);
-      if (candidato === indiceAtual) {
-        candidato = (candidato + 1) % fundosReligiosos.length;
-      }
-      return candidato;
-    }
-
-    function aplicarFundoImediato(indice) {
-      indiceAtual = indice;
-      camadaAtual.style.backgroundImage = `url("${fundosReligiosos[indice]}")`;
-      camadaAtual.classList.add("ativa");
-      camadaAtual.classList.remove("saindo");
-    }
-
-    function trocarFundoComFade() {
-      const proximoIndice = sortearProximoIndice();
-      const urlProxima = fundosReligiosos[proximoIndice];
-
-      const imgPreload = new Image();
-      imgPreload.onload = () => {
-        indiceAtual = proximoIndice;
-        camadaProxima.style.backgroundImage = `url("${urlProxima}")`;
-        camadaProxima.classList.remove("saindo");
-        camadaProxima.classList.add("ativa");
-
-        camadaAtual.classList.remove("ativa");
-        camadaAtual.classList.add("saindo");
-
-        const temp = camadaAtual;
-        camadaAtual = camadaProxima;
-        camadaProxima = temp;
-      };
-      imgPreload.onerror = () => {
-        indiceAtual = proximoIndice;
-      };
-      imgPreload.src = urlProxima;
-    }
-
-    aplicarFundoImediato(sortearProximoIndice());
-    setInterval(trocarFundoComFade, INTERVALO_MS);
-  </script>
-</body>
-</html>
+      "
