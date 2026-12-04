@@ -16,27 +16,46 @@
       height: 100dvh;
       width: 100%;
       overflow: hidden;
+      background-color: #24323d;
     }
 
-    body {
-      background-color: #24323d;
+    .camada-fundo {
+      position: fixed;
+      inset: 0;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      position: relative;
-      transition: background-image 0.4s ease;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      will-change: opacity;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    body::before {
-      content: "";
+    .camada-fundo.ativa {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .camada-fundo.saindo {
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .veu-escuro {
       position: fixed;
       inset: 0;
       background: rgba(18, 29, 35, 0.35);
+      z-index: 2;
       pointer-events: none;
     }
   </style>
 </head>
 <body>
+  <div class="camada-fundo ativa" id="fundo-a"></div>
+  <div class="camada-fundo" id="fundo-b"></div>
+  <div class="veu-escuro"></div>
+
   <script>
     const fundosReligiosos = [
       // Bíblia, leitura e devocional
@@ -86,15 +105,56 @@
       "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80"
     ];
 
-    const ultimoIndice = Number(sessionStorage.getItem("ultimoFundoIndice"));
-    let novoIndice = Math.floor(Math.random() * fundosReligiosos.length);
+    const INTERVALO_MS = 4000;
+    const fundoA = document.getElementById("fundo-a");
+    const fundoB = document.getElementById("fundo-b");
 
-    if (fundosReligiosos.length > 1 && novoIndice === ultimoIndice) {
-      novoIndice = (novoIndice + 1) % fundosReligiosos.length;
+    let camadaAtual = fundoA;
+    let camadaProxima = fundoB;
+    let indiceAtual = -1;
+
+    function sortearProximoIndice() {
+      if (fundosReligiosos.length <= 1) return 0;
+      let candidato = Math.floor(Math.random() * fundosReligiosos.length);
+      if (candidato === indiceAtual) {
+        candidato = (candidato + 1) % fundosReligiosos.length;
+      }
+      return candidato;
     }
 
-    sessionStorage.setItem("ultimoFundoIndice", String(novoIndice));
-    document.body.style.backgroundImage = `url("${fundosReligiosos[novoIndice]}")`;
+    function aplicarFundoImediato(indice) {
+      indiceAtual = indice;
+      camadaAtual.style.backgroundImage = `url("${fundosReligiosos[indice]}")`;
+      camadaAtual.classList.add("ativa");
+      camadaAtual.classList.remove("saindo");
+    }
+
+    function trocarFundoComFade() {
+      const proximoIndice = sortearProximoIndice();
+      const urlProxima = fundosReligiosos[proximoIndice];
+
+      const imgPreload = new Image();
+      imgPreload.onload = () => {
+        indiceAtual = proximoIndice;
+        camadaProxima.style.backgroundImage = `url("${urlProxima}")`;
+        camadaProxima.classList.remove("saindo");
+        camadaProxima.classList.add("ativa");
+
+        camadaAtual.classList.remove("ativa");
+        camadaAtual.classList.add("saindo");
+
+        const temp = camadaAtual;
+        camadaAtual = camadaProxima;
+        camadaProxima = temp;
+      };
+      imgPreload.onerror = () => {
+        indiceAtual = proximoIndice;
+      };
+      imgPreload.src = urlProxima;
+    }
+
+    aplicarFundoImediato(sortearProximoIndice());
+    setInterval(trocarFundoComFade, INTERVALO_MS);
   </script>
 </body>
 </html>
