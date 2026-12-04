@@ -24,6 +24,7 @@
       background-position: center;
       background-repeat: no-repeat;
       position: relative;
+      transition: background-image 0.4s ease;
     }
 
     body::before {
@@ -37,23 +38,63 @@
 </head>
 <body>
   <script>
-    const fundosBiblicos = [
+    const fundosReligiosos = [
+      // Bíblia, leitura e devocional
       "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1519791883288-dc8bd696e667?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1280&q=80",
+
+      // Cruzes, luz e fé
       "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518398046578-8cca57782e17?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1280&q=80",
+
+      // Igrejas, capelas, vitrais e velas
+      "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&q=80",
+
+      // Céus dourados, raios de sol e nuvens
       "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=1280&q=80",
+
+      // Montanhas, campos e criação serena
       "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80"
+      "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1280&q=80"
     ];
 
-    const fundoSorteado = fundosBiblicos[Math.floor(Math.random() * fundosBiblicos.length)];
-    document.body.style.backgroundImage = `url("${fundoSorteado}")`;
+    const ultimoIndice = Number(sessionStorage.getItem("ultimoFundoIndice"));
+    let novoIndice = Math.floor(Math.random() * fundosReligiosos.length);
+
+    if (fundosReligiosos.length > 1 && novoIndice === ultimoIndice) {
+      novoIndice = (novoIndice + 1) % fundosReligiosos.length;
+    }
+
+    sessionStorage.setItem("ultimoFundoIndice", String(novoIndice));
+    document.body.style.backgroundImage = `url("${fundosReligiosos[novoIndice]}")`;
   </script>
 </body>
 </html>
