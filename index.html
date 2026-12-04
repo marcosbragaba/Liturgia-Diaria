@@ -58,6 +58,7 @@
 
     .topo {
       flex-shrink: 0;
+      overflow: hidden;
     }
 
     .selo {
@@ -91,15 +92,15 @@
       letter-spacing: 0.5px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
       will-change: transform;
-      animation: deslizarDireitaParaEsquerda var(--duracao-data, 11s) linear infinite;
+      animation: deslizarDireitaParaEsquerda var(--duracao-data, 12s) linear infinite;
     }
 
     @keyframes deslizarDireitaParaEsquerda {
       0% {
-        transform: translateX(var(--inicio-x, 360px));
+        transform: translateX(var(--inicio-x, 420px));
       }
       100% {
-        transform: translateX(var(--fim-x, -260px));
+        transform: translateX(var(--fim-x, -320px));
       }
     }
 
@@ -112,7 +113,7 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       gap: 24px;
-      padding: 4px 24px 10px;
+      padding: 0 24px;
       scrollbar-width: none;
     }
 
@@ -122,8 +123,8 @@
 
     .slide {
       flex: 0 0 100%;
-      height: 92%;
-      max-height: 580px;
+      height: 100%;
+      max-height: none;
       scroll-snap-align: center;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 22px;
@@ -274,11 +275,12 @@
       const textoData = document.querySelector(".data-animada");
       if (!faixa || !textoData) return;
 
+      const margemForaDaTela = 48;
       const larguraFaixa = faixa.clientWidth;
       const larguraTexto = textoData.scrollWidth;
 
-      textoData.style.setProperty("--inicio-x", `${larguraFaixa + 16}px`);
-      textoData.style.setProperty("--fim-x", `${-(larguraTexto + 16)}px`);
+      textoData.style.setProperty("--inicio-x", `${larguraFaixa + margemForaDaTela}px`);
+      textoData.style.setProperty("--fim-x", `${-(larguraTexto + margemForaDaTela)}px`);
     }
 
     atualizarLimitesDataAnimada();
