@@ -314,28 +314,16 @@
   </main>
 
   <script>
-    // Variedade de fundos de igrejas, altares, velas, catedrais e arte sacra
-    const fundosCatolicos = [
-      "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1519791883288-dc8bd696e667?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1518398046578-8cca57782e17?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1280&q=80"
+    const fundosEucaristia = [
+      "img/img (1).avif",
+      "img/img (2).jpeg",
+      "img/img (3).jpg",
+      "img/img (4).jpg",
+      "img/img (5).jpg",
+      "img/img (6).jpg",
+      "img/img (7).jpg",
+      "img/img (8).jpg",
+      "img/img (9).jpg"
     ];
 
     const INTERVALO_FUNDO_MS = 4000;
@@ -346,26 +334,32 @@
     let camadaProxima = fundoB;
     let indiceAtual = -1;
 
+    function formatarUrlFundo(caminho) {
+      return encodeURI(caminho);
+    }
+
     function sortearProximoIndice() {
-      if (fundosCatolicos.length <= 1) return 0;
-      let candidato = Math.floor(Math.random() * fundosCatolicos.length);
+      if (fundosEucaristia.length <= 1) return 0;
+      let candidato = Math.floor(Math.random() * fundosEucaristia.length);
       if (candidato === indiceAtual) {
-        candidato = (candidato + 1) % fundosCatolicos.length;
+        candidato = (candidato + 1) % fundosEucaristia.length;
       }
       return candidato;
     }
 
     function aplicarFundoImediato(indice) {
+      if (!fundosEucaristia.length) return;
       indiceAtual = indice;
-      camadaAtual.style.backgroundImage = `url("${fundosCatolicos[indice]}")`;
+      const urlCodificada = formatarUrlFundo(fundosEucaristia[indice]);
+      camadaAtual.style.backgroundImage = `url("${urlCodificada}")`;
       camadaAtual.classList.add("ativa");
       camadaAtual.classList.remove("saindo");
     }
 
     function trocarFundoComFade() {
-      if (!fundosCatolicos.length) return;
+      if (!fundosEucaristia.length) return;
       const proximoIndice = sortearProximoIndice();
-      const urlProxima = fundosCatolicos[proximoIndice];
+      const urlProxima = formatarUrlFundo(fundosEucaristia[proximoIndice]);
 
       const imgPreload = new Image();
       imgPreload.onload = () => {
@@ -382,10 +376,7 @@
         camadaProxima = temp;
       };
       imgPreload.onerror = () => {
-        if (fundosCatolicos.length > 1) {
-          indiceAtual = (proximoIndice + 1) % fundosCatolicos.length;
-          camadaAtual.style.backgroundImage = `url("${fundosCatolicos[indiceAtual]}")`;
-        }
+        indiceAtual = proximoIndice;
       };
       imgPreload.src = urlProxima;
     }
