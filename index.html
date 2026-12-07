@@ -52,6 +52,20 @@
       pointer-events: none;
     }
 
+    .aviso-img-debug {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+      background: rgba(120, 24, 24, 0.9);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: none;
+      max-width: 280px;
+    }
+
     .palco {
       position: relative;
       z-index: 3;
@@ -257,6 +271,7 @@
   <div class="camada-fundo ativa" id="fundo-a"></div>
   <div class="camada-fundo" id="fundo-b"></div>
   <div class="veu-escuro"></div>
+  <div class="aviso-img-debug" id="aviso-img-debug"></div>
 
   <main class="palco">
     <div class="bloco-principal">
@@ -314,7 +329,6 @@
   </main>
 
   <script>
-    // Pasta criada com letra minúscula: img/
     const fundosLocais = [
       "img/img (1).avif",
       "img/img (2).jpeg",
@@ -330,10 +344,11 @@
     const INTERVALO_FUNDO_MS = 4000;
     const fundoA = document.getElementById("fundo-a");
     const fundoB = document.getElementById("fundo-b");
+    const avisoDebug = document.getElementById("aviso-img-debug");
 
     let camadaAtual = fundoA;
     let camadaProxima = fundoB;
-    let fundosDisponiveis = [...fundosLocais];
+    let fundosDisponiveis = [];
     let indiceAtual = -1;
 
     function formatarUrlFundo(caminho) {
@@ -350,15 +365,22 @@
     }
 
     async function inicializarFundos() {
-      const verificados = await Promise.all(
-        fundosLocais.map(async (item) => ((await testarImagem(item)) ? item : null))
+      const resultados = await Promise.all(
+        fundosLocais.map(async (item) => ({
+          item,
+          ok: await testarImagem(item)
+        }))
       );
-      const validas = verificados.filter(Boolean);
 
-      if (validas.length > 0) {
-        fundosDisponiveis = validas;
+      fundosDisponiveis = resultados.filter((r) => r.ok).map((r) => r.item);
+
+      if (!fundosDisponiveis.length) {
+        avisoDebug.style.display = "block";
+        avisoDebug.textContent = "Nenhuma imagem encontrada em img/. Confira nomes e extensões dos arquivos.";
+        return;
       }
 
+      avisoDebug.style.display = "none";
       aplicarFundoImediato(sortearProximoIndice());
       setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
     }
@@ -399,9 +421,6 @@
         const temp = camadaAtual;
         camadaAtual = camadaProxima;
         camadaProxima = temp;
-      };
-      imgPreload.onerror = () => {
-        indiceAtual = proximoIndice;
       };
       imgPreload.src = urlProxima;
     }
