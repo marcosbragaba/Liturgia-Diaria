@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Evangelho do Dia</title>
+  <title>Liturgia e Evangelho do Dia</title>
   <style>
     * {
       box-sizing: border-box;
@@ -47,7 +47,7 @@
     .veu-escuro {
       position: fixed;
       inset: 0;
-      background: rgba(18, 29, 35, 0.35);
+      background: rgba(18, 29, 35, 0.32);
       z-index: 2;
       pointer-events: none;
     }
@@ -92,7 +92,7 @@
       font-weight: bold;
       letter-spacing: 0.4px;
       color: #f3f9f6;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
       will-change: transform;
       animation: slideDataEsquerda 20s linear infinite;
     }
@@ -110,9 +110,9 @@
       width: 100%;
       flex: 1;
       min-height: 0;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       color: #1f2d36;
       border-radius: 20px;
       padding: 16px 22px 16px;
@@ -126,7 +126,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: rgba(31, 92, 80, 0.1);
+      background: rgba(31, 92, 80, 0.14);
       padding: 4px;
       border-radius: 12px;
       margin-bottom: 14px;
@@ -136,7 +136,7 @@
     .aba-btn {
       border: none;
       background: transparent;
-      color: #234942;
+      color: #1d423a;
       font-family: Arial, sans-serif;
       font-size: clamp(0.82rem, 2.4vw, 0.95rem);
       font-weight: bold;
@@ -170,41 +170,41 @@
     .titulo-evangelho-destaque {
       font-size: clamp(1.22rem, 3.8vw, 1.48rem);
       font-weight: 900;
-      color: #1f5c50;
+      color: #194d42;
       margin-bottom: 14px;
       text-align: center;
     }
 
     .linha-negrito {
       font-weight: bold;
-      color: #182630;
+      color: #152129;
       font-size: clamp(0.94rem, 2.7vw, 1.04rem);
       margin-bottom: 10px;
     }
 
     .linha-italico {
       font-style: italic;
-      color: #20303a;
+      color: #1b2830;
       font-size: clamp(0.92rem, 2.6vw, 1.02rem);
       margin-bottom: 12px;
     }
 
     .linha-proclamacao {
       font-weight: bold;
-      color: #182630;
+      color: #152129;
       font-size: clamp(0.95rem, 2.7vw, 1.05rem);
       margin-bottom: 10px;
     }
 
     .texto-corrido {
       font-size: clamp(0.93rem, 2.6vw, 1.03rem);
-      color: #20303a;
+      color: #1b2830;
       margin-bottom: 14px;
     }
 
     .num-versiculo-negrito {
       font-weight: bold;
-      color: #182630;
+      color: #152129;
     }
 
     .aviso-aba-vazia {
@@ -220,7 +220,7 @@
       justify-content: center;
       padding-top: 12px;
       margin-top: 8px;
-      border-top: 1px solid rgba(31, 92, 80, 0.14);
+      border-top: 1px solid rgba(31, 92, 80, 0.16);
     }
 
     .btn-zap {
@@ -268,10 +268,10 @@
         <nav class="barra-abas" role="tablist" aria-label="Leituras do Dia">
           <button
             type="button"
-            class="aba-btn"
+            class="aba-btn ativa"
             id="aba-1-leitura"
             role="tab"
-            aria-selected="false"
+            aria-selected="true"
             data-aba="primeiraLeitura"
           >1ª Leitura</button>
           <button
@@ -284,10 +284,10 @@
           >Salmo</button>
           <button
             type="button"
-            class="aba-btn ativa"
+            class="aba-btn"
             id="aba-evangelho"
             role="tab"
-            aria-selected="true"
+            aria-selected="false"
             data-aba="evangelho"
           >Evangelho</button>
         </nav>
@@ -298,7 +298,7 @@
           <a
             class="btn-zap"
             id="btn-compartilhar-zap"
-            href="https://api.whatsapp.com/send?text=Evangelho%20do%20Dia"
+            href="https://api.whatsapp.com/send?text=Liturgia%20do%20Dia"
             target="_blank"
             rel="noopener"
             aria-label="Compartilhar no WhatsApp"
@@ -314,8 +314,7 @@
   </main>
 
   <script>
-    // Dica: substitua ou adicione suas fotos da Igreja Católica (ex.: "img/igreja-01.jpg")
-    // no repositório para garantir carregamento rápido e permanente.
+    // Variedade de fundos de igrejas, altares, velas, catedrais e arte sacra
     const fundosCatolicos = [
       "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&w=1280&q=80",
@@ -328,7 +327,15 @@
       "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1280&q=80",
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1280&q=80",
-      "https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&q=80"
+      "https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1518398046578-8cca57782e17?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1280&q=80",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1280&q=80"
     ];
 
     const INTERVALO_FUNDO_MS = 4000;
@@ -511,10 +518,10 @@
     atualizarPercursoDataSlide();
     window.addEventListener("resize", atualizarPercursoDataSlide);
 
-    let abaAtiva = "evangelho";
+    let abaAtiva = "primeiraLeitura";
 
     function montarTextoWhatsApp(abaItem) {
-      if (!abaItem) return "Evangelho do Dia";
+      if (!abaItem) return "Liturgia do Dia";
       const partes = [abaItem.tituloPrincipal];
 
       (abaItem.blocos || []).forEach((bloco) => {
@@ -535,7 +542,7 @@
 
     function renderizarAba(chaveAba) {
       abaAtiva = chaveAba;
-      const item = conteudosAbas[chaveAba] || conteudosAbas.evangelho;
+      const item = conteudosAbas[chaveAba] || conteudosAbas.primeiraLeitura;
 
       botoesAba.forEach((btn) => {
         const selecionada = btn.dataset.aba === chaveAba;
