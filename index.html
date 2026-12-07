@@ -314,7 +314,8 @@
   </main>
 
   <script>
-    const fundosEucaristia = [
+    // Pasta criada com letra minúscula: img/
+    const fundosLocais = [
       "img/img (1).avif",
       "img/img (2).jpeg",
       "img/img (3).jpg",
@@ -332,34 +333,58 @@
 
     let camadaAtual = fundoA;
     let camadaProxima = fundoB;
+    let fundosDisponiveis = [...fundosLocais];
     let indiceAtual = -1;
 
     function formatarUrlFundo(caminho) {
       return encodeURI(caminho);
     }
 
+    function testarImagem(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = formatarUrlFundo(url);
+      });
+    }
+
+    async function inicializarFundos() {
+      const verificados = await Promise.all(
+        fundosLocais.map(async (item) => ((await testarImagem(item)) ? item : null))
+      );
+      const validas = verificados.filter(Boolean);
+
+      if (validas.length > 0) {
+        fundosDisponiveis = validas;
+      }
+
+      aplicarFundoImediato(sortearProximoIndice());
+      setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
+    }
+
     function sortearProximoIndice() {
-      if (fundosEucaristia.length <= 1) return 0;
-      let candidato = Math.floor(Math.random() * fundosEucaristia.length);
+      if (fundosDisponiveis.length <= 1) return 0;
+      let candidato = Math.floor(Math.random() * fundosDisponiveis.length);
       if (candidato === indiceAtual) {
-        candidato = (candidato + 1) % fundosEucaristia.length;
+        candidato = (candidato + 1) % fundosDisponiveis.length;
       }
       return candidato;
     }
 
     function aplicarFundoImediato(indice) {
-      if (!fundosEucaristia.length) return;
+      if (!fundosDisponiveis.length) return;
       indiceAtual = indice;
-      const urlCodificada = formatarUrlFundo(fundosEucaristia[indice]);
+      const urlCodificada = formatarUrlFundo(fundosDisponiveis[indice]);
       camadaAtual.style.backgroundImage = `url("${urlCodificada}")`;
       camadaAtual.classList.add("ativa");
       camadaAtual.classList.remove("saindo");
     }
 
     function trocarFundoComFade() {
-      if (!fundosEucaristia.length) return;
+      if (!fundosDisponiveis.length) return;
       const proximoIndice = sortearProximoIndice();
-      const urlProxima = formatarUrlFundo(fundosEucaristia[proximoIndice]);
+      const urlProxima = formatarUrlFundo(fundosDisponiveis[proximoIndice]);
 
       const imgPreload = new Image();
       imgPreload.onload = () => {
@@ -381,8 +406,7 @@
       imgPreload.src = urlProxima;
     }
 
-    aplicarFundoImediato(sortearProximoIndice());
-    setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
+    inicializarFundos();
 
     function capitalizarInicial(texto) {
       if (!texto) return "";
