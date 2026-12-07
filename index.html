@@ -115,11 +115,45 @@
       -webkit-backdrop-filter: blur(6px);
       color: #1f2d36;
       border-radius: 20px;
-      padding: 20px 22px 16px;
+      padding: 16px 22px 16px;
       box-shadow: 0 14px 34px rgba(10, 18, 24, 0.28);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    .barra-abas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(31, 92, 80, 0.1);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-aba {
+      border: none;
+      background: transparent;
+      color: #20303a;
+      font-family: Arial, sans-serif;
+      font-size: clamp(0.82rem, 2.5vw, 0.95rem);
+      font-weight: bold;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-aba:hover {
+      background: rgba(31, 92, 80, 0.08);
+    }
+
+    .btn-aba.ativa {
+      background: #1f5c50;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(31, 92, 80, 0.25);
     }
 
     .corpo-evangelho {
@@ -224,7 +258,20 @@
       </div>
 
       <section class="quadro-evangelho" id="quadro-evangelho">
-        <div class="corpo-evangelho" id="conteudo-evangelho"></div>
+        <div class="barra-abas" role="tablist" aria-label="Liturgia do Dia">
+          <button type="button" class="btn-aba" data-aba="primeira-leitura" role="tab" aria-selected="false">
+            1ª Leitura
+          </button>
+          <button type="button" class="btn-aba" data-aba="salmos" role="tab" aria-selected="false">
+            Salmos
+          </button>
+          <button type="button" class="btn-aba ativa" data-aba="evangelho" role="tab" aria-selected="true">
+            Evangelho
+          </button>
+        </div>
+
+        <div class="corpo-evangelho" id="conteudo-liturgia"></div>
+
         <div class="rodape-quadro">
           <a
             class="btn-zap"
@@ -365,124 +412,190 @@
       elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
     }
 
-    const dataHoje = new Date();
-    const dataCompletaSlide = formatarDataCompleta(dataHoje);
-
-    const dadosEvangelho = {
-      tituloPrincipal: "Evangelho de Hoje (Lc 5,17-26)",
-      aleluiaNegrito: "- Aleluia, Aleluia, Aleluia.",
-      versoItalico: "- Eis que o rei há de vir, Senhor da terra, ele mesmo de nós afastará o jugo do nosso cativeiro.",
-      proclamacao: "Proclamação do Evangelho de Jesus Cristo segundo Lucas.",
-      gloriaInicialNegrito: "- Glória a vós, Senhor.",
-      segmentosTexto: [
-        { tipo: "numero", valor: "17" },
-        { tipo: "texto", valor: " Um dia Jesus estava ensinando. E à sua volta estavam sentados fariseus e doutores da Lei, vindos de todas as aldeias da Galileia, da Judeia e de Jerusalém. E a virtude do Senhor o levava a curar. " },
-        { tipo: "numero", valor: "18" },
-        { tipo: "texto", valor: " Uns homens traziam um paralítico num leito e procuravam fazê-lo entrar para apresentá-lo. " },
-        { tipo: "numero", valor: "19" },
-        { tipo: "texto", valor: " Mas, não achando por onde introduzi-lo, devido à multidão, subiram ao telhado e por entre as telhas o desceram com o leito no meio da assembleia diante de Jesus. " },
-        { tipo: "numero", valor: "20" },
-        { tipo: "texto", valor: ' Vendo-lhes a fé, ele disse: "Homem, teus pecados estão perdoados". ' },
-        { tipo: "numero", valor: "21" },
-        { tipo: "texto", valor: ' Os escribas e fariseus começaram a murmurar, dizendo: "Quem é este que assim blasfema? Quem pode perdoar os pecados senão Deus? ' },
-        { tipo: "numero", valor: "22" },
-        { tipo: "texto", valor: ' Conhecendo-lhes os pensamentos, Jesus respondeu, dizendo: "Por que murmurais em vossos corações? ' },
-        { tipo: "numero", valor: "23" },
-        { tipo: "texto", valor: " O que é mais fácil dizer: 'teus pecados estão perdoados', ou dizer: 'levanta-te e anda'? " },
-        { tipo: "numero", valor: "24" },
-        { tipo: "texto", valor: " Pois, para que saibais que o Filho do homem tem na terra poder de perdoar os pecados - disse ao paralítico - eu te digo: levanta-te, pega o leito e vai para casa' \". " },
-        { tipo: "numero", valor: "25" },
-        { tipo: "texto", valor: " Imediatamente, diante deles, ele se levantou, tomou o leito e foi para casa, louvando a Deus. " },
-        { tipo: "numero", valor: "26" },
-        { tipo: "texto", valor: ' Todos ficaram fora de si, glorificavam a Deus e cheios de temor diziam: "Hoje vimos coisas maravilhosas!"' }
-      ],
-      palavraSalvacaoItalico: "— Palavra da Salvação.",
-      gloriaFinalNegrito: "— Glória a vós, Senhor."
+    const dadosLiturgia = {
+      "primeira-leitura": {
+        tituloPrincipal: "1ª Leitura",
+        aleluiaNegrito: "",
+        versoItalico: "",
+        proclamacao: "Leitura da 1ª Leitura.",
+        gloriaInicialNegrito: "",
+        segmentosTexto: [
+          { tipo: "texto", valor: "Adicione aqui o texto da 1ª Leitura do dia. Você pode usar números de versículos em negrito no formato " },
+          { tipo: "numero", valor: "1" },
+          { tipo: "texto", valor: " assim como no Evangelho." }
+        ],
+        palavraSalvacaoItalico: "— Palavra do Senhor.",
+        gloriaFinalNegrito: "— Graças a Deus."
+      },
+      "salmos": {
+        tituloPrincipal: "Salmos",
+        aleluiaNegrito: "",
+        versoItalico: "",
+        proclamacao: "Salmo Responsorial.",
+        gloriaInicialNegrito: "",
+        segmentosTexto: [
+          { tipo: "texto", valor: "Adicione aqui o Salmo Responsorial e o refrão do dia." }
+        ],
+        palavraSalvacaoItalico: "",
+        gloriaFinalNegrito: ""
+      },
+      "evangelho": {
+        tituloPrincipal: "Evangelho de Hoje (Lc 5,17-26)",
+        aleluiaNegrito: "- Aleluia, Aleluia, Aleluia.",
+        versoItalico: "- Eis que o rei há de vir, Senhor da terra, ele mesmo de nós afastará o jugo do nosso cativeiro.",
+        proclamacao: "Proclamação do Evangelho de Jesus Cristo segundo Lucas.",
+        gloriaInicialNegrito: "- Glória a vós, Senhor.",
+        segmentosTexto: [
+          { tipo: "numero", valor: "17" },
+          { tipo: "texto", valor: " Um dia Jesus estava ensinando. E à sua volta estavam sentados fariseus e doutores da Lei, vindos de todas as aldeias da Galileia, da Judeia e de Jerusalém. E a virtude do Senhor o levava a curar. " },
+          { tipo: "numero", valor: "18" },
+          { tipo: "texto", valor: " Uns homens traziam um paralítico num leito e procuravam fazê-lo entrar para apresentá-lo. " },
+          { tipo: "numero", valor: "19" },
+          { tipo: "texto", valor: " Mas, não achando por onde introduzi-lo, devido à multidão, subiram ao telhado e por entre as telhas o desceram com o leito no meio da assembleia diante de Jesus. " },
+          { tipo: "numero", valor: "20" },
+          { tipo: "texto", valor: ' Vendo-lhes a fé, ele disse: "Homem, teus pecados estão perdoados". ' },
+          { tipo: "numero", valor: "21" },
+          { tipo: "texto", valor: ' Os escribas e fariseus começaram a murmurar, dizendo: "Quem é este que assim blasfema? Quem pode perdoar os pecados senão Deus? ' },
+          { tipo: "numero", valor: "22" },
+          { tipo: "texto", valor: ' Conhecendo-lhes os pensamentos, Jesus respondeu, dizendo: "Por que murmurais em vossos corações? ' },
+          { tipo: "numero", valor: "23" },
+          { tipo: "texto", valor: " O que é mais fácil dizer: 'teus pecados estão perdoados', ou dizer: 'levanta-te e anda'? " },
+          { tipo: "numero", valor: "24" },
+          { tipo: "texto", valor: " Pois, para que saibais que o Filho do homem tem na terra poder de perdoar os pecados - disse ao paralítico - eu te digo: levanta-te, pega o leito e vai para casa' \". " },
+          { tipo: "numero", valor: "25" },
+          { tipo: "texto", valor: " Imediatamente, diante deles, ele se levantou, tomou o leito e foi para casa, louvando a Deus. " },
+          { tipo: "numero", valor: "26" },
+          { tipo: "texto", valor: ' Todos ficaram fora de si, glorificavam a Deus e cheios de temor diziam: "Hoje vimos coisas maravilhosas!"' }
+        ],
+        palavraSalvacaoItalico: "— Palavra da Salvação.",
+        gloriaFinalNegrito: "— Glória a vós, Senhor."
+      }
     };
 
+    const dataHoje = new Date();
+    const dataCompletaSlide = formatarDataCompleta(dataHoje);
     const elementoDataSlide = document.getElementById("data-animada");
-    const destinoEvangelho = document.getElementById("conteudo-evangelho");
+    const destinoLiturgia = document.getElementById("conteudo-liturgia");
     const linkZap = document.getElementById("btn-compartilhar-zap");
+    const botoesAba = Array.from(document.querySelectorAll(".btn-aba"));
+
+    let abaAtivaAtual = "evangelho";
 
     elementoDataSlide.textContent = dataCompletaSlide;
     atualizarPercursoDataSlide();
     window.addEventListener("resize", atualizarPercursoDataSlide);
 
-    function renderizarEvangelho() {
-      destinoEvangelho.innerHTML = "";
+    function renderizarAba(chaveAba) {
+      const dados = dadosLiturgia[chaveAba] || dadosLiturgia.evangelho;
+      abaAtivaAtual = chaveAba;
 
-      const divTitulo = document.createElement("div");
-      divTitulo.className = "titulo-evangelho-destaque";
-      divTitulo.textContent = dadosEvangelho.tituloPrincipal;
-      destinoEvangelho.appendChild(divTitulo);
-
-      const pAleluia = document.createElement("p");
-      pAleluia.className = "linha-negrito";
-      pAleluia.textContent = dadosEvangelho.aleluiaNegrito;
-      destinoEvangelho.appendChild(pAleluia);
-
-      const pItalico = document.createElement("p");
-      pItalico.className = "linha-italico";
-      pItalico.textContent = dadosEvangelho.versoItalico;
-      destinoEvangelho.appendChild(pItalico);
-
-      const pProc = document.createElement("p");
-      pProc.className = "linha-proclamacao";
-      pProc.textContent = dadosEvangelho.proclamacao;
-      destinoEvangelho.appendChild(pProc);
-
-      const pGloriaInicio = document.createElement("p");
-      pGloriaInicio.className = "linha-negrito";
-      pGloriaInicio.textContent = dadosEvangelho.gloriaInicialNegrito;
-      destinoEvangelho.appendChild(pGloriaInicio);
-
-      const pCorpo = document.createElement("p");
-      pCorpo.className = "texto-corrido";
-
-      dadosEvangelho.segmentosTexto.forEach((seg) => {
-        if (seg.tipo === "numero") {
-          const spanNum = document.createElement("strong");
-          spanNum.className = "num-versiculo-negrito";
-          spanNum.textContent = seg.valor;
-          pCorpo.appendChild(spanNum);
-        } else {
-          pCorpo.appendChild(document.createTextNode(seg.valor));
-        }
+      botoesAba.forEach((btn) => {
+        const estaAtiva = btn.dataset.aba === chaveAba;
+        btn.classList.toggle("ativa", estaAtiva);
+        btn.setAttribute("aria-selected", String(estaAtiva));
       });
 
-      destinoEvangelho.appendChild(pCorpo);
+      destinoLiturgia.innerHTML = "";
+      destinoLiturgia.scrollTop = 0;
 
-      const pSalvacao = document.createElement("p");
-      pSalvacao.className = "linha-italico";
-      pSalvacao.textContent = dadosEvangelho.palavraSalvacaoItalico;
-      destinoEvangelho.appendChild(pSalvacao);
+      if (dados.tituloPrincipal) {
+        const divTitulo = document.createElement("div");
+        divTitulo.className = "titulo-evangelho-destaque";
+        divTitulo.textContent = dados.tituloPrincipal;
+        destinoLiturgia.appendChild(divTitulo);
+      }
 
-      const pGloriaFim = document.createElement("p");
-      pGloriaFim.className = "linha-negrito";
-      pGloriaFim.textContent = dadosEvangelho.gloriaFinalNegrito;
-      destinoEvangelho.appendChild(pGloriaFim);
+      if (dados.aleluiaNegrito) {
+        const pAleluia = document.createElement("p");
+        pAleluia.className = "linha-negrito";
+        pAleluia.textContent = dados.aleluiaNegrito;
+        destinoLiturgia.appendChild(pAleluia);
+      }
 
-      const corpoTextoZap = dadosEvangelho.segmentosTexto
+      if (dados.versoItalico) {
+        const pItalico = document.createElement("p");
+        pItalico.className = "linha-italico";
+        pItalico.textContent = dados.versoItalico;
+        destinoLiturgia.appendChild(pItalico);
+      }
+
+      if (dados.proclamacao) {
+        const pProc = document.createElement("p");
+        pProc.className = "linha-proclamacao";
+        pProc.textContent = dados.proclamacao;
+        destinoLiturgia.appendChild(pProc);
+      }
+
+      if (dados.gloriaInicialNegrito) {
+        const pGloriaInicio = document.createElement("p");
+        pGloriaInicio.className = "linha-negrito";
+        pGloriaInicio.textContent = dados.gloriaInicialNegrito;
+        destinoLiturgia.appendChild(pGloriaInicio);
+      }
+
+      if (Array.isArray(dados.segmentosTexto) && dados.segmentosTexto.length) {
+        const pCorpo = document.createElement("p");
+        pCorpo.className = "texto-corrido";
+
+        dados.segmentosTexto.forEach((seg) => {
+          if (seg.tipo === "numero") {
+            const spanNum = document.createElement("strong");
+            spanNum.className = "num-versiculo-negrito";
+            spanNum.textContent = seg.valor;
+            pCorpo.appendChild(spanNum);
+          } else {
+            pCorpo.appendChild(document.createTextNode(seg.valor));
+          }
+        });
+
+        destinoLiturgia.appendChild(pCorpo);
+      }
+
+      if (dados.palavraSalvacaoItalico) {
+        const pSalvacao = document.createElement("p");
+        pSalvacao.className = "linha-italico";
+        pSalvacao.textContent = dados.palavraSalvacaoItalico;
+        destinoLiturgia.appendChild(pSalvacao);
+      }
+
+      if (dados.gloriaFinalNegrito) {
+        const pGloriaFim = document.createElement("p");
+        pGloriaFim.className = "linha-negrito";
+        pGloriaFim.textContent = dados.gloriaFinalNegrito;
+        destinoLiturgia.appendChild(pGloriaFim);
+      }
+
+      const corpoTextoZap = (dados.segmentosTexto || [])
         .map((s) => s.valor)
         .join("")
         .replace(/\s{2,}/g, " ")
         .trim();
 
       const mensagemZap = [
-        dadosEvangelho.tituloPrincipal,
-        dadosEvangelho.aleluiaNegrito,
-        dadosEvangelho.versoItalico,
-        dadosEvangelho.proclamacao,
-        dadosEvangelho.gloriaInicialNegrito,
+        dados.tituloPrincipal,
+        dados.aleluiaNegrito,
+        dados.versoItalico,
+        dados.proclamacao,
+        dados.gloriaInicialNegrito,
         corpoTextoZap,
-        dadosEvangelho.palavraSalvacaoItalico,
-        dadosEvangelho.gloriaFinalNegrito
-      ].join("\n\n");
+        dados.palavraSalvacaoItalico,
+        dados.gloriaFinalNegrito
+      ]
+        .filter(Boolean)
+        .join("\n\n");
 
       linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemZap)}`;
     }
 
-    renderizarEvangelho();
+    botoesAba.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.aba !== abaAtivaAtual) {
+          renderizarAba(btn.dataset.aba);
+        }
+      });
+    });
+
+    renderizarAba(abaAtivaAtual);
   </script>
 </body>
 </html>
