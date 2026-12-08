@@ -19,8 +19,16 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
-      - name: Create minimal Android WebView project
+      - name: Accept all SDK licenses non-interactively
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          mkdir -p "$SDK_DIR/licenses"
+          yes | "$SDK_DIR"/cmdline-tools/*/bin/sdkmanager --sdk_root="$SDK_DIR" --licenses > /dev/null 2>&1 || true
+
+      - name: Create Android WebView project
         run: |
           mkdir -p android-app/app/src/main/java/com/marcosbraga/liturgia
           mkdir -p android-app/app/src/main/res/layout
@@ -189,7 +197,11 @@ jobs:
       - name: Build Debug APK
         run: |
           cd android-app
-          gradle assembleDebug --no-daemon
+          if [ ! -f "./gradlew" ]; then
+            gradle wrapper --gradle-version 8.5 --no-daemon
+          fi
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
