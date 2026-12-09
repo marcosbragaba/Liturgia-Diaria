@@ -247,7 +247,9 @@
       border-radius: 50%;
       background: #25d366;
       color: #ffffff;
+      border: none;
       text-decoration: none;
+      cursor: pointer;
       box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
       transition: transform 0.15s ease, background 0.15s ease;
     }
@@ -319,25 +321,25 @@
         <div class="corpo-evangelho" id="conteudo-evangelho" role="tabpanel"></div>
 
         <div class="rodape-quadro">
-          <a
+          <button
+            type="button"
             class="btn-zap"
             id="btn-compartilhar-zap"
-            href="https://api.whatsapp.com/send?text=Liturgia%20do%20Dia"
-            target="_blank"
-            rel="noopener"
-            aria-label="Compartilhar no WhatsApp"
-            title="Compartilhar no WhatsApp"
+            aria-label="Compartilhar quadro no WhatsApp"
+            title="Compartilhar quadro no WhatsApp"
           >
             <svg viewBox="0 0 32 32" aria-hidden="true">
               <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
             </svg>
-          </a>
+          </button>
         </div>
       </section>
     </div>
   </main>
 
   <script>
+    const LINK_APP = "https://marcosbragaba.github.io/Versiculo-do-Dia/";
+
     const fundosLocais = [
       "img/img 02.jpeg",
       "img/img 03.jpg",
@@ -358,6 +360,7 @@
     let camadaProxima = fundoB;
     let fundosDisponiveis = [];
     let indiceAtual = -1;
+    let imagemFundoAtual = "";
 
     function formatarUrlFundo(caminho) {
       return encodeURI(caminho);
@@ -405,7 +408,9 @@
     function aplicarFundoImediato(indice) {
       if (!fundosDisponiveis.length) return;
       indiceAtual = indice;
-      const urlCodificada = formatarUrlFundo(fundosDisponiveis[indice]);
+      const caminhoEscolhido = fundosDisponiveis[indice];
+      imagemFundoAtual = caminhoEscolhido;
+      const urlCodificada = formatarUrlFundo(caminhoEscolhido);
       camadaAtual.style.backgroundImage = `url("${urlCodificada}")`;
       camadaAtual.classList.add("ativa");
       camadaAtual.classList.remove("saindo");
@@ -414,11 +419,13 @@
     function trocarFundoComFade() {
       if (!fundosDisponiveis.length) return;
       const proximoIndice = sortearProximoIndice();
-      const urlProxima = formatarUrlFundo(fundosDisponiveis[proximoIndice]);
+      const caminhoProximo = fundosDisponiveis[proximoIndice];
+      const urlProxima = formatarUrlFundo(caminhoProximo);
 
       const imgPreload = new Image();
       imgPreload.onload = () => {
         indiceAtual = proximoIndice;
+        imagemFundoAtual = caminhoProximo;
         camadaProxima.style.backgroundImage = `url("${urlProxima}")`;
         camadaProxima.classList.remove("saindo");
         camadaProxima.classList.add("ativa");
@@ -537,7 +544,7 @@
     const elementoDataSlide = document.getElementById("data-animada");
     const barraAbas = document.getElementById("barra-abas");
     const destinoConteudo = document.getElementById("conteudo-evangelho");
-    const linkZap = document.getElementById("btn-compartilhar-zap");
+    const btnZap = document.getElementById("btn-compartilhar-zap");
     const botoesAba = Array.from(document.querySelectorAll(".aba-btn"));
 
     elementoDataSlide.textContent = dataCompletaSlide;
@@ -556,8 +563,8 @@
     let abasVisiveis = obterAbasDisponiveis();
     let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
 
-    function montarTextoWhatsApp(abaItem) {
-      if (!abaItem) return "Liturgia do Dia";
+    function extrairTextoPlano(abaItem) {
+      if (!abaItem) return "";
       const partes = [];
       if (abaItem.tituloPrincipal) partes.push(abaItem.tituloPrincipal);
 
@@ -574,7 +581,180 @@
         }
       });
 
-      return partes.join("\n\n") || "Liturgia do Dia";
+      return partes.join("\n\n");
+    }
+
+    function carregarImagemElemento(caminho) {
+      return new Promise((resolve) => {
+        if (!caminho) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = formatarUrlFundo(caminho);
+      });
+    }
+
+    function quebrarTextoEmLinhas(ctx, texto, larguraMax) {
+      const paragrafos = String(texto || "").split("\n");
+      const linhas = [];
+
+      paragrafos.forEach((paragrafo, idxParagrafo) => {
+        const palavras = paragrafo.trim().split(/\s+/).filter(Boolean);
+        if (!palavras.length) {
+          if (idxParagrafo < paragrafos.length - 1) linhas.push("");
+          return;
+        }
+
+        let linhaAtual = palavras[0];
+        for (let i = 1; i < palavras.length; i++) {
+          const teste = `${linhaAtual} ${palavras[i]}`;
+          if (ctx.measureText(teste).width <= larguraMax) {
+            linhaAtual = teste;
+          } else {
+            linhas.push(linhaAtual);
+            linhaAtual = palavras[i];
+          }
+        }
+        linhas.push(linhaAtual);
+
+        if (idxParagrafo < paragrafos.length - 1) {
+          linhas.push("");
+        }
+      });
+
+      return linhas;
+    }
+
+    async function gerarImagemQuadro(item) {
+      const largura = 1080;
+      const altura = 1350;
+      const canvas = document.createElement("canvas");
+      canvas.width = largura;
+      canvas.height = altura;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#24323d";
+      ctx.fillRect(0, 0, largura, altura);
+
+      const fundoEscolhido = imagemFundoAtual || fundosDisponiveis[0] || fundosLocais[0] || "";
+      const imgFundo = await carregarImagemElemento(fundoEscolhido);
+
+      if (imgFundo) {
+        const escala = Math.max(largura / imgFundo.width, altura / imgFundo.height);
+        const w = imgFundo.width * escala;
+        const h = imgFundo.height * escala;
+        const x = (largura - w) / 2;
+        const y = (altura - h) / 2;
+        ctx.drawImage(imgFundo, x, y, w, h);
+      }
+
+      ctx.fillStyle = "rgba(18, 29, 35, 0.48)";
+      ctx.fillRect(0, 0, largura, altura);
+
+      const margemX = 64;
+      const topoCard = 130;
+      const larguraCard = largura - margemX * 2;
+      const alturaCard = altura - topoCard - 110;
+      const raio = 36;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(margemX, topoCard, larguraCard, alturaCard, raio);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = "#f3f9f6";
+      ctx.font = "bold 28px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(dataCompletaSlide, largura / 2, 82);
+
+      let cursorY = topoCard + 68;
+      const padInterno = 48;
+      const larguraTexto = larguraCard - padInterno * 2;
+      const limiteInferiorTexto = topoCard + alturaCard - 74;
+
+      if (item && item.tituloPrincipal) {
+        ctx.fillStyle = "#194d42";
+        ctx.font = "bold 36px Arial, sans-serif";
+        ctx.textAlign = "center";
+        const linhasTitulo = quebrarTextoEmLinhas(ctx, item.tituloPrincipal, larguraTexto);
+        linhasTitulo.forEach((linha) => {
+          if (cursorY < limiteInferiorTexto) {
+            ctx.fillText(linha, largura / 2, cursorY);
+            cursorY += 44;
+          }
+        });
+        cursorY += 16;
+      }
+
+      ctx.textAlign = "left";
+      const textoCorpo = extrairTextoPlano(item)
+        .replace(item && item.tituloPrincipal ? item.tituloPrincipal : "", "")
+        .trim();
+
+      ctx.fillStyle = "#1b2830";
+      ctx.font = "30px Arial, sans-serif";
+      const linhasCorpo = quebrarTextoEmLinhas(ctx, textoCorpo, larguraTexto);
+
+      for (let i = 0; i < linhasCorpo.length; i++) {
+        const linha = linhasCorpo[i];
+        if (cursorY + 42 > limiteInferiorTexto) {
+          ctx.fillStyle = "#194d42";
+          ctx.font = "bold 28px Arial, sans-serif";
+          ctx.fillText("... leia completo no link abaixo", margemX + padInterno, limiteInferiorTexto - 6);
+          break;
+        }
+        if (linha === "") {
+          cursorY += 18;
+        } else {
+          ctx.fillText(linha, margemX + padInterno, cursorY);
+          cursorY += 42;
+        }
+      }
+
+      ctx.fillStyle = "#1f5c50";
+      ctx.font = "bold 25px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(LINK_APP, largura / 2, topoCard + alturaCard - 28);
+
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          if (!blob) return resolve(null);
+          resolve(new File([blob], "liturgia-do-dia.png", { type: "image/png" }));
+        }, "image/png");
+      });
+    }
+
+    async function compartilharQuadroAtual() {
+      const item = abaAtiva ? conteudosAbas[abaAtiva] : null;
+      const tituloCard = item && item.tituloPrincipal ? item.tituloPrincipal : "Liturgia do Dia";
+
+      try {
+        const arquivoQuadro = await gerarImagemQuadro(item);
+        if (
+          arquivoQuadro &&
+          navigator.share &&
+          (!navigator.canShare || navigator.canShare({ files: [arquivoQuadro] }))
+        ) {
+          await navigator.share({
+            title: tituloCard,
+            text: `${tituloCard} — ${LINK_APP}`,
+            url: LINK_APP,
+            files: [arquivoQuadro]
+          });
+          return;
+        }
+      } catch (erro) {
+        if (erro && erro.name === "AbortError") {
+          return;
+        }
+      }
+
+      const textoFallback = `${dataCompletaSlide}\n\n${tituloCard}\n\n${LINK_APP}`;
+      const urlWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoFallback)}`;
+      window.open(urlWhatsApp, "_blank", "noopener");
     }
 
     function sincronizarVisibilidadeAbas() {
@@ -606,7 +786,6 @@
 
       if (!abaAtiva) {
         destinoConteudo.innerHTML = '<p class="aviso-aba-vazia">Nenhum conteúdo disponível no momento.</p>';
-        linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent("Liturgia do Dia")}`;
         return;
       }
 
@@ -669,9 +848,6 @@
           destinoConteudo.appendChild(pCorpo);
         }
       });
-
-      const mensagemZap = montarTextoWhatsApp(item);
-      linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemZap)}`;
     }
 
     botoesAba.forEach((btn) => {
@@ -679,6 +855,8 @@
         renderizarAba(btn.dataset.aba);
       });
     });
+
+    btnZap.addEventListener("click", compartilharQuadroAtual);
 
     renderizarAba(abaAtiva);
   </script>
