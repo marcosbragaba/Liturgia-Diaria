@@ -138,7 +138,7 @@
 
     .barra-abas {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(var(--total-abas, 3), 1fr);
       gap: 5px;
       background: rgba(31, 92, 80, 0.14);
       padding: 4px;
@@ -152,7 +152,7 @@
       background: transparent;
       color: #1d423a;
       font-family: Arial, sans-serif;
-      font-size: clamp(0.76rem, 2.15vw, 0.9rem);
+      font-size: clamp(0.78rem, 2.25vw, 0.92rem);
       font-weight: bold;
       padding: 8px 4px;
       border-radius: 9px;
@@ -281,13 +281,13 @@
       </div>
 
       <section class="quadro-evangelho" id="quadro-evangelho">
-        <nav class="barra-abas" role="tablist" aria-label="Leituras do Dia">
+        <nav class="barra-abas" id="barra-abas" role="tablist" aria-label="Leituras do Dia">
           <button
             type="button"
-            class="aba-btn ativa"
+            class="aba-btn"
             id="aba-1-leitura"
             role="tab"
-            aria-selected="true"
+            aria-selected="false"
             data-aba="primeiraLeitura"
           >1ª Leitura</button>
           <button
@@ -467,29 +467,26 @@
 
     const conteudosAbas = {
       primeiraLeitura: {
-        tituloPrincipal: "Primeira Leitura (Gn 3,9-15.20)",
-        vazioMsg: "Conteúdo da 1ª Leitura ainda não adicionado.",
+        tituloPrincipal: "Primeira Leitura (Is 40,25-31)",
         blocos: [
-          { tipo: "proclamacao", texto: "Leitura do Livro do Gênesis." },
+          { tipo: "proclamacao", texto: "Leitura do Livro do Profeta Isaías." },
           {
             tipo: "versiculos",
             segmentos: [
-              { tipo: "numero", valor: "9" },
-              { tipo: "texto", valor: ' O Senhor Deus chamou Adão, dizendo: "Onde estás?" ' },
-              { tipo: "numero", valor: "10" },
-              { tipo: "texto", valor: ' E ele respondeu: "Ouvi tua voz no jardim, e fiquei com medo porque estava nu; e me escondi". ' },
-              { tipo: "numero", valor: "11" },
-              { tipo: "texto", valor: ' Disse-lhe o Senhor Deus: "E quem te disse que estavas nu? Então comeste da árvore, de cujo fruto te proibi comer?" ' },
-              { tipo: "numero", valor: "12" },
-              { tipo: "texto", valor: ' Adão disse: "A mulher que tu me deste por companheira, foi ela que me deu do fruto da árvore, e eu comi". ' },
-              { tipo: "numero", valor: "13" },
-              { tipo: "texto", valor: ' Disse o Senhor Deus à mulher: "Por que fizeste isso?" E a mulher respondeu: "A serpente enganou-me e eu comi". ' },
-              { tipo: "numero", valor: "14" },
-              { tipo: "texto", valor: ' Então o Senhor Deus disse à serpente: "Porque fizeste isso, serás maldita entre todos os animais domésticos e todos os animais selvagens! Rastejarás sobre o ventre e comerás pó todos os dias da tua vida! ' },
-              { tipo: "numero", valor: "15" },
-              { tipo: "texto", valor: ' Porei inimizade entre ti e a mulher, entre a tua descendência e a dela. Esta te ferirá a cabeça e tu lhe ferirás o calcanhar". ' },
-              { tipo: "numero", valor: "20" },
-              { tipo: "texto", valor: ' E Adão chamou à sua mulher "Eva", porque ela é a mãe de todos os viventes.' }
+              { tipo: "numero", valor: "25" },
+              { tipo: "texto", valor: ' "Com quem haveis de me comparar, e a quem seria eu igual?" - fala o Santo. ' },
+              { tipo: "numero", valor: "26" },
+              { tipo: "texto", valor: " Levantai os olhos para o alto e vede: Quem criou tudo isto? - Aquele que expressa em números o exército das estrelas e a cada uma chama pelo nome: tal é a grandeza e força e poder de Deus que nenhuma delas falta à chamada. " },
+              { tipo: "numero", valor: "27" },
+              { tipo: "texto", valor: ' Então, por que dizes, Jacó, e por que falas, Israel: "Minha vida ocultou-se da vista do Senhor e meu julgamento escapa ao do meu Deus?" ' },
+              { tipo: "numero", valor: "28" },
+              { tipo: "texto", valor: " Acaso ignoras, ou não ouviste? O Senhor é o Deus eterno que criou os confins da terra; ele não falha nem se cansa, insondável é sua sabedoria; " },
+              { tipo: "numero", valor: "29" },
+              { tipo: "texto", valor: " ele dá coragem ao desvalido e aumenta o vigor do mais fraco. " },
+              { tipo: "numero", valor: "30" },
+              { tipo: "texto", valor: " Cansam-se as crianças e param, os jovens tropeçam e caem, " },
+              { tipo: "numero", valor: "31" },
+              { tipo: "texto", valor: " mas os que esperam no Senhor renovam suas forças, criam asas como as águias, correm sem se cansar, caminham sem parar." }
             ]
           },
           { tipo: "negrito", texto: "- Palavra do Senhor." },
@@ -497,79 +494,36 @@
         ]
       },
       salmo: {
-        tituloPrincipal: "Responsório Sl 97(98),1.2-3ab.3cd-4 (R. 1a)",
-        vazioMsg: "Conteúdo do Salmo ainda não adicionado.",
+        tituloPrincipal: "Responsório Sl 102(103),1-2.3-4.8.10 (R. 1a)",
         blocos: [
-          { tipo: "negrito", texto: "- Cantai ao Senhor Deus um canto novo, porque ele fez prodígios!" },
-          { tipo: "negrito", texto: "- Cantai ao Senhor Deus um canto novo, porque ele fez prodígios!" },
-          { tipo: "texto", texto: "- Cantai ao Senhor Deus um canto novo, porque ele fez prodígios! Sua mão e o seu braço forte e santo alcançaram-lhe a vitória." },
-          { tipo: "texto", texto: "- O Senhor fez conhecer a salvação, e às nações, sua justiça; recordou o seu amor sempre fiel pela casa de Israel." },
-          { tipo: "texto", texto: "- Os confins do universo contemplaram a salvação do nosso Deus. Aclamai o Senhor Deus, ó terra inteira, alegrai-vos e exultai!" }
+          { tipo: "negrito", texto: "- Bendize, ó minha alma ao Senhor." },
+          { tipo: "negrito", texto: "- Bendize, ó minha alma ao Senhor." },
+          { tipo: "texto", texto: "- Bendize, ó minha alma, ao Senhor, e todo o meu ser, seu santo nome! Bendize, ó minha alma, ao Senhor, não te esqueças de nenhum de seus favores!" },
+          { tipo: "texto", texto: "- Pois ele te perdoa toda culpa, e cura toda a tua enfermidade; da sepultura ele salva a tua vida e te cerca de carinho e compaixão;" },
+          { tipo: "texto", texto: "- O Senhor é indulgente, é favorável, é paciente, é bondoso e compassivo. Não nos trata como exigem nossas faltas, nem nos pune em proporção às nossas culpas." }
         ]
       },
       segundaLeitura: {
-        tituloPrincipal: "Segunda Leitura (Ef 1,3-6.11-12)",
-        vazioMsg: "Conteúdo da 2ª Leitura ainda não adicionado.",
-        blocos: [
-          { tipo: "proclamacao", texto: "Leitura da Carta de São Paulo aos Efésios." },
-          {
-            tipo: "versiculos",
-            segmentos: [
-              { tipo: "numero", valor: "3" },
-              { tipo: "texto", valor: " Bendito seja Deus, Pai de nosso Senhor Jesus Cristo. Ele nos abençoou com toda a bênção do seu Espírito em virtude de nossa união com Cristo, no céu. " },
-              { tipo: "numero", valor: "4" },
-              { tipo: "texto", valor: " Em Cristo, ele nos escolheu, antes da fundação do mundo, para que sejamos santos e irrepreensíveis sob o seu olhar, no amor. " },
-              { tipo: "numero", valor: "5" },
-              { tipo: "texto", valor: " Ele nos predestinou para sermos seus filhos adotivos por intermédio de Jesus Cristo, conforme a decisão da sua vontade, " },
-              { tipo: "numero", valor: "6" },
-              { tipo: "texto", valor: " para o louvor da sua glória e da graça com que ele nos cumulou no seu Bem-amado. " },
-              { tipo: "numero", valor: "11" },
-              { tipo: "texto", valor: " Nele também nós recebemos a nossa parte. Segundo o projeto daquele que conduz tudo conforme a decisão de sua vontade, nós fomos predestinados " },
-              { tipo: "numero", valor: "12" },
-              { tipo: "texto", valor: " a sermos, para o louvor de sua glória, os que de antemão colocaram a sua esperança em Cristo." }
-            ]
-          },
-          { tipo: "negrito", texto: "- Palavra do Senhor." },
-          { tipo: "negrito", texto: "- Graças a Deus." }
-        ]
+        tituloPrincipal: "",
+        blocos: []
       },
       evangelho: {
-        tituloPrincipal: "Evangelho (Lc 1,26-38)",
+        tituloPrincipal: "Evangelho (Mt 11,28-30)",
         blocos: [
           { tipo: "negrito", texto: "- Aleluia, Aleluia, Aleluia." },
-          { tipo: "italico", texto: "- Maria, alegra-te, ó cheia de graça, o Senhor é contigo!" },
-          { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Lucas." },
+          { tipo: "italico", texto: "- Eis que o Senhor há de vir, a fim de salvar o seu povo; felizes são todos aqueles que estão prontos para ir-lhe ao encontro." },
+          { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Mateus." },
           { tipo: "negrito", texto: "- Glória a vós, Senhor." },
           {
             tipo: "versiculos",
             segmentos: [
-              { tipo: "texto", valor: "Naquele tempo, " },
-              { tipo: "numero", valor: "26" },
-              { tipo: "texto", valor: " no sexto mês, o anjo Gabriel foi enviado por Deus a uma cidade da Galileia, chamada Nazaré, " },
-              { tipo: "numero", valor: "27" },
-              { tipo: "texto", valor: " a uma virgem, prometida em casamento a um homem chamado José. Ele era descendente de Davi e o nome da Virgem era Maria. " },
+              { tipo: "texto", valor: "Naquele tempo, tomou Jesus a palavra e disse: " },
               { tipo: "numero", valor: "28" },
-              { tipo: "texto", valor: ' O anjo entrou onde ela estava e disse: "Alegra-te, cheia de graça, o Senhor está contigo!" ' },
+              { tipo: "texto", valor: ' "Vinde a mim todos vós que estais cansados e fatigados sob o peso dos vossos fardos, e eu vos darei descanso. ' },
               { tipo: "numero", valor: "29" },
-              { tipo: "texto", valor: " Maria ficou perturbada com estas palavras e começou a pensar qual seria o significado da saudação. " },
+              { tipo: "texto", valor: " Tomai sobre vós o meu jugo e aprendei de mim, porque sou manso e humilde de coração, e vós encontrareis descanso. " },
               { tipo: "numero", valor: "30" },
-              { tipo: "texto", valor: ' O anjo, então, disse-lhe: "Não tenhas medo, Maria, porque encontraste graça diante de Deus. ' },
-              { tipo: "numero", valor: "31" },
-              { tipo: "texto", valor: " Eis que conceberás e darás à luz um filho, a quem porás o nome de Jesus. " },
-              { tipo: "numero", valor: "32" },
-              { tipo: "texto", valor: " Ele será grande, será chamado Filho do Altíssimo, e o Senhor Deus lhe dará o trono de seu pai Davi. " },
-              { tipo: "numero", valor: "33" },
-              { tipo: "texto", valor: ' Ele reinará para sempre sobre os descendentes de Jacó, e o seu reino não terá fim". ' },
-              { tipo: "numero", valor: "34" },
-              { tipo: "texto", valor: ' Maria perguntou ao anjo: "Como acontecerá isso, se eu não conheço homem algum?" ' },
-              { tipo: "numero", valor: "35" },
-              { tipo: "texto", valor: ' O anjo respondeu: "O Espírito virá sobre ti, e o poder do Altíssimo te cobrirá com sua sombra. Por isso, o menino que vai nascer será chamado Santo, Filho de Deus. ' },
-              { tipo: "numero", valor: "36" },
-              { tipo: "texto", valor: " Também Isabel, tua parenta, concebeu um filho na velhice. Este já é o sexto mês daquela que era considerada estéril, " },
-              { tipo: "numero", valor: "37" },
-              { tipo: "texto", valor: ' porque para Deus nada é impossível". ' },
-              { tipo: "numero", valor: "38" },
-              { tipo: "texto", valor: ' Maria, então, disse: "Eis aqui a serva do Senhor; faça-se em mim segundo a tua palavra!" E o anjo retirou-se.' }
+              { tipo: "texto", valor: ' Pois o meu jugo é suave e o meu fardo é leve".' }
             ]
           },
           { tipo: "italico", texto: "— Palavra da Salvação." },
@@ -581,6 +535,7 @@
     const dataHoje = new Date();
     const dataCompletaSlide = formatarDataCompleta(dataHoje);
     const elementoDataSlide = document.getElementById("data-animada");
+    const barraAbas = document.getElementById("barra-abas");
     const destinoConteudo = document.getElementById("conteudo-evangelho");
     const linkZap = document.getElementById("btn-compartilhar-zap");
     const botoesAba = Array.from(document.querySelectorAll(".aba-btn"));
@@ -589,11 +544,22 @@
     atualizarPercursoDataSlide();
     window.addEventListener("resize", atualizarPercursoDataSlide);
 
-    let abaAtiva = "primeiraLeitura";
+    function abaTemConteudo(chaveAba) {
+      const item = conteudosAbas[chaveAba];
+      return Boolean(item && Array.isArray(item.blocos) && item.blocos.length > 0);
+    }
+
+    function obterAbasDisponiveis() {
+      return botoesAba.filter((btn) => abaTemConteudo(btn.dataset.aba));
+    }
+
+    let abasVisiveis = obterAbasDisponiveis();
+    let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
 
     function montarTextoWhatsApp(abaItem) {
       if (!abaItem) return "Liturgia do Dia";
-      const partes = [abaItem.tituloPrincipal];
+      const partes = [];
+      if (abaItem.tituloPrincipal) partes.push(abaItem.tituloPrincipal);
 
       (abaItem.blocos || []).forEach((bloco) => {
         if (bloco.tipo === "versiculos") {
@@ -608,15 +574,48 @@
         }
       });
 
-      return partes.join("\n\n");
+      return partes.join("\n\n") || "Liturgia do Dia";
+    }
+
+    function sincronizarVisibilidadeAbas() {
+      abasVisiveis = obterAbasDisponiveis();
+
+      botoesAba.forEach((btn) => {
+        const disponivel = abaTemConteudo(btn.dataset.aba);
+        btn.style.display = disponivel ? "" : "none";
+        btn.hidden = !disponivel;
+      });
+
+      if (!abasVisiveis.length) {
+        barraAbas.style.display = "none";
+        abaAtiva = null;
+        return;
+      }
+
+      barraAbas.style.display = "";
+      barraAbas.style.setProperty("--total-abas", String(abasVisiveis.length));
+
+      const ativaAindaExiste = abasVisiveis.some((btn) => btn.dataset.aba === abaAtiva);
+      if (!ativaAindaExiste) {
+        abaAtiva = abasVisiveis[0].dataset.aba;
+      }
     }
 
     function renderizarAba(chaveAba) {
-      abaAtiva = chaveAba;
-      const item = conteudosAbas[chaveAba] || conteudosAbas.primeiraLeitura;
+      sincronizarVisibilidadeAbas();
 
-      botoesAba.forEach((btn) => {
-        const selecionada = btn.dataset.aba === chaveAba;
+      if (!abaAtiva) {
+        destinoConteudo.innerHTML = '<p class="aviso-aba-vazia">Nenhum conteúdo disponível no momento.</p>';
+        linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent("Liturgia do Dia")}`;
+        return;
+      }
+
+      const chaveFinal = abaTemConteudo(chaveAba) ? chaveAba : abaAtiva;
+      abaAtiva = chaveFinal;
+      const item = conteudosAbas[chaveFinal];
+
+      abasVisiveis.forEach((btn) => {
+        const selecionada = btn.dataset.aba === chaveFinal;
         btn.classList.toggle("ativa", selecionada);
         btn.setAttribute("aria-selected", selecionada ? "true" : "false");
       });
@@ -624,57 +623,52 @@
       destinoConteudo.innerHTML = "";
       destinoConteudo.scrollTop = 0;
 
-      const divTitulo = document.createElement("div");
-      divTitulo.className = "titulo-evangelho-destaque";
-      divTitulo.textContent = item.tituloPrincipal;
-      destinoConteudo.appendChild(divTitulo);
-
-      if (!item.blocos || !item.blocos.length) {
-        const pVazio = document.createElement("p");
-        pVazio.className = "aviso-aba-vazia";
-        pVazio.textContent = item.vazioMsg || "Conteúdo em breve.";
-        destinoConteudo.appendChild(pVazio);
-      } else {
-        item.blocos.forEach((bloco) => {
-          if (bloco.tipo === "negrito") {
-            const p = document.createElement("p");
-            p.className = "linha-negrito";
-            p.textContent = bloco.texto;
-            destinoConteudo.appendChild(p);
-          } else if (bloco.tipo === "italico") {
-            const p = document.createElement("p");
-            p.className = "linha-italico";
-            p.textContent = bloco.texto;
-            destinoConteudo.appendChild(p);
-          } else if (bloco.tipo === "proclamacao") {
-            const p = document.createElement("p");
-            p.className = "linha-proclamacao";
-            p.textContent = bloco.texto;
-            destinoConteudo.appendChild(p);
-          } else if (bloco.tipo === "texto") {
-            const p = document.createElement("p");
-            p.className = "texto-corrido";
-            p.textContent = bloco.texto;
-            destinoConteudo.appendChild(p);
-          } else if (bloco.tipo === "versiculos") {
-            const pCorpo = document.createElement("p");
-            pCorpo.className = "texto-corrido";
-
-            (bloco.segmentos || []).forEach((seg) => {
-              if (seg.tipo === "numero") {
-                const spanNum = document.createElement("strong");
-                spanNum.className = "num-versiculo-negrito";
-                spanNum.textContent = seg.valor;
-                pCorpo.appendChild(spanNum);
-              } else {
-                pCorpo.appendChild(document.createTextNode(seg.valor));
-              }
-            });
-
-            destinoConteudo.appendChild(pCorpo);
-          }
-        });
+      if (item.tituloPrincipal) {
+        const divTitulo = document.createElement("div");
+        divTitulo.className = "titulo-evangelho-destaque";
+        divTitulo.textContent = item.tituloPrincipal;
+        destinoConteudo.appendChild(divTitulo);
       }
+
+      (item.blocos || []).forEach((bloco) => {
+        if (bloco.tipo === "negrito") {
+          const p = document.createElement("p");
+          p.className = "linha-negrito";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "italico") {
+          const p = document.createElement("p");
+          p.className = "linha-italico";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "proclamacao") {
+          const p = document.createElement("p");
+          p.className = "linha-proclamacao";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "texto") {
+          const p = document.createElement("p");
+          p.className = "texto-corrido";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "versiculos") {
+          const pCorpo = document.createElement("p");
+          pCorpo.className = "texto-corrido";
+
+          (bloco.segmentos || []).forEach((seg) => {
+            if (seg.tipo === "numero") {
+              const spanNum = document.createElement("strong");
+              spanNum.className = "num-versiculo-negrito";
+              spanNum.textContent = seg.valor;
+              pCorpo.appendChild(spanNum);
+            } else {
+              pCorpo.appendChild(document.createTextNode(seg.valor));
+            }
+          });
+
+          destinoConteudo.appendChild(pCorpo);
+        }
+      });
 
       const mensagemZap = montarTextoWhatsApp(item);
       linkZap.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensagemZap)}`;
