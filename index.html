@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Liturgia e Evangelho do Dia</title>
+  <title>Liturgia Diária</title>
   <style>
     * {
       box-sizing: border-box;
@@ -729,7 +729,7 @@
 
     async function compartilharQuadroAtual() {
       const item = abaAtiva ? conteudosAbas[abaAtiva] : null;
-      const tituloCard = item && item.tituloPrincipal ? item.tituloPrincipal : "Liturgia do Dia";
+      const tituloCard = item && item.tituloPrincipal ? item.tituloPrincipal : "Liturgia Diária";
 
       try {
         const arquivoQuadro = await gerarImagemQuadro(item);
