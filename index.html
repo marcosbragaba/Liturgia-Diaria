@@ -572,6 +572,18 @@
     let abasVisiveis = obterAbasDisponiveis();
     let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
 
+    function truncarEvangelhoAteGloria(blocos) {
+      const resultado = [];
+      for (const bloco of blocos || []) {
+        const textoBloco = bloco.texto || "";
+        resultado.push(bloco);
+        if (/[—\-]\s*Glória a vós,?\s*Senhor\.?$/i.test(textoBloco.trim())) {
+          break;
+        }
+      }
+      return resultado;
+    }
+
     function extrairTextoPlano(abaItem) {
       if (!abaItem) return "";
       const partes = [];
@@ -818,7 +830,12 @@
         destinoConteudo.appendChild(divTitulo);
       }
 
-      (item.blocos || []).forEach((bloco) => {
+      const blocosRender =
+        chaveFinal === "evangelho"
+          ? truncarEvangelhoAteGloria(item.blocos || [])
+          : (item.blocos || []);
+
+      blocosRender.forEach((bloco) => {
         if (bloco.tipo === "negrito") {
           const p = document.createElement("p");
           p.className = "linha-negrito";
@@ -859,6 +876,32 @@
       });
     }
 
+    async function carregarLiturgiaAutomatica() {
+      try {
+        const resposta = await fetch(`./liturgia-diaria.json?v=${Date.now()}`, {
+          cache: "no-store"
+        });
+        if (!resposta.ok) return;
+
+        const dados = await resposta.json();
+        ["primeiraLeitura", "salmo", "segundaLeitura", "evangelho"].forEach((chave) => {
+          if (dados[chave] && Array.isArray(dados[chave].blocos)) {
+            conteudosAbas[chave] = {
+              tituloPrincipal: dados[chave].tituloPrincipal || "",
+              blocos:
+                chave === "evangelho"
+                  ? truncarEvangelhoAteGloria(dados[chave].blocos)
+                  : dados[chave].blocos
+            };
+          }
+        });
+
+        renderizarAba(abaAtiva);
+      } catch (erro) {
+        console.warn("Usando liturgia embutida no index.html:", erro);
+      }
+    }
+
     botoesAba.forEach((btn) => {
       btn.addEventListener("click", () => {
         renderizarAba(btn.dataset.aba);
@@ -867,32 +910,8 @@
 
     btnZap.addEventListener("click", compartilharQuadroAtual);
 
-async function carregarLiturgiaAutomatica() {
-  try {
-    const resposta = await fetch(`./liturgia-diaria.json?v=${Date.now()}`, {
-      cache: "no-store"
-    });
-    if (!resposta.ok) return;
-
-    const dados = await resposta.json();
-    ["primeiraLeitura", "salmo", "segundaLeitura", "evangelho"].forEach((chave) => {
-      if (dados[chave] && Array.isArray(dados[chave].blocos)) {
-        conteudosAbas[chave] = {
-          tituloPrincipal: dados[chave].tituloPrincipal || "",
-          blocos: dados[chave].blocos
-        };
-      }
-    });
-
     renderizarAba(abaAtiva);
-  } catch (erro) {
-    console.warn("Usando liturgia embutida no index.html:", erro);
-  }
-}
-
-carregarLiturgiaAutomatica();
-
-    renderizarAba(abaAtiva);
+    carregarLiturgiaAutomatica();
   </script>
 </body>
 </html>
