@@ -1,0 +1,109 @@
+{
+  "dataAtualizacao": "2026-12-10",
+  "primeiraLeitura": {
+    "tituloPrincipal": "Primeira Leitura",
+    "blocos": [
+      {
+        "tipo": "proclamacao",
+        "texto": "Leitura do Livro do Profeta Isaías."
+      },
+      {
+        "tipo": "texto",
+        "texto": "13 Eu sou o Senhor, teu Deus, que te tomo pela mão e te digo: \"Não temas; eu te ajudarei\". 14 Não tenhas medo, Jacó, pobre verme, não temais, homens de Israel. Eu vos ajudarei, diz o Senhor e Salvador, o Santo de Israel. 15 Eis que te transformei num carro novo de triturar, guarnecido de dentes de serra. Hás de triturar e despedaçar os montes, e reduzirás as colinas a poeira. 16 Ao expô-los ao vento, o vento os levará e o temporal os dispersará; exultarás no Senhor e te alegrarás no Santo de Israel. 17 Pobres e necessitados procuram água, mas não há, estão com a língua seca de sede. Eu, o Senhor, os atenderei, eu, Deus de Israel, não os abandonarei. 18 Farei nascer rios nas colinas escalvadas e fontes no meio dos vales; transformarei o deserto em lagos e a terra seca em nascentes d'água. 19 Plantarei no deserto o cedro, a acácia e a murta e a oliveira; crescerão no ermo o pinheiro, o olmo e o cipreste juntamente, 20 para que os homens vejam e saibam, considerem e compreendam que a mão do Senhor fez essas"
+      },
+      {
+        "tipo": "negrito",
+        "texto": "- Palavra do Senhor."
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Graças a Deus."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Responsório Sl 144(145),1.9.10-11.12-13ab (R. 8)"
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Misericórdia e piedade é o Senhor! Ele é amor, é paciência, é compaixão."
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Misericórdia e piedade é o Senhor! Ele é amor, é paciência, é compaixão."
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Ó meu Deus, quero exaltar-os, ó meu Rei, e bendizer o vosso nome pelos séculos. O Senhor é muito bom para com todos, sua ternura abraça toda criatura."
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Que vossas obras, ó Senhor, vos glorifiquem, e os vossos santos com louvores vos bendigam! Narrem a glória e o esplendor do vosso reino e saibam proclamar vosso poder!"
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Para espalhar vossos prodígios entre os homens e o fulgor de vosso reino esplendoroso. O vosso reino é um reino para sempre, vosso poder, de geração em geração."
+      }
+    ]
+  },
+  "salmo": {
+    "tituloPrincipal": "",
+    "blocos": []
+  },
+  "segundaLeitura": {
+    "tituloPrincipal": "",
+    "blocos": []
+  },
+  "evangelho": {
+    "tituloPrincipal": "Evangelho",
+    "blocos": [
+      {
+        "tipo": "texto",
+        "texto": "- Aleluia, Aleluia, Aleluia."
+      },
+      {
+        "tipo": "texto",
+        "texto": "- Que os céus, lá do alto, derramem o orvalho, que chova das nuvens o Justo esperado, que a terra se abra e germine o Senhor!"
+      },
+      {
+        "tipo": "negrito",
+        "texto": "- Glória a vós, Senhor."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Naquele tempo, disse Jesus à multidão: 11 Em verdade eu vos digo, de todos os homens que já nasceram, nenhum é maior do que João Batista. No entanto, o menor no Reino dos Céus é maior do que ele. 12 Desde os dias de João Batista até agora, o Reino dos Céus sofre violência, e são os violentos que o conquistam. 13 Com efeito, todos os profetas e a Lei profetizaram até João. 14 E se quereis aceitar, ele é o Elias que há de vir. 15 Quem tem ouvidos, ouça\"."
+      },
+      {
+        "tipo": "negrito",
+        "texto": "— Palavra da Salvação."
+      },
+      {
+        "tipo": "negrito",
+        "texto": "— Glória a vós, Senhor."
+      },
+      {
+        "tipo": "texto",
+        "texto": "Conferência Nacional dos Bispos do Brasil © Todos os direitos reservados."
+      },
+      {
+        "tipo": "texto",
+        "texto": "R$ 11,63"
+      },
+      {
+        "tipo": "texto",
+        "texto": "R$ 11,12"
+      },
+      {
+        "tipo": "texto",
+        "texto": "R$ 79,90"
+      },
+      {
+        "tipo": "texto",
+        "texto": "R$ 5,56"
+      },
+      {
+        "tipo": "texto",
+        "texto": "R$ 39,92"
+      }
+    ]
+  }
+}
