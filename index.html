@@ -495,7 +495,7 @@
               { tipo: "numero", valor: "19 " },
               { tipo: "texto", valor: "Plantarei no deserto o cedro, a acácia e a murta e a oliveira; crescerão no ermo o pinheiro, o olmo e o cipreste juntamente, " },
               { tipo: "numero", valor: "20 " },
-              { tipo: "texto", valor: "para que os homens vejam e saibam, considerem e compreendam que a mão do Senhor fez essas" }
+              { tipo: "texto", valor: "para que os homens vejam e saibam, considerem e compreendam que a mão do Senhor fez essas maravilhas e que o Santo de Israel as criou." }
             ]
           },
           { tipo: "negrito", texto: "- Palavra do Senhor." },
@@ -536,10 +536,10 @@
               { tipo: "numero", valor: "14 " },
               { tipo: "texto", valor: "E se quereis aceitar, ele é o Elias que há de vir. " },
               { tipo: "numero", valor: "15 " },
-              { tipo: "texto", valor: 'Quem tem ouvidos, ouça".' }
+              { tipo: "texto", valor: "Quem tem ouvidos, ouça." }
             ]
           },
-          { tipo: "italico", texto: "— Palavra da Salvação." },
+          { tipo: "negrito", texto: "— Palavra da Salvação." },
           { tipo: "negrito", texto: "— Glória a vós, Senhor." }
         ]
       }
@@ -568,18 +568,6 @@
 
     let abasVisiveis = obterAbasDisponiveis();
     let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
-
-    function truncarEvangelhoAteGloria(blocos) {
-      const resultado = [];
-      for (const bloco of blocos || []) {
-        const textoBloco = bloco.texto || "";
-        resultado.push(bloco);
-        if (/[—\-]\s*Glória a vós,?\s*Senhor\.?$/i.test(textoBloco.trim())) {
-          break;
-        }
-      }
-      return resultado;
-    }
 
     function extrairTextoPlano(abaItem) {
       if (!abaItem) return "";
@@ -827,12 +815,7 @@
         destinoConteudo.appendChild(divTitulo);
       }
 
-      const blocosRender =
-        chaveFinal === "evangelho"
-          ? truncarEvangelhoAteGloria(item.blocos || [])
-          : (item.blocos || []);
-
-      blocosRender.forEach((bloco) => {
+      (item.blocos || []).forEach((bloco) => {
         if (bloco.tipo === "negrito") {
           const p = document.createElement("p");
           p.className = "linha-negrito";
