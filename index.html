@@ -867,6 +867,31 @@
 
     btnZap.addEventListener("click", compartilharQuadroAtual);
 
+async function carregarLiturgiaAutomatica() {
+  try {
+    const resposta = await fetch(`./liturgia-diaria.json?v=${Date.now()}`, {
+      cache: "no-store"
+    });
+    if (!resposta.ok) return;
+
+    const dados = await resposta.json();
+    ["primeiraLeitura", "salmo", "segundaLeitura", "evangelho"].forEach((chave) => {
+      if (dados[chave] && Array.isArray(dados[chave].blocos)) {
+        conteudosAbas[chave] = {
+          tituloPrincipal: dados[chave].tituloPrincipal || "",
+          blocos: dados[chave].blocos
+        };
+      }
+    });
+
+    renderizarAba(abaAtiva);
+  } catch (erro) {
+    console.warn("Usando liturgia embutida no index.html:", erro);
+  }
+}
+
+carregarLiturgiaAutomatica();
+
     renderizarAba(abaAtiva);
   </script>
 </body>
