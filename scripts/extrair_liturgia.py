@@ -32,8 +32,21 @@ def extrair_html(url: str) -> BeautifulSoup | None:
         return None
 
 
-def parsear_blocos_texto(paragrafos: list[str], titulo_padrao: str) -> dict:
+def limitar_evangelho_ate_gloria(linhas: list[str]) -> list[str]:
+    cortadas = []
+    for linha in linhas:
+        normalizada = limpar_texto(linha)
+        cortadas.append(normalizada)
+        if re.search(r"[—\-]\s*Glória a vós,?\s*Senhor\.?$", normalizada, flags=re.IGNORECASE):
+            break
+    return cortadas
+
+
+def parsear_blocos_texto(paragrafos: list[str], titulo_padrao: str, secao: str = "") -> dict:
     limpos = [limpar_texto(p) for p in paragrafos if limpar_texto(p)]
+    if secao == "evangelho":
+        limpos = limitar_evangelho_ate_gloria(limpos)
+
     if not limpos:
         return montar_secao_vazia()
 
@@ -70,7 +83,6 @@ def extrair_liturgia_dia(data_local: datetime) -> dict:
     soup = extrair_html(url_cn)
 
     if soup:
-        # Tenta localizar abas ou seções litúrgicas no HTML
         candidatos = soup.select(
             ".entry-content p, .liturgia-conteudo p, article p, .tab-pane p"
         )
@@ -87,37 +99,45 @@ def extrair_liturgia_dia(data_local: datetime) -> dict:
 
         for t in textos:
             low = t.lower()
+
             if "1ª leitura" in low or "primeira leitura" in low:
                 secao_atual = "primeiraLeitura"
                 continue
-            if "salmo" in low and len(t) < 90:
+
+            if ("responsório sl" in low or "responsorio sl" in low or "salmo" in low) and len(t) < 110:
                 secao_atual = "salmo"
                 continue
+
             if "2ª leitura" in low or "segunda leitura" in low:
                 secao_atual = "segundaLeitura"
                 continue
-            if "evangelho" in low and len(t) < 90:
+
+            if "evangelho" in low and len(t) < 110:
                 secao_atual = "evangelho"
                 continue
 
             if secao_atual:
                 coletados[secao_atual].append(t)
+                if secao_atual == "evangelho" and re.search(
+                    r"[—\-]\s*Glória a vós,?\s*Senhor\.?$", t, flags=re.IGNORECASE
+                ):
+                    secao_atual = None
 
         if coletados["primeiraLeitura"]:
             resultado["primeiraLeitura"] = parsear_blocos_texto(
-                coletados["primeiraLeitura"], "Primeira Leitura"
+                coletados["primeiraLeitura"], "Primeira Leitura", "primeiraLeitura"
             )
         if coletados["salmo"]:
             resultado["salmo"] = parsear_blocos_texto(
-                coletados["salmo"], "Salmo Responsorial"
+                coletados["salmo"], "Responsório Salmo", "salmo"
             )
         if coletados["segundaLeitura"]:
             resultado["segundaLeitura"] = parsear_blocos_texto(
-                coletados["segundaLeitura"], "Segunda Leitura"
+                coletados["segundaLeitura"], "Segunda Leitura", "segundaLeitura"
             )
         if coletados["evangelho"]:
             resultado["evangelho"] = parsear_blocos_texto(
-                coletados["evangelho"], "Evangelho"
+                coletados["evangelho"], "Evangelho", "evangelho"
             )
 
     return resultado
