@@ -18,11 +18,12 @@
       {
         "tipo": "texto",
         "texto": "- Graças a Deus."
-      },
-      {
-        "tipo": "texto",
-        "texto": "Responsório Sl 144(145),1.9.10-11.12-13ab (R. 8)"
-      },
+      }
+    ]
+  },
+  "salmo": {
+    "tituloPrincipal": "Responsório Salmo",
+    "blocos": [
       {
         "tipo": "texto",
         "texto": "- Misericórdia e piedade é o Senhor! Ele é amor, é paciência, é compaixão."
@@ -45,10 +46,6 @@
       }
     ]
   },
-  "salmo": {
-    "tituloPrincipal": "",
-    "blocos": []
-  },
   "segundaLeitura": {
     "tituloPrincipal": "",
     "blocos": []
@@ -67,42 +64,6 @@
       {
         "tipo": "negrito",
         "texto": "- Glória a vós, Senhor."
-      },
-      {
-        "tipo": "texto",
-        "texto": "Naquele tempo, disse Jesus à multidão: 11 Em verdade eu vos digo, de todos os homens que já nasceram, nenhum é maior do que João Batista. No entanto, o menor no Reino dos Céus é maior do que ele. 12 Desde os dias de João Batista até agora, o Reino dos Céus sofre violência, e são os violentos que o conquistam. 13 Com efeito, todos os profetas e a Lei profetizaram até João. 14 E se quereis aceitar, ele é o Elias que há de vir. 15 Quem tem ouvidos, ouça\"."
-      },
-      {
-        "tipo": "negrito",
-        "texto": "— Palavra da Salvação."
-      },
-      {
-        "tipo": "negrito",
-        "texto": "— Glória a vós, Senhor."
-      },
-      {
-        "tipo": "texto",
-        "texto": "Conferência Nacional dos Bispos do Brasil © Todos os direitos reservados."
-      },
-      {
-        "tipo": "texto",
-        "texto": "R$ 11,63"
-      },
-      {
-        "tipo": "texto",
-        "texto": "R$ 11,12"
-      },
-      {
-        "tipo": "texto",
-        "texto": "R$ 79,90"
-      },
-      {
-        "tipo": "texto",
-        "texto": "R$ 5,56"
-      },
-      {
-        "tipo": "texto",
-        "texto": "R$ 39,92"
       }
     ]
   }
