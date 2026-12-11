@@ -138,7 +138,7 @@
 
     .barra-abas {
       display: grid;
-      grid-template-columns: repeat(var(--total-abas, 1), 1fr);
+      grid-template-columns: repeat(var(--total-abas, 3), 1fr);
       gap: 5px;
       background: rgba(31, 92, 80, 0.14);
       padding: 4px;
@@ -493,16 +493,43 @@
         ]
       },
       salmo: {
-        tituloPrincipal: "",
-        blocos: []
+        tituloPrincipal: "Responsório Sl 1,1-2.3.4 e 6 (R. cf. Jo 8,12)",
+        blocos: [
+          { tipo: "negrito", texto: "- Senhor, quem vos seguir, terá a luz da vida." },
+          { tipo: "negrito", texto: "- Senhor, quem vos seguir, terá a luz da vida." },
+          { tipo: "texto", texto: "- Feliz é todo aquele que não anda conforme os conselhos dos perversos; que não entra no caminho dos malvados, nem junto aos zombadores vai sentar-se; mas encontra seu prazer na lei de Deus a medita, dia e noite, sem cessar." },
+          { tipo: "texto", texto: "- Eis que ele é semelhante a uma árvore, que à beira da torrente está plantada; ela sempre dá seus frutos a seu tempo, e jamais as suas folhas vão murchar. Eis que tudo o que ele faz vai prosperar." },
+          { tipo: "texto", texto: "- Mas bem outra é a sorte dos perversos. Ao contrário, são iguais à palha seca espalhada e dispersada pelo vento. Pois Deus vigia o caminho dos eleitos, mas a estrada dos malvados leva à morte." }
+        ]
       },
       segundaLeitura: {
         tituloPrincipal: "",
         blocos: []
       },
       evangelho: {
-        tituloPrincipal: "",
-        blocos: []
+        tituloPrincipal: "Evangelho (Mt 11,16-19)",
+        blocos: [
+          { tipo: "negrito", texto: "- Aleluia, Aleluia, Aleluia." },
+          { tipo: "italico", texto: "- O Senhor há de vir, acorrei-lhe ao encontro; é o Príncipe da paz." },
+          { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Mateus." },
+          { tipo: "negrito", texto: "- Glória a vós, Senhor." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "texto", valor: "Naquele tempo, disse Jesus às multidões: " },
+              { tipo: "numero", valor: "16 " },
+              { tipo: "texto", valor: '"Com quem vou comparar esta geração? São como crianças sentadas nas praças, que gritam para os colegas, dizendo: ' },
+              { tipo: "numero", valor: "17 " },
+              { tipo: "texto", valor: "'Tocamos flauta e vós não dançastes. Entoamos lamentações e vós não batestes no peito!' " },
+              { tipo: "numero", valor: "18 " },
+              { tipo: "texto", valor: "Veio João, que não come nem bebe, e dizem: 'Ele está com um demônio'. " },
+              { tipo: "numero", valor: "19 " },
+              { tipo: "texto", valor: 'Veio o Filho do Homem, que come e bebe, e dizem: \'É um comilão e beberrão, amigo de cobradores de impostos e de pecadores\'. Mas a sabedoria foi reconhecida com base em suas obras".' }
+            ]
+          },
+          { tipo: "italico", texto: "— Palavra da Salvação." },
+          { tipo: "negrito", texto: "— Glória a vós, Senhor." }
+        ]
       }
     };
 
