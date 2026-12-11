@@ -558,15 +558,18 @@
     let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
 
     function truncarEvangelhoAteGloria(blocos) {
-      const resultado = [];
-      for (const bloco of blocos || []) {
-        const textoBloco = bloco.texto || "";
-        resultado.push(bloco);
-        if (/[—\-]\s*Glória a vós,?\s*Senhor\.?$/i.test(textoBloco.trim())) {
+      const lista = blocos || [];
+      let ultimoIndiceGloria = -1;
+
+      for (let i = lista.length - 1; i >= 0; i--) {
+        const textoBloco = (lista[i].texto || "").trim();
+        if (/[—\-]\s*Glória a vós,?\s*Senhor\.?$/i.test(textoBloco)) {
+          ultimoIndiceGloria = i;
           break;
         }
       }
-      return resultado;
+
+      return ultimoIndiceGloria >= 0 ? lista.slice(0, ultimoIndiceGloria + 1) : lista;
     }
 
     function extrairTextoPlano(abaItem) {
