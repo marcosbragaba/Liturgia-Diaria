@@ -143,7 +143,7 @@
 
     .barra-abas {
       display: grid;
-      grid-template-columns: repeat(var(--total-abas, 3), 1fr);
+      grid-template-columns: repeat(var(--total-abas, 1), 1fr);
       gap: 5px;
       background: rgba(31, 92, 80, 0.14);
       padding: 4px;
@@ -479,18 +479,21 @@
 
     const conteudosAbas = {
       primeiraLeitura: {
-        tituloPrincipal: "Primeira Leitura (Is 48,17-19)",
+        tituloPrincipal: "Primeira Leitura (Gl 4,4-7)",
         blocos: [
-          { tipo: "proclamacao", texto: "Leitura do Livro do Profeta Isaías." },
+          { tipo: "proclamacao", texto: "Leitura da Carta de São Paulo aos Gálatas." },
           {
             tipo: "versiculos",
             segmentos: [
-              { tipo: "numero", valor: "17 " },
-              { tipo: "texto", valor: 'Isto diz o Senhor, o teu libertador, o Santo de Israel: "Eu, o Senhor teu Deus, te ensino coisas úteis, te conduzo pelo caminho em que andas. ' },
-              { tipo: "numero", valor: "18 " },
-              { tipo: "texto", valor: "Ah, se tivesses observado os meus mandamentos! Tua paz teria sido como um rio e tua justiça como as ondas do mar; " },
-              { tipo: "numero", valor: "19 " },
-              { tipo: "texto", valor: 'tua descendência seria como a areia do mar e os filhos do teu ventre como os grãos de areia; este nome não teria desaparecido nem teria sido cancelado de minha presença".' }
+              { tipo: "texto", valor: "Irmãos, " },
+              { tipo: "numero", valor: "4 " },
+              { tipo: "texto", valor: "quando se completou o tempo previsto, Deus enviou o seu Filho, nascido de uma mulher, nascido sujeito à Lei, " },
+              { tipo: "numero", valor: "5 " },
+              { tipo: "texto", valor: "a fim de resgatar os que eram sujeitos à Lei e para que todos recebêssemos a filiação adotiva. " },
+              { tipo: "numero", valor: "6 " },
+              { tipo: "texto", valor: "E porque sois filhos, Deus enviou aos nossos corações o Espírito do seu Filho, que clama: Abá - ó Pai! " },
+              { tipo: "numero", valor: "7 " },
+              { tipo: "texto", valor: "Assim já não és mais escravo, mas filho; e se és filho, és também herdeiro: tudo isso, por graça de Deus." }
             ]
           },
           { tipo: "negrito", texto: "- Palavra do Senhor." },
@@ -498,43 +501,16 @@
         ]
       },
       salmo: {
-        tituloPrincipal: "Responsório Sl 1,1-2.3.4 e 6 (R. cf. Jo 8,12)",
-        blocos: [
-          { tipo: "negrito", texto: "- Senhor, quem vos seguir, terá a luz da vida." },
-          { tipo: "negrito", texto: "- Senhor, quem vos seguir, terá a luz da vida." },
-          { tipo: "texto", texto: "- Feliz é todo aquele que não anda conforme os conselhos dos perversos; que não entra no caminho dos malvados, nem junto aos zombadores vai sentar-se; mas encontra seu prazer na lei de Deus a medita, dia e noite, sem cessar." },
-          { tipo: "texto", texto: "- Eis que ele é semelhante a uma árvore, que à beira da torrente está plantada; ela sempre dá seus frutos a seu tempo, e jamais as suas folhas vão murchar. Eis que tudo o que ele faz vai prosperar." },
-          { tipo: "texto", texto: "- Mas bem outra é a sorte dos perversos. Ao contrário, são iguais à palha seca espalhada e dispersada pelo vento. Pois Deus vigia o caminho dos eleitos, mas a estrada dos malvados leva à morte." }
-        ]
+        tituloPrincipal: "",
+        blocos: []
       },
       segundaLeitura: {
         tituloPrincipal: "",
         blocos: []
       },
       evangelho: {
-        tituloPrincipal: "Evangelho (Mt 11,16-19)",
-        blocos: [
-          { tipo: "negrito", texto: "- Aleluia, Aleluia, Aleluia." },
-          { tipo: "italico", texto: "- O Senhor há de vir, acorrei-lhe ao encontro; é o Príncipe da paz." },
-          { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Mateus." },
-          { tipo: "negrito", texto: "- Glória a vós, Senhor." },
-          {
-            tipo: "versiculos",
-            segmentos: [
-              { tipo: "texto", valor: "Naquele tempo, disse Jesus às multidões: " },
-              { tipo: "numero", valor: "16 " },
-              { tipo: "texto", valor: '"Com quem vou comparar esta geração? São como crianças sentadas nas praças, que gritam para os colegas, dizendo: ' },
-              { tipo: "numero", valor: "17 " },
-              { tipo: "texto", valor: "'Tocamos flauta e vós não dançastes. Entoamos lamentações e vós não batestes no peito!' " },
-              { tipo: "numero", valor: "18 " },
-              { tipo: "texto", valor: "Veio João, que não come nem bebe, e dizem: 'Ele está com um demônio'. " },
-              { tipo: "numero", valor: "19 " },
-              { tipo: "texto", valor: 'Veio o Filho do Homem, que come e bebe, e dizem: \'É um comilão e beberrão, amigo de cobradores de impostos e de pecadores\'. Mas a sabedoria foi reconhecida com base em suas obras".' }
-            ]
-          },
-          { tipo: "italico", texto: "— Palavra da Salvação." },
-          { tipo: "negrito", texto: "— Glória a vós, Senhor." }
-        ]
+        tituloPrincipal: "",
+        blocos: []
       }
     };
 
