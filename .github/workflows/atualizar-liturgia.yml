@@ -1,9 +1,9 @@
-name: Atualizar Liturgia Diária (Canção Nova - 00:30 BRT)
+name: Atualizar Liturgia Diária (Canção Nova - 00:10 BRT)
 
 on:
   schedule:
-    # 00:30 no fuso America/Sao_Paulo (-03:00) = 03:30 UTC
-    - cron: "30 3 * * *"
+    # 00:15 no fuso America/Sao_Paulo (-03:00) = 03:15 UTC
+    - cron: "15 3 * * *"
   workflow_dispatch:
 
 permissions:
