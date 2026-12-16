@@ -505,4 +505,420 @@
               { tipo: "texto", valor: 'no Senhor será justificada e glorificada toda a descendência de Israel.' }
             ]
           },
-          { tipo: "negr
+          { tipo: "negrito", texto: "- Palavra do Senhor." },
+          { tipo: "negrito", texto: "- Graças a Deus." }
+        ]
+      },
+      salmo: {
+        tituloPrincipal: "Responsório Sl 84(85),9ab-10.11-12.13-14 (R. cf. Is 45,8)",
+        blocos: [
+          { tipo: "negrito", texto: "- Que os céus lá do alto derramem o orvalho, que chova das nuvens o Justo esperado!" },
+          { tipo: "negrito", texto: "- Que os céus lá do alto derramem o orvalho, que chova das nuvens o Justo esperado!" },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "9ab " },
+              { tipo: "texto", valor: "Quero ouvir o que o Senhor irá falar: é a paz que ele vai anunciar; a paz para o seu povo e seus amigos, para os que voltam ao Senhor seu coração. " },
+              { tipo: "numero", valor: "10 " },
+              { tipo: "texto", valor: "Está perto a salvação dos que o temem, e a glória habitará em nossa terra." }
+            ]
+          },
+          { tipo: "negrito", texto: "- Que os céus lá do alto derramem o orvalho, que chova das nuvens o Justo esperado!" },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "11 " },
+              { tipo: "texto", valor: "A verdade e o amor se encontrarão, a justiça e a paz se abraçarão; " },
+              { tipo: "numero", valor: "12 " },
+              { tipo: "texto", valor: "da terra brotará a fidelidade, e a justiça olhará dos altos céus." }
+            ]
+          },
+          { tipo: "negrito", texto: "- Que os céus lá do alto derramem o orvalho, que chova das nuvens o Justo esperado!" },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "13 " },
+              { tipo: "texto", valor: "O Senhor nos dará tudo o que é bom, e a nossa terra nos dará suas colheitas; " },
+              { tipo: "numero", valor: "14 " },
+              { tipo: "texto", valor: "a justiça andará na sua frente e a salvação há de seguir os passos seus." }
+            ]
+          },
+          { tipo: "negrito", texto: "- Que os céus lá do alto derramem o orvalho, que chova das nuvens o Justo esperado!" }
+        ]
+      },
+      segundaLeitura: {
+        tituloPrincipal: "",
+        blocos: []
+      },
+      evangelho: {
+        tituloPrincipal: "Evangelho (Lc 7,19-23)",
+        blocos: [
+          { tipo: "negrito", texto: "- Aleluia, Aleluia, Aleluia." },
+          { tipo: "italico", texto: "- Tu que trazes boa-nova a Sião, levanta tua voz e anuncia: eis que vem o Senhor Deus com poderio!" },
+          { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Lucas." },
+          { tipo: "negrito", texto: "- Glória a vós, Senhor." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "texto", valor: "Naquele tempo, João convocou dois de seus discípulos, " },
+              { tipo: "numero", valor: "19 " },
+              { tipo: "texto", valor: 'e mandou-os perguntar ao Senhor: "És tu aquele que há de vir, ou devemos esperar outro?" ' },
+              { tipo: "numero", valor: "20 " },
+              { tipo: "texto", valor: 'Eles foram ter com Jesus, e disseram: "João Batista nos mandou a ti para perguntar: \'És tu aquele que há de vir, ou devemos esperar outro?\'" ' },
+              { tipo: "numero", valor: "21 " },
+              { tipo: "texto", valor: "Nessa mesma hora, Jesus curou de doenças, enfermidades e espíritos malignos a muitas pessoas, e fez muitos cegos recuperarem a vista. " },
+              { tipo: "numero", valor: "22 " },
+              { tipo: "texto", valor: 'Então, Jesus lhes respondeu: "Ide contar a João o que vistes e ouvistes: os cegos recuperam a vista, os paralíticos andam, os leprosos são purificados, os surdos ouvem, os mortos ressuscitam, e a Boa Nova é anunciada aos pobres. ' },
+              { tipo: "numero", valor: "23 " },
+              { tipo: "texto", valor: 'E feliz é aquele que não se escandaliza por causa de mim!"' }
+            ]
+          },
+          { tipo: "italico", texto: "— Palavra da Salvação." },
+          { tipo: "negrito", texto: "— Glória a vós, Senhor." }
+        ]
+      }
+    };
+
+    const dataHoje = new Date();
+    const dataCompletaSlide = formatarDataCompleta(dataHoje);
+    const elementoDataSlide = document.getElementById("data-animada");
+    const barraAbas = document.getElementById("barra-abas");
+    const destinoConteudo = document.getElementById("conteudo-evangelho");
+    const btnZap = document.getElementById("btn-compartilhar-zap");
+    const botoesAba = Array.from(document.querySelectorAll(".aba-btn"));
+
+    elementoDataSlide.textContent = dataCompletaSlide;
+    atualizarPercursoDataSlide();
+    window.addEventListener("resize", atualizarPercursoDataSlide);
+
+    function abaTemConteudo(chaveAba) {
+      const item = conteudosAbas[chaveAba];
+      return Boolean(item && Array.isArray(item.blocos) && item.blocos.length > 0);
+    }
+
+    function obterAbasDisponiveis() {
+      return botoesAba.filter((btn) => abaTemConteudo(btn.dataset.aba));
+    }
+
+    let abasVisiveis = obterAbasDisponiveis();
+    let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
+
+    function truncarEvangelhoAteGloria(blocos) {
+      const lista = blocos || [];
+      let ultimoIndiceGloria = -1;
+
+      for (let i = lista.length - 1; i >= 0; i--) {
+        const textoBloco = (lista[i].texto || "").trim();
+        if (/[—\-]\s*Glória a vós,?\s*Senhor\.?$/i.test(textoBloco)) {
+          ultimoIndiceGloria = i;
+          break;
+        }
+      }
+
+      return ultimoIndiceGloria >= 0 ? lista.slice(0, ultimoIndiceGloria + 1) : lista;
+    }
+
+    function extrairTextoPlano(abaItem) {
+      if (!abaItem) return "";
+      const partes = [];
+      if (abaItem.tituloPrincipal) partes.push(abaItem.tituloPrincipal);
+
+      (abaItem.blocos || []).forEach((bloco) => {
+        if (bloco.tipo === "versiculos") {
+          const textoVers = (bloco.segmentos || [])
+            .map((s) => s.valor)
+            .join("")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+          if (textoVers) partes.push(textoVers);
+        } else if (bloco.texto) {
+          partes.push(bloco.texto);
+        }
+      });
+
+      return partes.join("\n\n");
+    }
+
+    function carregarImagemElemento(caminho) {
+      return new Promise((resolve) => {
+        if (!caminho) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = formatarUrlFundo(caminho);
+      });
+    }
+
+    function quebrarTextoEmLinhas(ctx, texto, larguraMax) {
+      const paragrafos = String(texto || "").split("\n");
+      const linhas = [];
+
+      paragrafos.forEach((paragrafo, idxParagrafo) => {
+        const palavras = paragrafo.trim().split(/\s+/).filter(Boolean);
+        if (!palavras.length) {
+          if (idxParagrafo < paragrafos.length - 1) linhas.push("");
+          return;
+        }
+
+        let linhaAtual = palavras[0];
+        for (let i = 1; i < palavras.length; i++) {
+          const teste = `${linhaAtual} ${palavras[i]}`;
+          if (ctx.measureText(teste).width <= larguraMax) {
+            linhaAtual = teste;
+          } else {
+            linhas.push(linhaAtual);
+            linhaAtual = palavras[i];
+          }
+        }
+        linhas.push(linhaAtual);
+
+        if (idxParagrafo < paragrafos.length - 1) {
+          linhas.push("");
+        }
+      });
+
+      return linhas;
+    }
+
+    async function gerarImagemQuadro(item) {
+      const largura = 1080;
+      const altura = 1350;
+      const canvas = document.createElement("canvas");
+      canvas.width = largura;
+      canvas.height = altura;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#24323d";
+      ctx.fillRect(0, 0, largura, altura);
+
+      const fundoEscolhido = imagemFundoAtual || fundosDisponiveis[0] || fundosLocais[0] || "";
+      const imgFundo = await carregarImagemElemento(fundoEscolhido);
+
+      if (imgFundo) {
+        const escala = Math.max(largura / imgFundo.width, altura / imgFundo.height);
+        const w = imgFundo.width * escala;
+        const h = imgFundo.height * escala;
+        const x = (largura - w) / 2;
+        const y = (altura - h) / 2;
+        ctx.drawImage(imgFundo, x, y, w, h);
+      }
+
+      ctx.fillStyle = "rgba(18, 29, 35, 0.48)";
+      ctx.fillRect(0, 0, largura, altura);
+
+      const margemX = 64;
+      const topoCard = 130;
+      const larguraCard = largura - margemX * 2;
+      const alturaCard = altura - topoCard - 110;
+      const raio = 36;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(margemX, topoCard, larguraCard, alturaCard, raio);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = "#f3f9f6";
+      ctx.font = "bold 28px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(dataCompletaSlide, largura / 2, 82);
+
+      let cursorY = topoCard + 68;
+      const padInterno = 48;
+      const larguraTexto = larguraCard - padInterno * 2;
+      const limiteInferiorTexto = topoCard + alturaCard - 74;
+
+      if (item && item.tituloPrincipal) {
+        ctx.fillStyle = "#194d42";
+        ctx.font = "bold 36px Arial, sans-serif";
+        ctx.textAlign = "center";
+        const linhasTitulo = quebrarTextoEmLinhas(ctx, item.tituloPrincipal, larguraTexto);
+        linhasTitulo.forEach((linha) => {
+          if (cursorY < limiteInferiorTexto) {
+            ctx.fillText(linha, largura / 2, cursorY);
+            cursorY += 44;
+          }
+        });
+        cursorY += 16;
+      }
+
+      ctx.textAlign = "left";
+      const textoCorpo = extrairTextoPlano(item)
+        .replace(item && item.tituloPrincipal ? item.tituloPrincipal : "", "")
+        .trim();
+
+      ctx.fillStyle = "#1b2830";
+      ctx.font = "30px Arial, sans-serif";
+      const linhasCorpo = quebrarTextoEmLinhas(ctx, textoCorpo, larguraTexto);
+
+      for (let i = 0; i < linhasCorpo.length; i++) {
+        const linha = linhasCorpo[i];
+        if (cursorY + 42 > limiteInferiorTexto) {
+          ctx.fillStyle = "#194d42";
+          ctx.font = "bold 28px Arial, sans-serif";
+          ctx.fillText("... leia completo no link abaixo", margemX + padInterno, limiteInferiorTexto - 6);
+          break;
+        }
+        if (linha === "") {
+          cursorY += 18;
+        } else {
+          ctx.fillText(linha, margemX + padInterno, cursorY);
+          cursorY += 42;
+        }
+      }
+
+      ctx.fillStyle = "#1f5c50";
+      ctx.font = "bold 25px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(LINK_APP, largura / 2, topoCard + alturaCard - 28);
+
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          if (!blob) return resolve(null);
+          resolve(new File([blob], "liturgia-do-dia.png", { type: "image/png" }));
+        }, "image/png");
+      });
+    }
+
+    async function compartilharQuadroAtual() {
+      const item = abaAtiva ? conteudosAbas[abaAtiva] : null;
+      const tituloCard = item && item.tituloPrincipal ? item.tituloPrincipal : "Liturgia Diária";
+
+      try {
+        const arquivoQuadro = await gerarImagemQuadro(item);
+        if (
+          arquivoQuadro &&
+          navigator.share &&
+          (!navigator.canShare || navigator.canShare({ files: [arquivoQuadro] }))
+        ) {
+          await navigator.share({
+            title: tituloCard,
+            text: `${tituloCard} — ${LINK_APP}`,
+            url: LINK_APP,
+            files: [arquivoQuadro]
+          });
+          return;
+        }
+      } catch (erro) {
+        if (erro && erro.name === "AbortError") {
+          return;
+        }
+      }
+
+      const textoFallback = `${dataCompletaSlide}\n\n${tituloCard}\n\n${LINK_APP}`;
+      const urlWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoFallback)}`;
+      window.open(urlWhatsApp, "_blank", "noopener");
+    }
+
+    function sincronizarVisibilidadeAbas() {
+      abasVisiveis = obterAbasDisponiveis();
+
+      botoesAba.forEach((btn) => {
+        const disponivel = abaTemConteudo(btn.dataset.aba);
+        btn.style.display = disponivel ? "" : "none";
+        btn.hidden = !disponivel;
+      });
+
+      if (!abasVisiveis.length) {
+        barraAbas.style.display = "none";
+        abaAtiva = null;
+        return;
+      }
+
+      barraAbas.style.display = "";
+      barraAbas.style.setProperty("--total-abas", String(abasVisiveis.length));
+
+      const ativaAindaExiste = abasVisiveis.some((btn) => btn.dataset.aba === abaAtiva);
+      if (!ativaAindaExiste) {
+        abaAtiva = abasVisiveis[0].dataset.aba;
+      }
+    }
+
+    function renderizarAba(chaveAba) {
+      sincronizarVisibilidadeAbas();
+
+      if (!abaAtiva) {
+        destinoConteudo.innerHTML = '<p class="aviso-aba-vazia">Nenhum conteúdo disponível no momento.</p>';
+        return;
+      }
+
+      const chaveFinal = abaTemConteudo(chaveAba) ? chaveAba : abaAtiva;
+      abaAtiva = chaveFinal;
+      const item = conteudosAbas[chaveFinal];
+
+      abasVisiveis.forEach((btn) => {
+        const selecionada = btn.dataset.aba === chaveFinal;
+        btn.classList.toggle("ativa", selecionada);
+        btn.setAttribute("aria-selected", selecionada ? "true" : "false");
+      });
+
+      destinoConteudo.innerHTML = "";
+      destinoConteudo.scrollTop = 0;
+
+      if (item.tituloPrincipal) {
+        const divTitulo = document.createElement("div");
+        divTitulo.className = "titulo-evangelho-destaque";
+        divTitulo.textContent = item.tituloPrincipal;
+        destinoConteudo.appendChild(divTitulo);
+      }
+
+      const blocosRender =
+        chaveFinal === "evangelho"
+          ? truncarEvangelhoAteGloria(item.blocos || [])
+          : (item.blocos || []);
+
+      blocosRender.forEach((bloco) => {
+        if (bloco.tipo === "negrito") {
+          const p = document.createElement("p");
+          p.className = "linha-negrito";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "italico") {
+          const p = document.createElement("p");
+          p.className = "linha-italico";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "proclamacao") {
+          const p = document.createElement("p");
+          p.className = "linha-proclamacao";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "texto") {
+          const p = document.createElement("p");
+          p.className = "texto-corrido";
+          p.textContent = bloco.texto;
+          destinoConteudo.appendChild(p);
+        } else if (bloco.tipo === "versiculos") {
+          const pCorpo = document.createElement("p");
+          pCorpo.className = "texto-corrido";
+
+          (bloco.segmentos || []).forEach((seg) => {
+            if (seg.tipo === "numero") {
+              const spanNum = document.createElement("strong");
+              spanNum.className = "num-versiculo-negrito";
+              spanNum.textContent = seg.valor;
+              pCorpo.appendChild(spanNum);
+            } else {
+              pCorpo.appendChild(document.createTextNode(seg.valor));
+            }
+          });
+
+          destinoConteudo.appendChild(pCorpo);
+        }
+      });
+    }
+
+    botoesAba.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderizarAba(btn.dataset.aba);
+      });
+    });
+
+    btnZap.addEventListener("click", compartilharQuadroAtual);
+
+    renderizarAba(abaAtiva);
+  </script>
+</body>
+</html>
