@@ -1,35 +1,508 @@
-const conteudosAbas = {
-  primeiraLeitura: {
-    tituloPrincipal: "Primeira Leitura (Sf 3,1-2.9-13)",
-    blocos: [
-      { tipo: "proclamacao", texto: "Leitura da Profecia de Sofonias." },
-      {
-        tipo: "texto",
-        valor: "Síntese: denúncia da rebeldia e promessa de purificação e acolhida do resto humilde em Deus."
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Liturgia Diária</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2325f29a'/%3E%3Cstop offset='100%25' stop-color='%230088ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' d='M14 8h36a4 4 0 0 1 4 4v36H18a4 4 0 0 0-4 4V12a4 4 0 0 1 4-4zm0 44c0-2.2 1.8-4 4-4h34c0 4.5-2.5 8-8 8H18a4 4 0 0 1-4-4z'/%3E%3Cpath fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' d='M32 18v20M24 26h16'/%3E%3C/svg%3E"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: #24323d;
+      font-family: Arial, sans-serif;
+    }
+
+    .camada-fundo {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      will-change: opacity;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .camada-fundo.ativa {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .camada-fundo.saindo {
+      opacity: 0;
+      z-index: 0;
+    }
+
+    .veu-escuro {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 29, 35, 0.32);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .aviso-img-debug {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+      background: rgba(120, 24, 24, 0.9);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: none;
+      max-width: 280px;
+    }
+
+    .palco {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+
+    .bloco-principal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faixa-data-slide {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 6px 0;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .data-slide-texto {
+      display: inline-block;
+      font-size: calc(clamp(0.84rem, 2.5vw, 0.98rem) * 2);
+      line-height: 1.2;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      color: #f3f9f6;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+      will-change: transform;
+      animation: slideDataEsquerda 20s linear infinite;
+    }
+
+    @keyframes slideDataEsquerda {
+      0% {
+        transform: translateX(var(--data-inicio, 320px));
       }
-    ]
-  },
-  salmo: {
-    tituloPrincipal: "Salmo Responsorial — Sl 33(34)",
-    blocos: [
-      {
-        tipo: "texto",
-        valor: "Síntese: confiança no Senhor que ouve os humildes e livra os aflitos."
+      100% {
+        transform: translateX(var(--data-fim, -380px));
       }
-    ]
-  },
-  segundaLeitura: {
-    tituloPrincipal: "",
-    blocos: [] // Mantido vazio para ocultar a aba automaticamente
-  },
-  evangelho: {
-    tituloPrincipal: "Evangelho (Mt 21,28-32)",
-    blocos: [
-      { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Mateus." },
-      {
-        tipo: "texto",
-        valor: "Síntese: a parábola dos dois filhos e o valor da resposta prática à vontade do Pai."
+    }
+
+    .quadro-evangelho {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      color: #1f2d36;
+      border-radius: 20px;
+      padding: 16px 22px 16px;
+      box-shadow: 0 14px 34px rgba(10, 18, 24, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .barra-abas {
+      display: grid;
+      grid-template-columns: repeat(var(--total-abas, 3), 1fr);
+      gap: 5px;
+      background: rgba(31, 92, 80, 0.14);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .aba-btn {
+      border: none;
+      background: transparent;
+      color: #1d423a;
+      font-family: Arial, sans-serif;
+      font-size: clamp(0.78rem, 2.25vw, 0.92rem);
+      font-weight: bold;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .aba-btn:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .aba-btn.ativa {
+      background: #1f5c50;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(31, 92, 80, 0.25);
+    }
+
+    .corpo-evangelho {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      line-height: 1.55;
+      text-align: justify;
+      text-justify: inter-word;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .titulo-evangelho-destaque {
+      font-size: clamp(1.16rem, 3.6vw, 1.44rem);
+      font-weight: 900;
+      color: #194d42;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .linha-negrito {
+      font-weight: bold;
+      color: #152129;
+      font-size: clamp(0.94rem, 2.7vw, 1.04rem);
+      margin-bottom: 10px;
+    }
+
+    .linha-italico {
+      font-style: italic;
+      color: #1b2830;
+      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
+      margin-bottom: 12px;
+    }
+
+    .linha-proclamacao {
+      font-weight: bold;
+      color: #152129;
+      font-size: clamp(0.95rem, 2.7vw, 1.05rem);
+      margin-bottom: 10px;
+    }
+
+    .texto-corrido {
+      font-size: clamp(0.93rem, 2.6vw, 1.03rem);
+      color: #1b2830;
+      margin-bottom: 14px;
+    }
+
+    .num-versiculo-negrito {
+      font-weight: bold;
+      color: #152129;
+    }
+
+    .aviso-aba-vazia {
+      text-align: center;
+      color: #465b66;
+      font-size: clamp(0.92rem, 2.6vw, 1rem);
+      padding: 28px 10px;
+    }
+
+    .rodape-quadro {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 1px solid rgba(31, 92, 80, 0.16);
+    }
+
+    .btn-zap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-zap:hover {
+      background: #22c55e;
+    }
+
+    .btn-zap:active {
+      background: #1ebe5d;
+      transform: scale(0.95);
+    }
+
+    .btn-zap svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+  </style>
+</head>
+<body>
+  <div class="camada-fundo ativa" id="fundo-a"></div>
+  <div class="camada-fundo" id="fundo-b"></div>
+  <div class="veu-escuro"></div>
+  <div class="aviso-img-debug" id="aviso-img-debug"></div>
+
+  <main class="palco">
+    <div class="bloco-principal">
+      <div class="faixa-data-slide" id="faixa-data">
+        <div class="data-slide-texto" id="data-animada"></div>
+      </div>
+
+      <section class="quadro-evangelho" id="quadro-evangelho">
+        <nav class="barra-abas" id="barra-abas" role="tablist" aria-label="Leituras do Dia">
+          <button
+            type="button"
+            class="aba-btn"
+            id="aba-1-leitura"
+            role="tab"
+            aria-selected="false"
+            data-aba="primeiraLeitura"
+          >1ª Leitura</button>
+          <button
+            type="button"
+            class="aba-btn"
+            id="aba-salmo"
+            role="tab"
+            aria-selected="false"
+            data-aba="salmo"
+          >Salmo</button>
+          <button
+            type="button"
+            class="aba-btn"
+            id="aba-2-leitura"
+            role="tab"
+            aria-selected="false"
+            data-aba="segundaLeitura"
+          >2ª Leitura</button>
+          <button
+            type="button"
+            class="aba-btn"
+            id="aba-evangelho"
+            role="tab"
+            aria-selected="false"
+            data-aba="evangelho"
+          >Evangelho</button>
+        </nav>
+
+        <div class="corpo-evangelho" id="conteudo-evangelho" role="tabpanel"></div>
+
+        <div class="rodape-quadro">
+          <button
+            type="button"
+            class="btn-zap"
+            id="btn-compartilhar-zap"
+            aria-label="Compartilhar quadro no WhatsApp"
+            title="Compartilhar quadro no WhatsApp"
+          >
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const LINK_APP = "https://marcosbragaba.github.io/Liturgia-Diaria/";
+
+    const fundosLocais = [
+      "img/img 02.jpeg",
+      "img/img 03.jpg",
+      "img/img 04.jpg",
+      "img/img 05.jpg",
+      "img/img 06.jpg",
+      "img/img 07.jpg",
+      "img/img 08.jpg",
+      "img/img 09.jpg"
+    ];
+
+    const INTERVALO_FUNDO_MS = 4000;
+    const fundoA = document.getElementById("fundo-a");
+    const fundoB = document.getElementById("fundo-b");
+    const avisoDebug = document.getElementById("aviso-img-debug");
+
+    let camadaAtual = fundoA;
+    let camadaProxima = fundoB;
+    let fundosDisponiveis = [];
+    let indiceAtual = -1;
+    let imagemFundoAtual = "";
+
+    function formatarUrlFundo(caminho) {
+      return encodeURI(caminho);
+    }
+
+    function testarImagem(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = formatarUrlFundo(url);
+      });
+    }
+
+    async function inicializarFundos() {
+      const resultados = await Promise.all(
+        fundosLocais.map(async (item) => ({
+          item,
+          ok: await testarImagem(item)
+        }))
+      );
+
+      fundosDisponiveis = resultados.filter((r) => r.ok).map((r) => r.item);
+
+      if (!fundosDisponiveis.length) {
+        avisoDebug.style.display = "block";
+        avisoDebug.textContent = "Nenhuma imagem encontrada em img/. Confira nomes e extensões dos ficheiros.";
+        return;
       }
-    ]
-  }
-};
+
+      avisoDebug.style.display = "none";
+      aplicarFundoImediato(sortearProximoIndice());
+      setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
+    }
+
+    function sortearProximoIndice() {
+      if (fundosDisponiveis.length <= 1) return 0;
+      let candidato = Math.floor(Math.random() * fundosDisponiveis.length);
+      if (candidato === indiceAtual) {
+        candidato = (candidato + 1) % fundosDisponiveis.length;
+      }
+      return candidato;
+    }
+
+    function aplicarFundoImediato(indice) {
+      if (!fundosDisponiveis.length) return;
+      indiceAtual = indice;
+      const caminhoEscolhido = fundosDisponiveis[indice];
+      imagemFundoAtual = caminhoEscolhido;
+      const urlCodificada = formatarUrlFundo(caminhoEscolhido);
+      camadaAtual.style.backgroundImage = `url("${urlCodificada}")`;
+      camadaAtual.classList.add("ativa");
+      camadaAtual.classList.remove("saindo");
+    }
+
+    function trocarFundoComFade() {
+      if (!fundosDisponiveis.length) return;
+      const proximoIndice = sortearProximoIndice();
+      const caminhoProximo = fundosDisponiveis[proximoIndice];
+      const urlProxima = formatarUrlFundo(caminhoProximo);
+
+      const imgPreload = new Image();
+      imgPreload.onload = () => {
+        indiceAtual = proximoIndice;
+        imagemFundoAtual = caminhoProximo;
+        camadaProxima.style.backgroundImage = `url("${urlProxima}")`;
+        camadaProxima.classList.remove("saindo");
+        camadaProxima.classList.add("ativa");
+
+        camadaAtual.classList.remove("ativa");
+        camadaAtual.classList.add("saindo");
+
+        const temp = camadaAtual;
+        camadaAtual = camadaProxima;
+        camadaProxima = temp;
+      };
+      imgPreload.src = urlProxima;
+    }
+
+    inicializarFundos();
+
+    function capitalizarInicial(texto) {
+      if (!texto) return "";
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    }
+
+    function formatarDataCompleta(dataRef = new Date()) {
+      const diaSemana = capitalizarInicial(
+        dataRef.toLocaleDateString("pt-BR", { weekday: "long" })
+      );
+      const dia = String(dataRef.getDate()).padStart(2, "0");
+      const mes = capitalizarInicial(
+        dataRef.toLocaleDateString("pt-BR", { month: "long" })
+      );
+      const ano = dataRef.getFullYear();
+
+      return `${diaSemana}, ${dia} de ${mes} de ${ano}`;
+    }
+
+    function atualizarPercursoDataSlide() {
+      const faixa = document.getElementById("faixa-data");
+      const elementoData = document.getElementById("data-animada");
+      if (!faixa || !elementoData) return;
+
+      const larguraFaixa = faixa.clientWidth;
+      const larguraTexto = elementoData.scrollWidth;
+
+      elementoData.style.setProperty("--data-inicio", `${larguraFaixa + 20}px`);
+      elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
+    }
+
+    const conteudosAbas = {
+      primeiraLeitura: {
+        tituloPrincipal: "Primeira Leitura (Is 45,6b-8.18.21b-25)",
+        blocos: [
+          { tipo: "proclamacao", texto: "Leitura do Livro do Profeta Isaías." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "6b " },
+              { tipo: "texto", valor: '"Eu sou o Senhor, não há outro, ' },
+              { tipo: "numero", valor: "7 " },
+              { tipo: "texto", valor: 'eu formei a luz e criei as trevas, crio o bem-estar e as condições de mal-estar: sou o Senhor que faço todas estas coisas. ' },
+              { tipo: "numero", valor: "8 " },
+              { tipo: "texto", valor: 'Céus, deixai cair orvalho das alturas, e que as nuvens façam chover justiça; abra-se a terra e germine a salvação; brote igualmente a justiça: eu, o Senhor, a criei." ' },
+              { tipo: "numero", valor: "18 " },
+              { tipo: "texto", valor: 'Isto diz o Senhor que criou os céus, o próprio Deus que fez a terra, a conformou e consolidou; não a criou para ficar vazia, formou-a para ser habitada: "Sou eu o Senhor, e não há outro. ' },
+              { tipo: "numero", valor: "21b " },
+              { tipo: "texto", valor: 'Acaso não sou eu o Senhor? E não há deus além de mim. Não há um Deus justo, e que salve, a não ser eu. ' },
+              { tipo: "numero", valor: "22 " },
+              { tipo: "texto", valor: 'Povos de todos os confins da terra, voltai-vos para mim e sereis salvos, eu sou Deus e não há outro. ' },
+              { tipo: "numero", valor: "23 " },
+              { tipo: "texto", valor: 'Juro por mim mesmo: de minha boca sai o que é justo, a palavra que não volta atrás; todo joelho há de dobrar-se para mim, por mim há de jurar toda língua, ' },
+              { tipo: "numero", valor: "24 " },
+              { tipo: "texto", valor: 'dizendo: Somente no Senhor residem justiça e força". Comparecerão perante ele, envergonhados, todos os que lhe resistem; ' },
+              { tipo: "numero", valor: "25 " },
+              { tipo: "texto", valor: 'no Senhor será justificada e glorificada toda a descendência de Israel.' }
+            ]
+          },
+          { tipo: "negr
