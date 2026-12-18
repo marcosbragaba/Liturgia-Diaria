@@ -2,1546 +2,384 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Liturgia Diária</title>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2325f29a'/%3E%3Cstop offset='100%25' stop-color='%230088ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' d='M14 8h36a4 4 0 0 1 4 4v36H18a4 4 0 0 0-4 4V12a4 4 0 0 1 4-4zm0 44c0-2.2 1.8-4 4-4h34c0 4.5-2.5 8-8 8H18a4 4 0 0 1-4-4z'/%3E%3Cpath fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' d='M32 18v20M24 26h16'/%3E%3C/svg%3E"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liturgia da Palavra — Leituras</title>
   <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #faf8f4;
+      --text: #1f2328;
+      --muted: #5c636a;
+      --accent: #7c2d12;
+      --accent-soft: #fef2f2;
+      --border: #e5e0d8;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(31, 35, 40, 0.06);
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    html,
     body {
-      height: 100dvh;
-      width: 100%;
-      overflow: hidden;
-      background-color: #24323d;
-      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
     }
 
-    .camada-fundo {
-      position: fixed;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
-      will-change: opacity;
-      z-index: 0;
-      pointer-events: none;
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
     }
 
-    .camada-fundo.ativa {
-      opacity: 1;
-      z-index: 1;
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    .camada-fundo.saindo {
-      opacity: 0;
-      z-index: 0;
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
     }
 
-    .veu-escuro {
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 29, 35, 0.32);
-      z-index: 2;
-      pointer-events: none;
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
-    .aviso-img-debug {
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      z-index: 10;
-      background: rgba(120, 24, 24, 0.9);
-      color: #fff;
-      font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      display: none;
-      max-width: 280px;
-    }
-
-    .palco {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding:
-        max(14px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(14px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
-    }
-
-    .bloco-principal {
-      width: 100%;
-      max-width: 580px;
-      max-height: 88dvh;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .faixa-data-slide {
-      width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 6px 0;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .data-slide-texto {
-      display: inline-block;
-      font-size: calc(clamp(0.84rem, 2.5vw, 0.98rem) * 2);
-      line-height: 1.2;
-      font-weight: bold;
-      letter-spacing: 0.4px;
-      color: #f3f9f6;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
-      will-change: transform;
-      animation: slideDataEsquerda 20s linear infinite;
-    }
-
-    @keyframes slideDataEsquerda {
-      0% {
-        transform: translateX(var(--data-inicio, 320px));
-      }
-      100% {
-        transform: translateX(var(--data-fim, -380px));
-      }
-    }
-
-    .quadro-evangelho {
-      width: 100%;
-      flex: 1;
-      min-height: 0;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      color: #1f2d36;
-      border-radius: 20px;
-      padding: 16px 22px 16px;
-      box-shadow: 0 14px 34px rgba(10, 18, 24, 0.28);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .barra-abas {
+    .tablist {
       display: grid;
-      grid-template-columns: repeat(var(--total-abas, 3), 1fr);
-      gap: 5px;
-      background: rgba(31, 92, 80, 0.14);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      flex-shrink: 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
     }
 
-    .aba-btn {
-      border: none;
+    .tab-btn {
+      appearance: none;
+      border: 0;
       background: transparent;
-      color: #1d423a;
-      font-family: Arial, sans-serif;
-      font-size: clamp(0.78rem, 2.25vw, 0.92rem);
-      font-weight: bold;
-      padding: 8px 4px;
-      border-radius: 9px;
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 10px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .aba-btn:hover {
-      background: rgba(255, 255, 255, 0.55);
-    }
-
-    .aba-btn.ativa {
-      background: #1f5c50;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(31, 92, 80, 0.25);
-    }
-
-    .corpo-evangelho {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      line-height: 1.55;
-      text-align: justify;
-      text-justify: inter-word;
-      padding-right: 4px;
-      scrollbar-width: thin;
-    }
-
-    .titulo-evangelho-destaque {
-      font-size: clamp(1.16rem, 3.6vw, 1.44rem);
-      font-weight: 900;
-      color: #194d42;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .linha-negrito {
-      font-weight: bold;
-      color: #152129;
-      font-size: clamp(0.94rem, 2.7vw, 1.04rem);
-      margin-bottom: 10px;
-    }
-
-    .linha-italico {
-      font-style: italic;
-      color: #1b2830;
-      font-size: clamp(0.92rem, 2.6vw, 1.02rem);
-      margin-bottom: 12px;
-    }
-
-    .linha-proclamacao {
-      font-weight: bold;
-      color: #152129;
-      font-size: clamp(0.95rem, 2.7vw, 1.05rem);
-      margin-bottom: 10px;
-    }
-
-    .texto-corrido {
-      font-size: clamp(0.93rem, 2.6vw, 1.03rem);
-      color: #1b2830;
-      margin-bottom: 14px;
-    }
-
-    .num-versiculo-negrito {
-      font-weight: bold;
-      color: #152129;
-    }
-
-    .aviso-aba-vazia {
-      text-align: center;
-      color: #465b66;
-      font-size: clamp(0.92rem, 2.6vw, 1rem);
-      padding: 28px 10px;
-    }
-
-    .rodape-quadro {
-      flex-shrink: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
       display: flex;
-      justify-content: center;
-      padding-top: 12px;
-      margin-top: 8px;
-      border-top: 1px solid rgba(31, 92, 80, 0.16);
-    }
-
-    .btn-zap {
-      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #25d366;
+      gap: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tab-btn span.ref {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
       color: #ffffff;
-      border: none;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(37, 211, 102, 0.35);
-      transition: transform 0.15s ease, background 0.15s ease;
     }
 
-    .btn-zap:hover {
-      background: #22c55e;
+    .tab-btn:focus-visible {
+      outline: 3px solid rgba(124, 45, 18, 0.35);
+      outline-offset: 2px;
     }
 
-    .btn-zap:active {
-      background: #1ebe5d;
-      transform: scale(0.95);
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 36px);
+      box-shadow: var(--shadow);
     }
 
-    .btn-zap svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
+    .panel[hidden] {
+      display: none;
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .panel h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .reading-body {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+    }
+
+    .reading-body p {
+      margin: 0 0 16px;
+    }
+
+    .response {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-weight: 600;
+      margin: 16px 0;
+    }
+
+    .acclamation {
+      background: var(--accent-soft);
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+    }
+
+    .acclamation p {
+      margin: 0 0 6px;
+    }
+
+    .acclamation p:last-child {
+      margin-bottom: 0;
+    }
+
+    .acclamation .verse {
+      font-style: italic;
+    }
+
+    .closing {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .closing p {
+      margin: 0 0 6px;
+    }
+
+    @media (max-width: 640px) {
+      .tablist {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .tablist {
+        display: none;
+      }
+      .panel {
+        display: block !important;
+        box-shadow: none;
+        border: 0;
+        page-break-after: always;
+      }
+      .panel:last-child {
+        page-break-after: auto;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="camada-fundo ativa" id="fundo-a"></div>
-  <div class="camada-fundo" id="fundo-b"></div>
-  <div class="veu-escuro"></div>
-  <div class="aviso-img-debug" id="aviso-img-debug"></div>
+  <main class="container">
+    <header>
+      <h1>Liturgia da Palavra</h1>
+      <p>Selecione uma aba para alternar entre as leituras</p>
+    </header>
 
-  <main class="palco">
-    <div class="bloco-principal">
-      <div class="faixa-data-slide" id="faixa-data">
-        <div class="data-slide-texto" id="data-animada"></div>
-      </div>
+    <div class="tablist" role="tablist" aria-label="Leituras litúrgicas">
+      <button
+        id="tab-primeira"
+        class="tab-btn"
+        role="tab"
+        type="button"
+        aria-selected="true"
+        aria-controls="panel-primeira"
+      >
+        <span>Primeira Leitura</span>
+        <span class="ref">Jr 23,5-8</span>
+      </button>
 
-      <section class="quadro-evangelho" id="quadro-evangelho">
-        <nav class="barra-abas" id="barra-abas" role="tablist" aria-label="Leituras do Dia">
-          <button
-            type="button"
-            class="aba-btn"
-            id="aba-1-leitura"
-            role="tab"
-            aria-selected="false"
-            data-aba="primeiraLeitura"
-          >1ª Leitura</button>
-          <button
-            type="button"
-            class="aba-btn"
-            id="aba-salmo"
-            role="tab"
-            aria-selected="false"
-            data-aba="salmo"
-          >Salmo</button>
-          <button
-            type="button"
-            class="aba-btn"
-            id="aba-2-leitura"
-            role="tab"
-            aria-selected="false"
-            data-aba="segundaLeitura"
-          >2ª Leitura</button>
-          <button
-            type="button"
-            class="aba-btn"
-            id="aba-evangelho"
-            role="tab"
-            aria-selected="false"
-            data-aba="evangelho"
-          >Evangelho</button>
-        </nav>
+      <button
+        id="tab-salmo"
+        class="tab-btn"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-salmo"
+        tabindex="-1"
+      >
+        <span>Salmo</span>
+        <span class="ref">Sl 71</span>
+      </button>
 
-        <div class="corpo-evangelho" id="conteudo-evangelho" role="tabpanel"></div>
-
-        <div class="rodape-quadro">
-          <button
-            type="button"
-            class="btn-zap"
-            id="btn-compartilhar-zap"
-            aria-label="Compartilhar quadro no WhatsApp"
-            title="Compartilhar quadro no WhatsApp"
-          >
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3.25 28.2l5.88-1.54A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.94-.53-5.64-1.54l-.4-.24-3.49.91.93-3.4-.26-.42A10.76 10.76 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 2.88 0 5.59 1.12 7.63 3.16A10.72 10.72 0 0 1 26.8 16c0 5.96-4.84 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.71s1.17 3.15 1.33 3.37c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
-            </svg>
-          </button>
-        </div>
-      </section>
+      <button
+        id="tab-evangelho"
+        class="tab-btn"
+        role="tab"
+        type="button"
+        aria-selected="false"
+        aria-controls="panel-evangelho"
+        tabindex="-1"
+      >
+        <span>Evangelho</span>
+        <span class="ref">Mt 1,18-24</span>
+      </button>
     </div>
+
+    <section
+      id="panel-primeira"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-primeira"
+    >
+      <div class="meta">Primeira Leitura • Jr 23,5-8</div>
+      <h2>Leitura do Livro do Profeta Jeremias.</h2>
+      <div class="reading-body">
+        <p>
+          5 "Eis que virão dias, diz o Senhor, em que farei nascer um descendente de Davi; reinará como rei e será sábio, fará valer a justiça e a retidão na terra. 6 Naqueles dias, Judá será salvo e Israel viverá tranquilo; este é o nome com que o chamarão: 'Senhor, nossa Justiça'. 7 Eis que virão dias, diz o Senhor, em que já não se usará jurar 'Pela vida do Senhor que tirou os filhos de Israel do Egito' 8 — mas sim: 'Pela vida do Senhor que tirou e reconduziu os descendentes da casa de Israel desde o país do norte e todos os outros países, para onde os expulsará; eles então irão habitar em sua terra'"
+        </p>
+        <div class="closing">
+          <p>— Palavra do Senhor.</p>
+          <p>— Graças a Deus.</p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="panel-salmo"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-salmo"
+      hidden
+    >
+      <div class="meta">Salmo • Sl 71(72),1-2.12-13.18-19 (R. cf. 7)</div>
+      <h2>Responsório</h2>
+      <div class="reading-body">
+        <div class="response">
+          — Nos seus dias a justiça florirá e paz em abundância, para sempre.
+        </div>
+        <p>
+          Dai ao Rei vossos poderes, Senhor Deus, vossa justiça ao descendente da realeza! Com justiça ele governe o vosso povo, com equidade ele julgue os vossos pobres.
+        </p>
+        <div class="response">
+          — Nos seus dias a justiça florirá e paz em abundância, para sempre.
+        </div>
+        <p>
+          Libertará o indigente que suplica, e o pobre ao qual ninguém quer ajudar. Terá pena do indigente e do infeliz, e a vida dos humildes salvará.
+        </p>
+        <p>
+          Bendito seja o Senhor Deus de Israel, porque só ele realiza maravilhas! Bendito seja o seu nome glorioso! Bendito seja eternamente! Amém, amém!
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="panel-evangelho"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-evangelho"
+      hidden
+    >
+      <div class="meta">Evangelho • Mt 1,18-24</div>
+      <h2>Proclamação do Evangelho de Jesus Cristo segundo Mateus.</h2>
+      <div class="reading-body">
+        <div class="acclamation">
+          <p><strong>— Aleluia, Aleluia, Aleluia.</strong></p>
+          <p class="verse">
+            — Ó Guia de Israel, que no monte do Sinai orientastes a Moisés, oh, vinde redimir-nos, com braço estendido!
+          </p>
+        </div>
+
+        <p><strong>— Glória a vós, Senhor.</strong></p>
+
+        <p>
+          18 A origem de Jesus Cristo foi assim: Maria, sua mãe, estava prometida em casamento a José, e, antes de viverem juntos, ela ficou grávida pela ação do Espírito Santo. 19 José, seu marido, era justo e, não querendo denunciá-la, resolveu abandonar Maria, em segredo. 20 Enquanto José pensava nisso, eis que o anjo do Senhor apareceu-lhe, em sonho, e lhe disse: "José, Filho de Davi, não tenhas medo de receber Maria como tua esposa, porque ela concebeu pela ação do Espírito Santo. 21 Ela dará à luz um filho, e tu lhe darás o nome de Jesus, pois ele vai salvar o seu povo dos seus pecados". 22 Tudo isso aconteceu para se cumprir o que o Senhor havia dito pelo profeta: 23 "Eis que a virgem conceberá e dará à luz um filho. Ele será chamado pelo nome de Emanuel, que significa: Deus está conosco". 24 Quando acordou, José fez conforme o anjo do Senhor havia mandado, e aceitou sua esposa.
+        </p>
+
+        <div class="closing">
+          <p>— Palavra da Salvação.</p>
+          <p>— Glória a vós, Senhor.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
-    const LINK_APP = "https://marcosbragaba.github.io/Liturgia-Diaria/";
-    const DATA_FIXA_REF = "Sexta-feira, 18 de Dezembro de 2026";
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
-    const fundosLocais = [
-      "img/img 02.jpeg",
-      "img/img 03.jpg",
-      "img/img 04.jpg",
-      "img/img 05.jpg",
-      "img/img 06.jpg",
-      "img/img 07.jpg",
-      "img/img 08.jpg",
-      "img/img 09.jpg"
-    ];
+      function activateTab(selectedTab, moveFocus = false) {
+        tabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+        });
 
-    const INTERVALO_FUNDO_MS = 4000;
-    const fundoA = document.getElementById("fundo-a");
-    const fundoB = document.getElementById("fundo-b");
-    const avisoDebug = document.getElementById("aviso-img-debug");
+        panels.forEach((panel) => {
+          const controlsId = panel.getAttribute("aria-labelledby");
+          panel.hidden = controlsId !== selectedTab.id;
+        });
 
-    let camadaAtual = fundoA;
-    let camadaProxima = fundoB;
-    let fundosDisponiveis = [];
-    let indiceAtual = -1;
-    let imagemFundoAtual = "";
+        if (moveFocus) {
+          selectedTab.focus();
+        }
+      }
 
-    function formatarUrlFundo(caminho) {
-      return encodeURI(caminho);
-    }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
 
-    function testarImagem(url) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(true);
-        img.onerror = () => resolve(false);
-        img.src = formatarUrlFundo(url);
+        tab.addEventListener("keydown", (event) => {
+          let nextIndex = null;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+
+          if (nextIndex !== null) {
+            event.preventDefault();
+            activateTab(tabs[nextIndex], true);
+          }
+        });
       });
-    }
-
-    async function inicializarFundos() {
-      const resultados = await Promise.all(
-        fundosLocais.map(async (item) => ({
-          item,
-          ok: await testarImagem(item)
-        }))
-      );
-
-      fundosDisponiveis = resultados.filter((r) => r.ok).map((r) => r.item);
-
-      if (!fundosDisponiveis.length) {
-        avisoDebug.style.display = "block";
-        avisoDebug.textContent = "Nenhuma imagem encontrada em img/. Confira nomes e extensões dos ficheiros.";
-        return;
-      }
-
-      avisoDebug.style.display = "none";
-      aplicarFundoImediato(sortearProximoIndice());
-      setInterval(trocarFundoComFade, INTERVALO_FUNDO_MS);
-    }
-
-    function sortearProximoIndice() {
-      if (fundosDisponiveis.length <= 1) return 0;
-      let candidato = Math.floor(Math.random() * fundosDisponiveis.length);
-      if (candidato === indiceAtual) {
-        candidato = (candidato + 1) % fundosDisponiveis.length;
-      }
-      return candidato;
-    }
-
-    function aplicarFundoImediato(indice) {
-      if (!fundosDisponiveis.length) return;
-      indiceAtual = indice;
-      const caminhoEscolhido = fundosDisponiveis[indice];
-      imagemFundoAtual = caminhoEscolhido;
-      const urlCodificada = formatarUrlFundo(caminhoEscolhido);
-      camadaAtual.style.backgroundImage = `url("${urlCodificada}")`;
-      camadaAtual.classList.add("ativa");
-      camadaAtual.classList.remove("saindo");
-    }
-
-    function trocarFundoComFade() {
-      if (!fundosDisponiveis.length) return;
-      const proximoIndice = sortearProximoIndice();
-      const caminhoProximo = fundosDisponiveis[proximoIndice];
-      const urlProxima = formatarUrlFundo(caminhoProximo);
-
-      const imgPreload = new Image();
-      imgPreload.onload = () => {
-        indiceAtual = proximoIndice;
-        imagemFundoAtual = caminhoProximo;
-        camadaProxima.style.backgroundImage = `url("${urlProxima}")`;
-        camadaProxima.classList.remove("saindo");
-        camadaProxima.classList.add("ativa");
-
-        camadaAtual.classList.remove("ativa");
-        camadaAtual.classList.add("saindo");
-
-        const temp = camadaAtual;
-        camadaAtual = camadaProxima;
-        camadaProxima = temp;
-      };
-      imgPreload.src = urlProxima;
-    }
-
-    inicializarFundos();
-
-    function capitalizarInicial(texto) {
-      if (!texto) return "";
-      return texto.charAt(0).toUpperCase() + texto.slice(1);
-    }
-
-    function formatarDataCompleta(dataRef = new Date()) {
-      const diaSemana = capitalizarInicial(
-        dataRef.toLocaleDateString("pt-BR", { weekday: "long" })
-      );
-      const dia = String(dataRef.getDate()).padStart(2, "0");
-      const mes = capitalizarInicial(
-        dataRef.toLocaleDateString("pt-BR", { month: "long" })
-      );
-      const ano = dataRef.getFullYear();
-
-      return `${diaSemana}, ${dia} de ${mes} de ${ano}`;
-    }
-
-    function atualizarPercursoDataSlide() {
-      const faixa = document.getElementById("faixa-data");
-      const elementoData = document.getElementById("data-animada");
-      if (!faixa || !elementoData) return;
-
-      const larguraFaixa = faixa.clientWidth;
-      const larguraTexto = elementoData.scrollWidth;
-
-      elementoData.style.setProperty("--data-inicio", `${larguraFaixa + 20}px`);
-      elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
-    }
-
-    const conteudosAbas = {
-  "primeiraLeitura": {
-    "tituloPrincipal": "Primeira Leitura (Jr 23,5-8) Leitura do Livro do Profeta Jeremias. 5 \"Eis que vir&atilde;o dias, diz o Senhor, em que farei nascer um descendente de Davi; reinar&aacute; como rei...\" />",
-    "blocos": [
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Canção Nova -"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Liturgia Diária"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Menu do Site"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Sites Canção Nova"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Saltar para conteúdo"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Home"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Santo do Dia"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Homilia"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Buscar "
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Dez"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "2026"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Dezembro"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "2027"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "DOM"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "SEG"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "TER"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "QUA"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "QUI"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "SEX"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "SAB "
-          },
-          {
-            "tipo": "numero",
-            "valor": "1 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "2 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "3 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "4 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "5 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "6 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "7 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "8 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "9 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "10 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "11 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "12 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "13 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "14 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "15 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "16 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "17 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "19 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "20 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "21 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "22 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "23 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "24 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "25 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "26 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "27 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "28 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "29 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "30 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " "
-          },
-          {
-            "tipo": "numero",
-            "valor": "31 "
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Cor Litúrgica: Roxo "
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Dec"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "2026 "
-          },
-          {
-            "tipo": "numero",
-            "valor": "3 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "ª Semana do Advento | Sexta-feira"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "A+"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "A-"
-          }
-        ]
-      },
-      {
-        "tipo": "texto",
-        "texto": "-->"
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "numero",
-            "valor": "1 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "ª Leitura"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Jr "
-          },
-          {
-            "tipo": "numero",
-            "valor": "23 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ","
-          },
-          {
-            "tipo": "numero",
-            "valor": "5 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "8 "
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Salmo"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Sl "
-          },
-          {
-            "tipo": "numero",
-            "valor": "71 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "("
-          },
-          {
-            "tipo": "numero",
-            "valor": "72 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "),"
-          },
-          {
-            "tipo": "numero",
-            "valor": "1 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "2 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "."
-          },
-          {
-            "tipo": "numero",
-            "valor": "12 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "13 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "."
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "19 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " (R. cf. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "7 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ")"
-          }
-        ]
-      }
-    ]
-  },
-  "salmo": {
-    "tituloPrincipal": "",
-    "blocos": []
-  },
-  "segundaLeitura": {
-    "tituloPrincipal": "",
-    "blocos": []
-  },
-  "evangelho": {
-    "tituloPrincipal": "Evangelho",
-    "blocos": [
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Mt "
-          },
-          {
-            "tipo": "numero",
-            "valor": "1 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ","
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "24 "
-          }
-        ]
-      },
-      {
-        "tipo": "proclamacao",
-        "texto": "Leitura do Livro do Profeta Jeremias."
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Primeira Leitura (Jr "
-          },
-          {
-            "tipo": "numero",
-            "valor": "23 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ","
-          },
-          {
-            "tipo": "numero",
-            "valor": "5 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "8 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ") "
-          },
-          {
-            "tipo": "numero",
-            "valor": "5 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " \"Eis que vir&atilde;o dias, diz o Senhor, em que farei nascer um descendente de Davi; reinar&aacute; como rei e ser&aacute; s&aacute;bio, far&aacute; valer a justi&ccedil;a e a retid&atilde;o na terra. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "6 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Naqueles dias, Jud&aacute; ser&aacute; salvo e Israel viver&aacute; tranquilo; este &eacute; o nome com que o chamar&atilde;o: 'Senhor, nossa Justi&ccedil;a'. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "7 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Eis que vir&atilde;o dias, diz o Senhor, em que j&aacute; n&atilde;o se usar&aacute; jurar 'Pela vida do Senhor que tirou os filhos de Israel do Egito' "
-          },
-          {
-            "tipo": "numero",
-            "valor": "8 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " — mas sim: 'Pela vida do Senhor que tirou e reconduziu os descendentes da casa de Israel desde o pa&iacute;s do norte e todos os outros pa&iacute;ses, para onde os expulsar&aacute;; eles ent&atilde;o ir&atilde;o habitar em sua terra'\""
-          }
-        ]
-      },
-      {
-        "tipo": "negrito",
-        "texto": "- Palavra do Senhor."
-      },
-      {
-        "tipo": "negrito",
-        "texto": "- Graças a Deus."
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Respons&oacute;rio Sl "
-          },
-          {
-            "tipo": "numero",
-            "valor": "71 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "("
-          },
-          {
-            "tipo": "numero",
-            "valor": "72 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "),"
-          },
-          {
-            "tipo": "numero",
-            "valor": "1 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "2 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "."
-          },
-          {
-            "tipo": "numero",
-            "valor": "12 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "13 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "."
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "19 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " (R. cf. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "7 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ")"
-          }
-        ]
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Nos seus dias a justi&ccedil;a florir&aacute; e paz em abund&acirc;ncia, para sempre."
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Nos seus dias a justi&ccedil;a florir&aacute; e paz em abund&acirc;ncia, para sempre."
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Dai ao Rei vossos poderes, Senhor Deus, vossa justi&ccedil;a ao descendente da realeza! Com justi&ccedil;a ele governe o vosso povo, com equidade ele julgue os vossos pobres."
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Libertar&aacute; o indigente que suplica, e o pobre ao qual ningu&eacute;m quer ajudar. Ter&aacute; pena do indigente e do infeliz, e a vida dos humildes salvar&aacute;."
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Bendito seja o Senhor Deus de Israel, porque s&oacute; ele realiza maravilhas! Bendito seja o seu nome glorioso! Bendito seja eternamente! Am&eacute;m, am&eacute;m!"
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Evangelho (Mt "
-          },
-          {
-            "tipo": "numero",
-            "valor": "1 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ","
-          },
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "-"
-          },
-          {
-            "tipo": "numero",
-            "valor": "24 "
-          },
-          {
-            "tipo": "texto",
-            "valor": ")"
-          }
-        ]
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Aleluia, Aleluia, Aleluia."
-      },
-      {
-        "tipo": "italico",
-        "texto": "- &Oacute; Guia de Israel, que no monte do Sinai orientastes a Mois&eacute;s, oh, vinde redimir-nos, com bra&ccedil;o estendido!"
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Proclama&ccedil;&atilde;o do Evangelho de Jesus Cristo segundo Mateus."
-          }
-        ]
-      },
-      {
-        "tipo": "italico",
-        "texto": "- Gl&oacute;ria a v&oacute;s, Senhor."
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "numero",
-            "valor": "18 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " A origem de Jesus Cristo foi assim: Maria, sua m&atilde;e, estava prometida em casamento a Jos&eacute;, e, antes de viverem juntos, ela ficou gr&aacute;vida pela a&ccedil;&atilde;o do Esp&iacute;rito Santo. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "19 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Jos&eacute;, seu marido, era justo e, n&atilde;o querendo denunci&aacute;-la, resolveu abandonar Maria, em segredo. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "20 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Enquanto Jos&eacute; pensava nisso, eis que o anjo do Senhor apareceu-lhe, em sonho, e lhe disse: \"Jos&eacute;, Filho de Davi, n&atilde;o tenhas medo de receber Maria como tua esposa, porque ela concebeu pela a&ccedil;&atilde;o do Esp&iacute;rito Santo. "
-          },
-          {
-            "tipo": "numero",
-            "valor": "21 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Ela dar&aacute; &agrave; luz um filho, e tu lhe dar&aacute;s o nome de Jesus, pois ele vai salvar o seu povo dos seus pecados\". "
-          },
-          {
-            "tipo": "numero",
-            "valor": "22 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Tudo isso aconteceu para se cumprir o que o Senhor havia dito pelo profeta: "
-          },
-          {
-            "tipo": "numero",
-            "valor": "23 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " \"Eis que a virgem conceber&aacute; e dar&aacute; &agrave; luz um filho. Ele ser&aacute; chamado pelo nome de Emanuel, que significa: Deus est&aacute; conosco\". "
-          },
-          {
-            "tipo": "numero",
-            "valor": "24 "
-          },
-          {
-            "tipo": "texto",
-            "valor": " Quando acordou, Jos&eacute; fez conforme o anjo do Senhor havia mandado, e aceitou sua esposa."
-          }
-        ]
-      },
-      {
-        "tipo": "italico",
-        "texto": "— Palavra da Salvação."
-      },
-      {
-        "tipo": "negrito",
-        "texto": "— Glória a vós, Senhor."
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Conferência Nacional dos Bispos do Brasil © Todos os direitos reservados."
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Ajude a Canção Nova! "
-          },
-          {
-            "tipo": "numero",
-            "valor": "0 "
-          },
-          {
-            "tipo": "texto",
-            "valor": "%"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Doar"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "&times;"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Pedido de Oração"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Enviar"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "&times;"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Pedido de Oração"
-          }
-        ]
-      },
-      {
-        "tipo": "versiculos",
-        "segmentos": [
-          {
-            "tipo": "texto",
-            "valor": "Aplicativo Liturgia Diária"
-          }
-        ]
-      }
-    ]
-  }
-};
-
-    const dataHoje = new Date();
-    const dataCompletaSlide = DATA_FIXA_REF || formatarDataCompleta(dataHoje);
-    const elementoDataSlide = document.getElementById("data-animada");
-    const barraAbas = document.getElementById("barra-abas");
-    const destinoConteudo = document.getElementById("conteudo-evangelho");
-    const btnZap = document.getElementById("btn-comparti
+    })();
+  </script>
+</body>
+</html>
