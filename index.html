@@ -7,15 +7,17 @@
   <style>
     :root {
       --bg: #f6f4ef;
-      --surface: #ffffff;
-      --surface-alt: #faf8f4;
+      --bg-image: url("assets/fundo-primeira-leitura.jpg");
+      --overlay: rgba(246, 244, 239, 0.84);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-alt: rgba(250, 248, 244, 0.94);
       --text: #1f2328;
       --muted: #5c636a;
       --accent: #7c2d12;
-      --accent-soft: #fef2f2;
+      --accent-soft: rgba(254, 242, 242, 0.95);
       --border: #e5e0d8;
       --radius: 14px;
-      --shadow: 0 8px 28px rgba(31, 35, 40, 0.06);
+      --shadow: 0 8px 28px rgba(31, 35, 40, 0.08);
     }
 
     * {
@@ -23,12 +25,29 @@
     }
 
     body {
+      position: relative;
       margin: 0;
       padding: 24px 16px 48px;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* Camada das imagens católicas de fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(var(--overlay), var(--overlay)),
+        var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.35s ease;
     }
 
     .container {
@@ -39,6 +58,12 @@
     header {
       text-align: center;
       margin-bottom: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
     }
 
     header h1 {
@@ -65,6 +90,7 @@
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       margin-bottom: 20px;
+      backdrop-filter: blur(6px);
     }
 
     .tab-btn {
@@ -111,6 +137,7 @@
       border-radius: var(--radius);
       padding: clamp(20px, 4vw, 36px);
       box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
     }
 
     .panel[hidden] {
@@ -197,6 +224,9 @@
     }
 
     @media print {
+      body::before {
+        display: none;
+      }
       body {
         background: #ffffff;
         padding: 0;
@@ -231,6 +261,7 @@
         type="button"
         aria-selected="true"
         aria-controls="panel-primeira"
+        data-bg="url('assets/fundo-primeira-leitura.jpg')"
       >
         <span>Primeira Leitura</span>
         <span class="ref">Jr 23,5-8</span>
@@ -243,6 +274,7 @@
         type="button"
         aria-selected="false"
         aria-controls="panel-salmo"
+        data-bg="url('assets/fundo-salmo.jpg')"
         tabindex="-1"
       >
         <span>Salmo</span>
@@ -256,6 +288,7 @@
         type="button"
         aria-selected="false"
         aria-controls="panel-evangelho"
+        data-bg="url('assets/fundo-evangelho.jpg')"
         tabindex="-1"
       >
         <span>Evangelho</span>
@@ -346,6 +379,13 @@
       const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
       const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
+      function applyBackground(tab) {
+        const bg = tab.getAttribute("data-bg");
+        if (bg) {
+          document.documentElement.style.setProperty("--bg-image", bg);
+        }
+      }
+
       function activateTab(selectedTab, moveFocus = false) {
         tabs.forEach((tab) => {
           const isSelected = tab === selectedTab;
@@ -358,10 +398,15 @@
           panel.hidden = controlsId !== selectedTab.id;
         });
 
+        applyBackground(selectedTab);
+
         if (moveFocus) {
           selectedTab.focus();
         }
       }
+
+      const initialTab = tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0];
+      if (initialTab) applyBackground(initialTab);
 
       tabs.forEach((tab, index) => {
         tab.addEventListener("click", () => activateTab(tab));
