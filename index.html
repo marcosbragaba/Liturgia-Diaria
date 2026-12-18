@@ -143,7 +143,7 @@
 
     .barra-abas {
       display: grid;
-      grid-template-columns: repeat(var(--total-abas, 4), 1fr);
+      grid-template-columns: repeat(var(--total-abas, 3), 1fr);
       gap: 5px;
       background: rgba(31, 92, 80, 0.14);
       padding: 4px;
@@ -478,23 +478,98 @@
       elementoData.style.setProperty("--data-fim", `${-(larguraTexto + 20)}px`);
     }
 
-    // Preencher os blocos de 18/12/2026; abas sem blocos ficam ocultas automaticamente.
     const conteudosAbas = {
       primeiraLeitura: {
-        tituloPrincipal: "",
-        blocos: []
+        tituloPrincipal: "Primeira Leitura (Jr 23,5-8)",
+        blocos: [
+          { tipo: "proclamacao", texto: "Leitura do Livro do Profeta Jeremias." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "5 " },
+              { tipo: "texto", valor: "\"Eis que virão dias, diz o Senhor, em que farei nascer um descendente de Davi; reinará como rei e será sábio, fará valer a justiça e a retidão na terra. " },
+              { tipo: "numero", valor: "6 " },
+              { tipo: "texto", valor: "Naqueles dias, Judá será salvo e Israel viverá tranquilo; este é o nome com que o chamarão: 'Senhor, nossa Justiça'. " },
+              { tipo: "numero", valor: "7 " },
+              { tipo: "texto", valor: "Eis que virão dias, diz o Senhor, em que já não se usará jurar 'Pela vida do Senhor que tirou os filhos de Israel do Egito' " },
+              { tipo: "numero", valor: "8 " },
+              { tipo: "texto", valor: "— mas sim: 'Pela vida do Senhor que tirou e reconduziu os descendentes da casa de Israel desde o país do norte e todos os outros países, para onde os expulsará; eles então irão habitar em sua terra'\"" }
+            ]
+          },
+          { tipo: "negrito", texto: "- Palavra do Senhor." },
+          { tipo: "negrito", texto: "- Graças a Deus." }
+        ]
       },
       salmo: {
-        tituloPrincipal: "",
-        blocos: []
+        tituloPrincipal: "Responsório Sl 71(72),1-2.12-13.18-19 (R. cf. 7)",
+        blocos: [
+          { tipo: "negrito", texto: "- Nos seus dias a justiça florirá e paz em abundância, para sempre." },
+          { tipo: "negrito", texto: "- Nos seus dias a justiça florirá e paz em abundância, para sempre." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "1 " },
+              { tipo: "texto", valor: "Dai ao Rei vossos poderes, Senhor Deus, vossa justiça ao descendente da realeza! " },
+              { tipo: "numero", valor: "2 " },
+              { tipo: "texto", valor: "Com justiça ele governe o vosso povo, com equidade ele julgue os vossos pobres." }
+            ]
+          },
+          { tipo: "negrito", texto: "- Nos seus dias a justiça florirá e paz em abundância, para sempre." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "12 " },
+              { tipo: "texto", valor: "Libertará o indigente que suplica, e o pobre ao qual ninguém quer ajudar. " },
+              { tipo: "numero", valor: "13 " },
+              { tipo: "texto", valor: "Terá pena do indigente e do infeliz, e a vida dos humildes salvará." }
+            ]
+          },
+          { tipo: "negrito", texto: "- Nos seus dias a justiça florirá e paz em abundância, para sempre." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "18 " },
+              { tipo: "texto", valor: "Bendito seja o Senhor Deus de Israel, porque só ele realiza maravilhas! " },
+              { tipo: "numero", valor: "19 " },
+              { tipo: "texto", valor: "Bendito seja o seu nome glorioso! Bendito seja eternamente! Amém, amém!" }
+            ]
+          },
+          { tipo: "negrito", texto: "- Nos seus dias a justiça florirá e paz em abundância, para sempre." }
+        ]
       },
       segundaLeitura: {
         tituloPrincipal: "",
         blocos: []
       },
       evangelho: {
-        tituloPrincipal: "",
-        blocos: []
+        tituloPrincipal: "Evangelho (Mt 1,18-24)",
+        blocos: [
+          { tipo: "negrito", texto: "- Aleluia, Aleluia, Aleluia." },
+          { tipo: "italico", texto: "- Ó Guia de Israel, que no monte do Sinai orientastes a Moisés, oh, vinde redimir-nos, com braço estendido!" },
+          { tipo: "proclamacao", texto: "Proclamação do Evangelho de Jesus Cristo segundo Mateus." },
+          { tipo: "negrito", texto: "- Glória a vós, Senhor." },
+          {
+            tipo: "versiculos",
+            segmentos: [
+              { tipo: "numero", valor: "18 " },
+              { tipo: "texto", valor: "A origem de Jesus Cristo foi assim: Maria, sua mãe, estava prometida em casamento a José, e, antes de viverem juntos, ela ficou grávida pela ação do Espírito Santo. " },
+              { tipo: "numero", valor: "19 " },
+              { tipo: "texto", valor: "José, seu marido, era justo e, não querendo denunciá-la, resolveu abandonar Maria, em segredo. " },
+              { tipo: "numero", valor: "20 " },
+              { tipo: "texto", valor: "Enquanto José pensava nisso, eis que o anjo do Senhor apareceu-lhe, em sonho, e lhe disse: \"José, Filho de Davi, não tenhas medo de receber Maria como tua esposa, porque ela concebeu pela ação do Espírito Santo. " },
+              { tipo: "numero", valor: "21 " },
+              { tipo: "texto", valor: "Ela dará à luz um filho, e tu lhe darás o nome de Jesus, pois ele vai salvar o seu povo dos seus pecados\". " },
+              { tipo: "numero", valor: "22 " },
+              { tipo: "texto", valor: "Tudo isso aconteceu para se cumprir o que o Senhor havia dito pelo profeta: " },
+              { tipo: "numero", valor: "23 " },
+              { tipo: "texto", valor: "\"Eis que a virgem conceberá e dará à luz um filho. Ele será chamado pelo nome de Emanuel, que significa: Deus está conosco\". " },
+              { tipo: "numero", valor: "24 " },
+              { tipo: "texto", valor: "Quando acordou, José fez conforme o anjo do Senhor havia mandado, e aceitou sua esposa." }
+            ]
+          },
+          { tipo: "italico", texto: "— Palavra da Salvação." },
+          { tipo: "negrito", texto: "— Glória a vós, Senhor." }
+        ]
       }
     };
 
@@ -503,166 +578,4 @@
     const elementoDataSlide = document.getElementById("data-animada");
     const barraAbas = document.getElementById("barra-abas");
     const destinoConteudo = document.getElementById("conteudo-evangelho");
-    const btnZap = document.getElementById("btn-compartilhar-zap");
-    const botoesAba = Array.from(document.querySelectorAll(".aba-btn"));
-
-    elementoDataSlide.textContent = dataCompletaSlide;
-    atualizarPercursoDataSlide();
-    window.addEventListener("resize", atualizarPercursoDataSlide);
-
-    function abaTemConteudo(chaveAba) {
-      const item = conteudosAbas[chaveAba];
-      return Boolean(item && Array.isArray(item.blocos) && item.blocos.length > 0);
-    }
-
-    function obterAbasDisponiveis() {
-      return botoesAba.filter((btn) => abaTemConteudo(btn.dataset.aba));
-    }
-
-    let abasVisiveis = obterAbasDisponiveis();
-    let abaAtiva = abasVisiveis.length ? abasVisiveis[0].dataset.aba : null;
-
-    function truncarEvangelhoAteGloria(blocos) {
-      const lista = blocos || [];
-      let ultimoIndiceGloria = -1;
-
-      for (let i = lista.length - 1; i >= 0; i--) {
-        const textoBloco = (lista[i].texto || "").trim();
-        if (/[—\-]\s*Glória a vós,?\s*Senhor\.?$/i.test(textoBloco)) {
-          ultimoIndiceGloria = i;
-          break;
-        }
-      }
-
-      return ultimoIndiceGloria >= 0 ? lista.slice(0, ultimoIndiceGloria + 1) : lista;
-    }
-
-    function extrairTextoPlano(abaItem) {
-      if (!abaItem) return "";
-      const partes = [];
-      if (abaItem.tituloPrincipal) partes.push(abaItem.tituloPrincipal);
-
-      (abaItem.blocos || []).forEach((bloco) => {
-        if (bloco.tipo === "versiculos") {
-          const textoVers = (bloco.segmentos || [])
-            .map((s) => s.valor)
-            .join("")
-            .replace(/\s{2,}/g, " ")
-            .trim();
-          if (textoVers) partes.push(textoVers);
-        } else if (bloco.texto) {
-          partes.push(bloco.texto);
-        }
-      });
-
-      return partes.join("\n\n");
-    }
-
-    function carregarImagemElemento(caminho) {
-      return new Promise((resolve) => {
-        if (!caminho) return resolve(null);
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = formatarUrlFundo(caminho);
-      });
-    }
-
-    function quebrarTextoEmLinhas(ctx, texto, larguraMax) {
-      const paragrafos = String(texto || "").split("\n");
-      const linhas = [];
-
-      paragrafos.forEach((paragrafo, idxParagrafo) => {
-        const palavras = paragrafo.trim().split(/\s+/).filter(Boolean);
-        if (!palavras.length) {
-          if (idxParagrafo < paragrafos.length - 1) linhas.push("");
-          return;
-        }
-
-        let linhaAtual = palavras[0];
-        for (let i = 1; i < palavras.length; i++) {
-          const teste = `${linhaAtual} ${palavras[i]}`;
-          if (ctx.measureText(teste).width <= larguraMax) {
-            linhaAtual = teste;
-          } else {
-            linhas.push(linhaAtual);
-            linhaAtual = palavras[i];
-          }
-        }
-        linhas.push(linhaAtual);
-
-        if (idxParagrafo < paragrafos.length - 1) {
-          linhas.push("");
-        }
-      });
-
-      return linhas;
-    }
-
-    async function gerarImagemQuadro(item) {
-      const largura = 1080;
-      const altura = 1350;
-      const canvas = document.createElement("canvas");
-      canvas.width = largura;
-      canvas.height = altura;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#24323d";
-      ctx.fillRect(0, 0, largura, altura);
-
-      const fundoEscolhido = imagemFundoAtual || fundosDisponiveis[0] || fundosLocais[0] || "";
-      const imgFundo = await carregarImagemElemento(fundoEscolhido);
-
-      if (imgFundo) {
-        const escala = Math.max(largura / imgFundo.width, altura / imgFundo.height);
-        const w = imgFundo.width * escala;
-        const h = imgFundo.height * escala;
-        const x = (largura - w) / 2;
-        const y = (altura - h) / 2;
-        ctx.drawImage(imgFundo, x, y, w, h);
-      }
-
-      ctx.fillStyle = "rgba(18, 29, 35, 0.48)";
-      ctx.fillRect(0, 0, largura, altura);
-
-      const margemX = 64;
-      const topoCard = 130;
-      const larguraCard = largura - margemX * 2;
-      const alturaCard = altura - topoCard - 110;
-      const raio = 36;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.roundRect(margemX, topoCard, larguraCard, alturaCard, raio);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = "#f3f9f6";
-      ctx.font = "bold 28px Arial, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(dataCompletaSlide, largura / 2, 82);
-
-      let cursorY = topoCard + 68;
-      const padInterno = 48;
-      const larguraTexto = larguraCard - padInterno * 2;
-      const limiteInferiorTexto = topoCard + alturaCard - 74;
-
-      if (item && item.tituloPrincipal) {
-        ctx.fillStyle = "#194d42";
-        ctx.font = "bold 36px Arial, sans-serif";
-        ctx.textAlign = "center";
-        const linhasTitulo = quebrarTextoEmLinhas(ctx, item.tituloPrincipal, larguraTexto);
-        linhasTitulo.forEach((linha) => {
-          if (cursorY < limiteInferiorTexto) {
-            ctx.fillText(linha, largura / 2, cursorY);
-            cursorY += 44;
-          }
-        });
-        cursorY += 16;
-      }
-
-      ctx.textAlign = "left";
-      const textoCorpo = extrairTextoPlano(item)
-        .replace(item && ite
+    const btnZap = document.getElementById("btn-comparti
